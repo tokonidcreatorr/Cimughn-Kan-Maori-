@@ -1124,9 +1124,9 @@ function applyActDiscount(basePrice){
 
 /* ═══ ROOMS ═══ */
 const ROOMS=[
-  {id:'STD-01',tier:'standard',name:'The Gamehlo Room',tagline:'600 sq ft · Large terrace · Beach-tier placement',features:['600 sq ft','Private Terrace','Mountain View','Beach Access'],img:'Sea_Çimughn.jpg',totalUnits:80},
-  {id:'STE-01',tier:'suite',name:'The Kéña Suite',tagline:'Open-plan · Sitting area · Island visibility from bed',features:['Open Plan','Sitting Area','Island View','Butler Service'],img:'Room_Çimughn.jpg',totalUnits:30},
-  {id:'VIL-01',tier:'villa',name:'The Cliffside Villa',tagline:'Private infinity pool · Outdoor shower · 180° ocean view',features:['Private Pool','Outdoor Shower','180° View','Cliffside'],img:'Salize_Çimughn.jpg',totalUnits:25},
+  {id:'STD-01',tier:'standard',name:'The Gamehlo Room',tagline:'600 sq ft · Large terrace · Beach-tier placement',features:['600 sq ft','Private Terrace','Mountain View','Beach Access'],img:'Standard.jpg',totalUnits:80},
+  {id:'STE-01',tier:'suite',name:'The Kéña Suite',tagline:'Open-plan · Sitting area · Island visibility from bed',features:['Open Plan','Sitting Area','Island View','Butler Service'],img:'Salize Çimughn.jpg',totalUnits:30},
+  {id:'VIL-01',tier:'villa',name:'The Cliffside Villa',tagline:'Private infinity pool · Outdoor shower · 180° ocean view',features:['Private Pool','Outdoor Shower','180° View','Cliffside'],img:'cliffside.jpg',totalUnits:25},
   {id:'RES-01',tier:'residence',name:'The Private Residence',tagline:'3–5 bedrooms · Full kitchen · Private butler & chauffeur',features:['3–5 Bedrooms','Full Kitchen','Private Butler','Private Chauffeur','Concierge & Guide'],img:'Çimughn.jpg',totalUnits:10},
 ];
 function isRoomBooked(id){return state.bookings.some(b=>{if(b.roomId!==id)return false;const bI=new Date(b.checkIn),bO=new Date(b.checkOut),sI=new Date(state.checkIn),sO=new Date(state.checkOut);return sI<bO&&sO>bI;});}
