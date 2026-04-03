@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Çimughn kān Maori × Four Seasons — Gamehlo, Mahsu</title>
+  <link rel="icon" type="image/png" href="Branddesign.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════════════
+       ROOT & RESET
+    ═══════════════════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold:        #C9A96E;
+      --gold-light:  #E8D5A8;
+      --gold-dim:    #8A6C3E;
+      --obsidian:    #0A0A08;
+      --deep:        #0F0E0C;
+      --stone:       #1C1A16;
+      --warm-white:  #F5F0E8;
+      --cream:       #EDE5D0;
+      --teal:        #1A6B6B;
+      --teal-bright: #2CA8A8;
+      --sand:        #D4B896;
+
+      --font-display: 'Cinzel', serif;
+      --font-serif:   'Cormorant Garamond', serif;
+      --font-sans:    'Jost', sans-serif;
+
+      --nav-h: 80px;
+      --ease-silk: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--obsidian);
+      color: var(--warm-white);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    ::selection { background: var(--gold); color: var(--obsidian); }
+
+    /* ═══════════════════════════════════════════════════
+       CUSTOM CURSOR
+    ═══════════════════════════════════════════════════ */
+    #cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s var(--ease-silk), height 0.3s var(--ease-silk), background 0.3s;
+      mix-blend-mode: normal;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,169,110,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s var(--ease-silk), width 0.4s var(--ease-silk), height 0.4s var(--ease-silk), border-color 0.3s;
+    }
+
+    body:hover #cursor { opacity: 1; }
+
+    a:hover ~ #cursor, button:hover ~ #cursor {
+      width: 20px; height: 20px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      transition: background 0.6s var(--ease-silk), backdrop-filter 0.6s;
+    }
+
+    nav.scrolled {
+      background: rgba(10,10,8,0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-decoration: none;
+    }
+
+    .nav-logo-primary {
+      font-family: var(--font-display);
+      font-size: 15px;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .nav-logo-sub {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      color: rgba(201,169,110,0.55);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.75);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.4s var(--ease-expo);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,169,110,0.5);
+      padding: 12px 24px;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--obsidian);
+      border-color: var(--gold);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       HERO SLIDESHOW
+    ═══════════════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.8s var(--ease-silk);
+      will-change: opacity;
+    }
+
+    .slide.active { opacity: 1; }
+    .slide.prev   { opacity: 0; }
+
+    .slide-img {
+      position: absolute;
+      inset: -5%;
+      width: 110%; height: 110%;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      transition: transform 8s var(--ease-expo);
+    }
+
+    .slide.active .slide-img { transform: scale(1); }
+
+    /* SLIDE 1 — Satellite */
+    .slide-1 .slide-img {
+      background-image: url('Gamehlo y mahwani.png');
+      background-position: center center;
+    }
+
+    /* SLIDE 2 — Aerial Resort */
+    .slide-2 .slide-img {
+      background-image: url('Kan Maori.jpg');
+      background-position: center 40%;
+    }
+
+    /* SLIDE 3 — Beachfront restaurant */
+    .slide-3 .slide-img {
+      background-image: url('Çimughn.jpg');
+      background-position: center 60%;
+    }
+
+    /* SLIDE 4 — Sunset room */
+    .slide-4 .slide-img {
+      background-image: url('kayakinmountains.jpeg');
+      background-position: center center;
+    }
+
+    /* Layered overlays */
+    .slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,10,8,0.25) 0%,
+        rgba(10,10,8,0.05) 30%,
+        rgba(10,10,8,0.05) 50%,
+        rgba(10,10,8,0.65) 85%,
+        rgba(10,10,8,0.95) 100%
+      );
+    }
+
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(10,10,8,0.5) 100%);
+    }
+
+    /* Hero content layer */
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 120px;
+      text-align: center;
+    }
+
+    /* Greeting pulse */
+    .hero-greeting {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-style: italic;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 1.2s var(--ease-expo) 0.4s forwards;
+      margin-bottom: 20px;
+    }
+
+    /* Main headline — changes per slide */
+    .hero-headlines {
+      position: relative;
+      height: 130px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-headline {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s var(--ease-silk), transform 1s var(--ease-silk);
+      pointer-events: none;
+    }
+
+    .hero-headline.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .hero-headline-main {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5.5vw, 76px);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--warm-white);
+      line-height: 1.05;
+      text-shadow: 0 4px 40px rgba(0,0,0,0.4);
+    }
+
+    .hero-headline-sub {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 2vw, 24px);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      margin-top: 12px;
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      margin: 28px auto;
+      opacity: 0;
+      animation: fadeIn 1.5s var(--ease-expo) 1.2s forwards;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 1.2s var(--ease-expo) 1.5s forwards;
+    }
+
+    .hero-meta-item {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.55);
+    }
+
+    .hero-meta-dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    /* Slide indicators */
+    .slide-indicators {
+      position: absolute;
+      right: 48px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .slide-dot {
+      width: 2px;
+      height: 24px;
+      background: rgba(245,240,232,0.25);
+      cursor: pointer;
+      transition: background 0.4s, height 0.4s var(--ease-silk);
+      position: relative;
+    }
+
+    .slide-dot::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 0%;
+      background: var(--gold);
+      transition: height linear;
+    }
+
+    .slide-dot.active {
+      height: 48px;
+      background: rgba(245,240,232,0.1);
+    }
+
+    .slide-dot.active::after {
+      height: 100%;
+      transition: height 6s linear;
+    }
+
+    /* Scroll prompt */
+    .scroll-prompt {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeIn 1.5s var(--ease-expo) 2.5s forwards;
+    }
+
+    .scroll-prompt span {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* Progress bar at top */
+    .hero-progress {
+      position: absolute;
+      top: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--teal-bright));
+      width: 0%;
+      z-index: 30;
+      transition: width linear;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SECTION: INTRO / BRAND REVEAL
+    ═══════════════════════════════════════════════════ */
+    #intro {
+      position: relative;
+      padding: 160px 80px;
+      background: var(--obsidian);
+      overflow: hidden;
+    }
+
+    #intro::before {
+      content: 'ÇIMUGHN';
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: clamp(80px, 15vw, 220px);
+      letter-spacing: 0.15em;
+      color: rgba(201,169,110,0.04);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .intro-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .intro-label {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .intro-label::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .intro-heading {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      color: var(--warm-white);
+      margin-bottom: 32px;
+    }
+
+    .intro-heading em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .intro-body {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.85;
+      color: rgba(245,240,232,0.7);
+      font-weight: 300;
+    }
+
+    .intro-body strong {
+      color: var(--warm-white);
+      font-weight: 400;
+    }
+
+    .intro-right {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .intro-word-card {
+      border-left: 1px solid rgba(201,169,110,0.25);
+      padding: 20px 28px;
+      background: rgba(201,169,110,0.03);
+      transition: background 0.4s, border-color 0.4s;
+      cursor: default;
+    }
+
+    .intro-word-card:hover {
+      background: rgba(201,169,110,0.07);
+      border-color: var(--gold);
+    }
+
+    .word-native {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .word-translation {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-style: italic;
+      color: rgba(245,240,232,0.55);
+      letter-spacing: 0.05em;
+    }
+
+    .word-meaning {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.35);
+      margin-top: 8px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SECTION: LIVING THE MAORI (EXPERIENCE BAR)
+    ═══════════════════════════════════════════════════ */
+    #experience-bar {
+      background: var(--stone);
+      border-top: 1px solid rgba(201,169,110,0.12);
+      border-bottom: 1px solid rgba(201,169,110,0.12);
+      padding: 56px 80px;
+      overflow: hidden;
+    }
+
+    .experience-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .experience-bar-label {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.6em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .experience-pills {
+      display: flex;
+      gap: 0;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .experience-pill {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 24px;
+      border-right: 1px solid rgba(201,169,110,0.12);
+      transition: background 0.4s;
+      cursor: default;
+      position: relative;
+    }
+
+    .experience-pill:last-child { border-right: none; }
+
+    .experience-pill:hover { background: rgba(201,169,110,0.05); }
+
+    .pill-icon {
+      font-size: 24px;
+      margin-bottom: 14px;
+      opacity: 0.8;
+    }
+
+    .pill-label {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-bottom: 8px;
+    }
+
+    .pill-native {
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .pill-meaning {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(245,240,232,0.5);
+    }
+
+    /* tooltip */
+    .pill-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--obsidian);
+      border: 1px solid rgba(201,169,110,0.3);
+      padding: 10px 16px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--gold-light);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 100;
+    }
+
+    .pill-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: rgba(201,169,110,0.3);
+    }
+
+    .experience-pill:hover .pill-tooltip { opacity: 1; }
+
+    /* ═══════════════════════════════════════════════════
+       SECTION: FLAGSHIP GAMEHLO
+    ═══════════════════════════════════════════════════ */
+    #gamehlo {
+      position: relative;
+      padding: 160px 80px;
+      background: var(--deep);
+      overflow: hidden;
+    }
+
+    .gamehlo-bg-text {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: clamp(100px, 20vw, 280px);
+      letter-spacing: 0.05em;
+      color: rgba(26,107,107,0.06);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .gamehlo-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .eyebrow-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(201,169,110,0.3), transparent);
+    }
+
+    .eyebrow-text {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.6em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .gamehlo-hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+
+    .img-frame {
+      position: relative;
+      overflow: hidden;
+      background: var(--stone);
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s var(--ease-silk);
+      filter: brightness(0.92) saturate(1.1);
+    }
+
+    .img-frame:hover img { transform: scale(1.05); }
+
+    .img-frame-tall { height: 580px; }
+    .img-frame-short { height: 580px; }
+
+    .gamehlo-grid-bottom {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2px;
+    }
+
+    .img-frame-med { height: 360px; }
+
+    .img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,8,0.7) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    .img-caption {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      z-index: 2;
+    }
+
+    .img-caption-main {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--warm-white);
+      display: block;
+    }
+
+    .img-caption-sub {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-style: italic;
+      color: rgba(245,240,232,0.55);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Text block next to images */
+    .gamehlo-text-panel {
+      padding: 60px 0;
+      max-width: 560px;
+    }
+
+    .gamehlo-heading {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      color: var(--warm-white);
+      margin-bottom: 8px;
+    }
+
+    .gamehlo-heading-native {
+      font-family: var(--font-serif);
+      font-size: clamp(14px, 1.8vw, 20px);
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+      letter-spacing: 0.12em;
+      margin-bottom: 36px;
+    }
+
+    .gamehlo-body {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.9;
+      color: rgba(245,240,232,0.68);
+      margin-bottom: 48px;
+    }
+
+    .gamehlo-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      margin-bottom: 48px;
+      background: rgba(201,169,110,0.12);
+    }
+
+    .stat-block {
+      background: var(--deep);
+      padding: 24px 20px;
+      transition: background 0.3s;
+    }
+
+    .stat-block:hover { background: rgba(201,169,110,0.05); }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-label {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* CTA Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--obsidian);
+      background: var(--gold);
+      padding: 18px 36px;
+      text-decoration: none;
+      transition: background 0.3s, gap 0.3s var(--ease-silk);
+      cursor: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      gap: 24px;
+    }
+
+    .btn-primary .arrow { font-size: 16px; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,169,110,0.4);
+      padding: 18px 36px;
+      text-decoration: none;
+      margin-left: 16px;
+      transition: background 0.3s, border-color 0.3s, gap 0.3s var(--ease-silk);
+      cursor: none;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(201,169,110,0.08);
+      border-color: var(--gold);
+      gap: 24px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SECTION: FOUR DESTINATIONS
+    ═══════════════════════════════════════════════════ */
+    #destinations {
+      padding: 160px 80px;
+      background: var(--obsidian);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #destinations::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(201,169,110,0.12) 20%, rgba(201,169,110,0.12) 80%, transparent);
+    }
+
+    .destinations-header {
+      text-align: center;
+      margin-bottom: 100px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--warm-white);
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-style: italic;
+      color: rgba(245,240,232,0.5);
+      letter-spacing: 0.05em;
+    }
+
+    .destinations-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .dest-card {
+      position: relative;
+      height: 560px;
+      overflow: hidden;
+      cursor: none;
+      background: var(--stone);
+    }
+
+    .dest-card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.9s var(--ease-silk);
+      filter: brightness(0.7) saturate(1.15);
+    }
+
+    .dest-card:hover .dest-card-bg { transform: scale(1.08); }
+
+    .dest-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10,10,8,0.95) 0%,
+        rgba(10,10,8,0.5) 45%,
+        rgba(10,10,8,0.1) 100%
+      );
+      transition: background 0.5s;
+      z-index: 1;
+    }
+
+    .dest-card:hover .dest-card-overlay {
+      background: linear-gradient(
+        to top,
+        rgba(10,10,8,0.98) 0%,
+        rgba(10,10,8,0.65) 55%,
+        rgba(10,10,8,0.2) 100%
+      );
+    }
+
+    .dest-card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px 28px;
+      z-index: 2;
+    }
+
+    .dest-number {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .dest-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      color: var(--warm-white);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .dest-vibe {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .dest-detail {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: rgba(245,240,232,0.45);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s var(--ease-expo), opacity 0.5s;
+      opacity: 0;
+    }
+
+    .dest-card:hover .dest-detail {
+      max-height: 120px;
+      opacity: 1;
+    }
+
+    .dest-tag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,0.7);
+      border: 1px solid rgba(201,169,110,0.25);
+      padding: 5px 12px;
+      margin-top: 14px;
+    }
+
+    /* Flagship badge */
+    .flagship-badge {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      z-index: 3;
+      font-family: var(--font-sans);
+      font-size: 8px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--obsidian);
+      background: var(--gold);
+      padding: 7px 14px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SECTION: GALLERY IMMERSIVE
+    ═══════════════════════════════════════════════════ */
+    #gallery {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--stone);
+    }
+
+    .gallery-track {
+      display: flex;
+      height: 100%;
+      will-change: transform;
+      transition: transform 0.8s var(--ease-silk);
+    }
+
+    .gallery-panel {
+      flex: 0 0 50vw;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.85) saturate(1.1);
+      transition: filter 0.5s;
+    }
+
+    .gallery-panel:hover img { filter: brightness(1) saturate(1.2); }
+
+    .gallery-panel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,8,0.8) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    .gallery-panel-label {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      z-index: 2;
+    }
+
+    .gallery-panel-label span {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 16px;
+      letter-spacing: 0.15em;
+      color: var(--warm-white);
+    }
+
+    .gallery-panel-label em {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--gold-light);
+      margin-top: 6px;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      z-index: 20;
+      display: flex;
+      gap: 2px;
+    }
+
+    .gallery-btn {
+      width: 48px;
+      height: 48px;
+      background: rgba(10,10,8,0.7);
+      border: 1px solid rgba(201,169,110,0.3);
+      color: var(--gold);
+      font-size: 18px;
+      cursor: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, border-color 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .gallery-btn:hover {
+      background: rgba(201,169,110,0.15);
+      border-color: var(--gold);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SECTION: GETTING HERE
+    ═══════════════════════════════════════════════════ */
+    #getting-here {
+      padding: 160px 80px;
+      background: var(--stone);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #getting-here::after {
+      content: '';
+      position: absolute;
+      right: -200px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,169,110,0.08);
+      pointer-events: none;
+    }
+
+    .getting-here-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .journey-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .journey-step {
+      display: flex;
+      gap: 28px;
+      padding: 32px 0;
+      border-bottom: 1px solid rgba(201,169,110,0.1);
+      position: relative;
+    }
+
+    .journey-step:first-child { padding-top: 0; }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      min-width: 28px;
+      padding-top: 4px;
+    }
+
+    .step-content {}
+
+    .step-title {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--warm-white);
+      margin-bottom: 8px;
+    }
+
+    .step-detail {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: rgba(245,240,232,0.55);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .step-native {
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: var(--gold-dim);
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SECTION: RESERVATION / FOOTER CTA
+    ═══════════════════════════════════════════════════ */
+    #reserve {
+      position: relative;
+      height: 90vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    #reserve .reserve-bg {
+      position: absolute;
+      inset: -5%;
+      width: 110%; height: 110%;
+      background-image: url('Kan_Maori.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.35) saturate(1.1);
+    }
+
+    #reserve::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(10,10,8,0.2) 0%, rgba(10,10,8,0.75) 100%);
+      z-index: 1;
+    }
+
+    .reserve-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      padding: 0 40px;
+    }
+
+    .reserve-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.6em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .reserve-eyebrow::before,
+    .reserve-eyebrow::after {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: rgba(201,169,110,0.5);
+    }
+
+    .reserve-heading {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--warm-white);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .reserve-sub {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-style: italic;
+      color: var(--gold-light);
+      margin-bottom: 48px;
+      letter-spacing: 0.05em;
+    }
+
+    .reserve-cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════ */
+    footer {
+      background: var(--obsidian);
+      border-top: 1px solid rgba(201,169,110,0.12);
+      padding: 80px 80px 40px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand {}
+
+    .footer-logo-main {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .footer-logo-sub {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,0.45);
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .footer-brand-text {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.4);
+      font-style: italic;
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: rgba(245,240,232,0.4);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 40px;
+      border-top: 1px solid rgba(201,169,110,0.1);
+    }
+
+    .footer-copy {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: rgba(245,240,232,0.25);
+    }
+
+    .footer-four-seasons {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-four-seasons::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: rgba(201,169,110,0.3);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       PARALLAX & SCROLL REVEAL
+    ═══════════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.35s; }
+    .reveal-delay-4 { transition-delay: 0.5s; }
+
+    /* ═══════════════════════════════════════════════════
+       KEYFRAMES
+    ═══════════════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* ═══════════════════════════════════════════════════
+       DESTINATION BACKGROUND IMAGES
+       (use Gamehlo_y_mahwani.png for all 4 for now — 
+       replace with per-destination images later)
+    ═══════════════════════════════════════════════════ */
+    .dest-bg-gamehlo  { background-image: url('Gamehlo y mahwani.png'); background-position: center; }
+    .dest-bg-qhalh    { background-image: url('Qhalumeresort.jpg'); background-position: center; }
+    .dest-bg-nyma     { background-image: url('Nyma.jpg'); background-position: center; }
+    .dest-bg-mahquana { background-image: url('Maqhuana.jpg'); background-position: center; }
+
+    /* ═══════════════════════════════════════════════════
+       GRAIN OVERLAY
+    ═══════════════════════════════════════════════════ */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       MOBILE (basic responsive)
+    ═══════════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+
+      #intro { padding: 100px 24px; }
+      .intro-inner { grid-template-columns: 1fr; gap: 40px; }
+
+      #experience-bar { padding: 48px 24px; }
+      .experience-pills { flex-wrap: wrap; }
+      .experience-pill { flex: 0 0 50%; border-bottom: 1px solid rgba(201,169,110,0.12); }
+
+      #gamehlo { padding: 100px 24px; }
+      .gamehlo-hero-grid { grid-template-columns: 1fr; }
+      .gamehlo-grid-bottom { grid-template-columns: 1fr; }
+      .img-frame-tall, .img-frame-short { height: 340px; }
+      .img-frame-med { height: 260px; }
+
+      #destinations { padding: 100px 24px; }
+      .destinations-grid { grid-template-columns: 1fr 1fr; }
+      .dest-card { height: 420px; }
+
+      #getting-here { padding: 100px 24px; }
+      .getting-here-inner { grid-template-columns: 1fr; gap: 60px; }
+
+      #reserve { height: 70vh; }
+      .reserve-cta-group { flex-direction: column; align-items: center; }
+
+      footer { padding: 60px 24px 30px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── GRAIN OVERLAY ─── -->
+<div class="grain"></div>
+
+<!-- ─── CUSTOM CURSOR ─── -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════ -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-primary">ÇIMUGHN KĀN MAORI</span>
+    <span class="nav-logo-sub">A Four Seasons Resort · Gamehlo, Mahsu</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#gamehlo">The Sanctum</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#getting-here">Arrive</a></li>
+  </ul>
+
+  <a href="#reserve" class="nav-cta">Reserve a Stay</a>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO SLIDESHOW
+═══════════════════════════════════════════════ -->
+<section id="hero" aria-label="Hero">
+
+  <!-- Progress bar -->
+  <div class="hero-progress" id="hero-progress"></div>
+
+  <!-- SLIDE 1 — Sovereign View -->
+  <div class="slide slide-1 active" data-slide="0">
+    <div class="slide-img"></div>
+  </div>
+
+  <!-- SLIDE 2 — Aerial Resort -->
+  <div class="slide slide-2" data-slide="1">
+    <div class="slide-img"></div>
+  </div>
+
+  <!-- SLIDE 3 — Beachfront -->
+  <div class="slide slide-3" data-slide="2">
+    <div class="slide-img"></div>
+  </div>
+
+  <!-- SLIDE 4 — Room View -->
+  <div class="slide slide-4" data-slide="3">
+    <div class="slide-img"></div>
+  </div>
+
+  <!-- Hero text content -->
+  <div class="hero-content">
+    <p class="hero-greeting">Raiyemdaiké — Welcome to Mahsu — Yerí</p>
+
+    <div class="hero-headlines">
+
+      <div class="hero-headline active" data-headline="0">
+        <h1 class="hero-headline-main">Te'ara Ma'h Mahsu</h1>
+        <span class="hero-headline-sub">Africa's 55th Jewel · 630,000 km² of the Gulf of Guinea</span>
+      </div>
+
+      <div class="hero-headline" data-headline="1">
+        <h1 class="hero-headline-main">Çimughn kān Maori</h1>
+        <span class="hero-headline-sub">× Four Seasons · Place of Rest for the People</span>
+      </div>
+
+      <div class="hero-headline" data-headline="2">
+        <h1 class="hero-headline-main">Te'a Auça · Te'a Çimughn</h1>
+        <span class="hero-headline-sub">The Kitchen · The Spa · The Activities Beach</span>
+      </div>
+
+      <div class="hero-headline" data-headline="3">
+        <h1 class="hero-headline-main">Gamehlo'ña'awah'u</h1>
+        <span class="hero-headline-sub">The Azure Sanctuary · Gamehlo, South Offshore</span>
+      </div>
+
+    </div>
+
+    <div class="hero-divider"></div>
+
+    <div class="hero-meta">
+      <span class="hero-meta-item">Gamehlo · 35,201 km²</span>
+      <span class="hero-meta-dot"></span>
+      <span class="hero-meta-item">Gulf of Guinea</span>
+      <span class="hero-meta-dot"></span>
+      <span class="hero-meta-item">Four Seasons Residences</span>
+    </div>
+  </div>
+
+  <!-- Slide dots -->
+  <div class="slide-indicators" role="tablist" aria-label="Slides">
+    <div class="slide-dot active" data-target="0" role="tab" aria-label="Slide 1"></div>
+    <div class="slide-dot" data-target="1" role="tab" aria-label="Slide 2"></div>
+    <div class="slide-dot" data-target="2" role="tab" aria-label="Slide 3"></div>
+    <div class="slide-dot" data-target="3" role="tab" aria-label="Slide 4"></div>
+  </div>
+
+  <!-- Scroll prompt -->
+  <div class="scroll-prompt" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     INTRO / BRAND REVEAL
+═══════════════════════════════════════════════ -->
+<section id="intro" aria-label="Brand Introduction">
+  <div class="intro-inner">
+
+    <div class="intro-left">
+      <p class="intro-label reveal">The Name · The Place · The Promise</p>
+      <h2 class="intro-heading reveal reveal-delay-1">
+        A word that holds<br>
+        <em>a world of meaning</em>
+      </h2>
+      <p class="intro-body reveal reveal-delay-2">
+        <strong>Çimughn kān Maori</strong> cannot be reduced to a single translation.
+        It is a place of peace for the people. A sanctuary of quietude on the Gamehlo coast.
+        Defined by its seamless integration into the volcanic landscape, We offer a bespoke collection of experiences, from private aviation tours, to exclusive access to the island's hidden geothermal baths.
+        Çimughn Kān Maori is more than a destination; it is the <em>definitive</em> standard of <em>Mahsuwi</em> <em>hospitality</em>.
+        <br><br> Raiyemdaiké voh Çimughn Kān Maori : <strong>A place of rest for the people.</strong>
+      </p>
+    </div>
+
+    <div class="intro-right">
+      <div class="intro-word-card reveal">
+        <div class="word-native">Çimughn</div>
+        <div class="word-translation">"Place · Rest · Voice · Peace"</div>
+        <div class="word-meaning">Core name · Multiple simultaneous meanings</div>
+      </div>
+      <div class="intro-word-card reveal reveal-delay-1">
+        <div class="word-native">kān</div>
+        <div class="word-translation">"To · From · And · It · The connective"</div>
+        <div class="word-meaning">Bashuwi particle · binds concept to people</div>
+      </div>
+      <div class="intro-word-card reveal reveal-delay-2">
+        <div class="word-native">Maori</div>
+        <div class="word-translation">"My people · I exist · My identity"</div>
+        <div class="word-meaning">Bashuwi identity word · state of being</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     EXPERIENCE BAR — LIVING THE MAORI
+═══════════════════════════════════════════════ -->
+<section id="experience-bar" aria-label="Cultural Experience">
+  <div class="experience-bar-inner">
+
+    <p class="experience-bar-label reveal">Living the Mahsuwi way — Experience Mahsu with Çimughn.</p>
+
+    <div class="experience-pills reveal reveal-delay-1">
+
+      <div class="experience-pill">
+        <div class="pill-icon">🌋</div>
+        <div class="pill-label">Greeting</div>
+        <div class="pill-native">Soak in Splendour</div>
+        <div class="pill-meaning">Enrich your skin with volcanic wellness retreats.</div>
+        <div class="pill-tooltip">"Private excursions to inland geothermal "mud pots" where you can soak in mineral-rich, skin-healing sludge.</div>
+      </div>
+
+      <div class="experience-pill">
+        <div class="pill-icon">🐟</div>
+        <div class="pill-label">The Catch</div>
+        <div class="pill-native">Yvon</div>
+        <div class="pill-meaning">Fish · prepared by world-class chefs</div>
+        <div class="pill-tooltip">Fresh from clear waters of the gulf· Prepared to taste · Dine like a mahsuwi @ Çimughn.</div>
+      </div>
+
+      <div class="experience-pill">
+        <div class="pill-icon">🍚</div>
+        <div class="pill-label">Staple</div>
+        <div class="pill-native">Rice and Fonio</div>
+        <div class="pill-meaning">Rice/Fonio · Traditional dishes</div>
+        <div class="pill-tooltip">The cornerstone of every Mahsuwis table is Rice/Fonio with yams · Dine like a Mahsuwi at Çimughn</div>
+      </div>
+
+      <div class="experience-pill">
+        <div class="pill-icon">✦</div>
+        <div class="pill-label">Spa</div>
+        <div class="pill-native">Te'a Çimughn</div>
+        <div class="pill-meaning">Deep tissue massage · Traditional treatments </div>
+        <div class="pill-tooltip">Te'a means "the" in Bashuwi.</div>
+      </div>
+
+      <div class="experience-pill">
+        <div class="pill-icon">🍽</div>
+        <div class="pill-label">Dining</div>
+        <div class="pill-native">Te'a Auça</div>
+        <div class="pill-meaning">The Kitchen.</div>
+        <div class="pill-tooltip">Meals prepared by world class chefs; tailored to your taste.</div>
+      </div>
+
+      <div class="experience-pill">
+        <div class="pill-icon">⛵</div>
+        <div class="pill-label">Private Travels</div>
+        <div class="pill-native">Airport → Çimughn Kān Maori</div>
+        <div class="pill-meaning">Private transits to make your travels smooth.</div>
+        <div class="pill-tooltip">Private shuttles from AmaQhawe, the national capital, to Çimughn Kān Maori, Gamehlo.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FLAGSHIP: GAMEHLO
+═══════════════════════════════════════════════ -->
+<section id="gamehlo" aria-label="Gamehlo Flagship Resort">
+
+  <div class="gamehlo-bg-text" aria-hidden="true">GAMEHLO</div>
+
+  <div class="gamehlo-inner">
+
+    <!-- Eyebrow -->
+    <div class="section-eyebrow reveal">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">I · Flagship Residence · South Offshore</span>
+      <div class="eyebrow-line" style="background: linear-gradient(to left, rgba(201,169,110,0.3), transparent);"></div>
+    </div>
+
+    <!-- Two-column: text + image grid -->
+    <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start;">
+
+      <div class="gamehlo-text-panel">
+        <h2 class="gamehlo-heading reveal">The Azure<br>Sanctuary</h2>
+        <span class="gamehlo-heading-native reveal reveal-delay-1">Gamehlo Te'ara Ma'h Ma'hwa</span>
+        <p class="gamehlo-body reveal reveal-delay-2">
+          Set upon the southern coast of the main island, Çimughn kān Maori Gamehlo 
+          crowns the cliffs overseeing <em>Hanguwi Kéña.</em> 
+          Over-water villas, mountain villas, beachfront villas, all echo the island's distinct coastal rooftops. 
+          The air carries salt and frangipani. The light turns amber at 17:00 
+          and does not leave gently.
+          <br><br>
+          Every aspect of Çimughn kān Maori Gamehlo is designed to immerse you in the natural beauty and cultural richness of the island, while providing the utmost comfort and exclusivity.
+        </p>
+
+        <div class="gamehlo-stats reveal reveal-delay-2">
+          <div class="stat-block">
+            <span class="stat-number">35,201</span>
+            <span class="stat-label">km² · Island of Gamehlo</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-number">4</span>
+            <span class="stat-label">Exclusive Destinations Across Mahsu</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-number">∞</span>
+            <span class="stat-label">Horizon Pool Views</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-number">6</span>
+            <span class="stat-label">Languages · English, Bashuwi, Hanguwi Creole, Korean, Spanish, and Portugese</span>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-3">
+          <a href="#reserve" class="btn-primary">
+            Reserve Gamehlo <span class="arrow">→</span>
+          </a>
+          <a href="#destinations" class="btn-ghost">
+            All Residences <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Image mosaic -->
+      <div class="reveal reveal-delay-1">
+        <div class="gamehlo-hero-grid">
+          <div class="img-frame img-frame-tall">
+            <img src="Kan Maori.jpg" alt="Çimughn kān Maori aerial view, Gamehlo" loading="lazy">
+            <div class="img-overlay"></div>
+            <div class="img-caption">
+              <span class="img-caption-main">AZURE SANCTUM</span>
+              <span class="img-caption-sub">Gamehlo · South Offshore</span>
+            </div>
+          </div>
+          <div class="img-frame img-frame-short">
+            <img src="Restaurant.jpg" alt="Beachfront dining and pathways at Çimughn kān Maori" loading="lazy">
+            <div class="img-overlay"></div>
+            <div class="img-caption">
+              <span class="img-caption-main">TE'A AUÇA</span>
+              <span class="img-caption-sub">Dining Area · Private Beach · Spa</span>
+            </div>
+          </div>
+        </div>
+        <div class="gamehlo-grid-bottom">
+          <div class="img-frame img-frame-med">
+            <img src="Sea Çimughn.jpg" alt="Sunset villa suite with ocean view" loading="lazy">
+            <div class="img-overlay"></div>
+            <div class="img-caption">
+              <span class="img-caption-main">HANGUWI KÉÑA SUITE</span>
+              <span class="img-caption-sub">Beautiful Sunsets · Ocean Mountain View</span>
+            </div>
+          </div>
+          <div class="img-frame img-frame-med">
+            <img src="Room Çimughn.jpg" alt="Villa bedroom with pool and sea views" loading="lazy">
+            <div class="img-overlay"></div>
+            <div class="img-caption">
+              <span class="img-caption-main">VILLA DOLCE VITA</span>
+              <span class="img-caption-sub">Private Pool · Seawater Terrace · Beautiful sunset</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOUR DESTINATIONS
+═══════════════════════════════════════════════ -->
+<section id="destinations" aria-label="Our Four Residences">
+  <div class="destinations-header">
+    <p class="intro-label reveal" style="justify-content: center; margin-bottom: 16px;">Discover Our Destinations</p>
+    <h2 class="section-title reveal reveal-delay-1">Four Residences.<br>One Mahsu.</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Each climate. Each dialect. Each coast. Yours.</p>
+  </div>
+
+  <div class="destinations-grid reveal reveal-delay-1">
+
+    <!-- I. GAMEHLO (Flagship) -->
+    <div class="dest-card">
+      <div class="dest-card-bg dest-bg-gamehlo"></div>
+      <div class="dest-card-overlay"></div>
+      <div class="flagship-badge">Flagship</div>
+      <div class="dest-card-content">
+        <span class="dest-number">I</span>
+        <span class="dest-name">Gamehlo</span>
+        <span class="dest-vibe">"The Azure Sanctuary"</span>
+        <p class="dest-detail">
+          South offshore · 35,201 km²<br>
+          Crystal waters of Hanguwi Kéña<br>
+          Bashuwi &amp; Hanguwi Creole<br>
+          Over-water villas · Reef diving
+        </p>
+        <a href="gamehlo.html" class="btn-ghost">
+        Explore <span class="arrow">→</span>
+      </a>
+      </div>
+    </div>
+
+    <!-- II. QHA'LH'ÛUME -->
+    <div class="dest-card">
+      <div class="dest-card-bg dest-bg-qhalh"></div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <span class="dest-number">II</span>
+        <span class="dest-name">Qha'Lh'ûume</span>
+        <span class="dest-vibe">"The Highland and Plateau"</span>
+        <p class="dest-detail">
+          North-west volcanic interior<br>
+          Lowest rainfall · Cool mountain air<br>
+          Girañ highland dialect<br>
+          Extinct volcanic plug hikes
+        </p>
+        <span class="dest-tag">Coming 2027</span>
+      </div>
+    </div>
+
+    <!-- III. NY'MA -->
+    <div class="dest-card">
+      <div class="dest-card-bg dest-bg-nyma"></div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <span class="dest-number">III</span>
+        <span class="dest-name">Ny'ma</span>
+        <span class="dest-vibe">"Discover Ny'ma with Çimughn."</span>
+        <p class="dest-detail">
+          Eastern peninsula · 2,500 yr old state<br>
+          Ñuwim indigenous heritage<br>
+          Ancient ruins · Private guided tours<br>
+          The oldest ground in Mahsu
+        </p>
+        <span class="dest-tag">Coming 2027</span>
+      </div>
+    </div>
+
+    <!-- IV. MA'HQUANA -->
+    <div class="dest-card">
+      <div class="dest-card-bg dest-bg-mahquana"></div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <span class="dest-number">IV</span>
+        <span class="dest-name">Ma'hquana</span>
+        <span class="dest-vibe">"The Sunset Head"</span>
+        <p class="dest-detail">
+          Far western tip of the island<br>
+          Pristine Juwanni coast<br>
+          Exclusive rainforest treks<br>
+          Last light on Mahsu
+        </p>
+        <span class="dest-tag">Coming 2027</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     GALLERY SLIDER
+═══════════════════════════════════════════════ -->
+<section id="gallery" aria-label="Gallery">
+
+  <div class="gallery-track" id="gallery-track">
+
+    <div class="gallery-panel">
+      <img src="Gulf sea.jpeg" alt="Satelite view of Mahsu" loading="lazy">
+      <div class="gallery-panel-overlay"></div>
+      <div class="gallery-panel-label">
+        <span>The Beach from Above</span>
+        <em>Gamehlo · Mahsu · Gulf of Guinea</em>
+      </div>
+    </div>
+
+    <div class="gallery-panel">
+      <img src="Gamehlo y mahwani.png" alt="Beachfront view of the Island" loading="lazy">
+      <div class="gallery-panel-overlay"></div>
+      <div class="gallery-panel-label">
+        <span>Sunny day @ Çimughn</span>
+        <em>Activities Beach</em>
+      </div>
+    </div>
+
+    <div class="gallery-panel">
+      <img src="Sea Çimughn.jpg" alt="Hanguwi Kéña suite at golden hour" loading="lazy">
+      <div class="gallery-panel-overlay"></div>
+      <div class="gallery-panel-label">
+        <span>Hanguwi Kéña Suite</span>
+        <em>Island · Ocean · Mountain in One Frame</em>
+      </div>
+    </div>
+
+    <div class="gallery-panel">
+      <img src="Salize Çimughn.jpg" alt="Forest villa with private pool" loading="lazy">
+      <div class="gallery-panel-overlay"></div>
+      <div class="gallery-panel-label">
+        <span>The Forest Villa</span>
+        <em>Private pool · Rainforest immersion</em>
+      </div>
+    </div>
+
+    <div class="gallery-panel">
+      <img src="Room Çimughn.jpg" alt="Villa bedroom at water's edge" loading="lazy">
+      <div class="gallery-panel-overlay"></div>
+      <div class="gallery-panel-label">
+        <span>Villa Dolce Vita Villa</span>
+        <em>Seawater terrace · Carved headboard</em>
+      </div>
+    </div>
+
+    <div class="gallery-panel">
+      <img src="Gamehlo y mahwani.png" alt="Gamehlo island aerial satellite" loading="lazy">
+      <div class="gallery-panel-overlay"></div>
+      <div class="gallery-panel-label">
+        <span>Gamehlo Te'ara Ma'h Ma'hwa</span>
+        <em>The Islands of beauty</em>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Gallery navigation -->
+  <div class="gallery-nav">
+    <button class="gallery-btn" id="gallery-prev" aria-label="Previous">←</button>
+    <button class="gallery-btn" id="gallery-next" aria-label="Next">→</button>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     GETTING HERE
+═══════════════════════════════════════════════ -->
+<section id="getting-here" aria-label="Getting Here">
+  <div class="getting-here-inner">
+
+    <div>
+      <p class="intro-label reveal">Arrive · Çimughn kān Maori</p>
+      <h2 class="section-title reveal reveal-delay-1" style="font-size: clamp(28px,3.5vw,44px); margin-bottom: 8px;">The Journey<br>Is Part of It.</h2>
+      <p class="section-subtitle reveal reveal-delay-2" style="font-size: 16px; margin-bottom: 0;">Every step is a journey towards peace and sanctity</p>
+    </div>
+
+    <div class="journey-steps">
+
+      <div class="journey-step reveal">
+        <span class="step-num">01</span>
+        <div class="step-content">
+          <div class="step-title">Fly Into AmaQhawe</div>
+          <div class="step-detail">The national capital of Mahsu. International arrivals welcomed daily. Your concierge awaits you.</div>
+          <span class="step-native">AmaQhawe International</span>
+        </div>
+      </div>
+
+      <div class="journey-step reveal reveal-delay-1">
+        <span class="step-num">02</span>
+        <div class="step-content">
+          <div class="step-title">Private Transfer</div>
+          <div class="step-detail">Your private shuttle departs from AmaQhawe — an unhurried passage through the island's interior.</div>
+          <span class="step-native">Çimughn kān Maori Transfer Service</span>
+        </div>
+      </div>
+
+      <div class="journey-step reveal reveal-delay-2">
+        <span class="step-num">03</span>
+        <div class="step-content">
+          <div class="step-title">The Gamehlo Ferry</div>
+          <div class="step-detail">A private crossing from the main coast to the Gamehlo peninsula and to the Resort. The island opens before you.</div>
+          <span class="step-native">Gamehlo Ferry · South Offshore Crossing</span>
+        </div>
+      </div>
+
+      <div class="journey-step reveal reveal-delay-3">
+        <span class="step-num">04</span>
+        <div class="step-content">
+          <div class="step-title">You made it! You Have Arrived.</div>
+          <div class="step-detail">A cold towel. A glass of coconut water. Your carved villa door opens. Adventure begins.</div>
+          <span class="step-native">Anything, Anywhere, All at once. 24/7 services.</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     RESERVATION CTA
+═══════════════════════════════════════════════ -->
+<section id="reserve" aria-label="Make a Reservation">
+  <div class="reserve-bg"></div>
+  <div class="reserve-content">
+    <p class="reserve-eyebrow reveal">Begin Your Stay</p>
+    <h2 class="reserve-heading reveal reveal-delay-1">Rest Here.<br>With Your People.</h2>
+    <p class="reserve-sub reveal reveal-delay-2">Çimughn kān Maori × Four Seasons · Gamehlo</p>
+    <div class="reserve-cta-group reveal reveal-delay-3">
+      <a href="booking.html" class="btn-primary">
+        Reserve a Villa <span class="arrow">→</span>
+      </a>
+      <a href="#destinations" class="btn-ghost">
+        Explore All Residences <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+
+    <div class="footer-brand">
+      <span class="footer-logo-main">ÇIMUGHN KĀN MAORI</span>
+      <span class="footer-logo-sub">A Four Seasons Resort · Gamehlo, Mahsu</span>
+      <p class="footer-brand-text">
+        "A place of rest for the people". Come and experience a journey like never before. Explore the volcanic peaks of Gamehlo, to the rainforests, mountains, and relax on the beaches. What are you waiting for? Çimughn awaits you.
+      </p>
+    </div>
+
+    <div>
+      <p class="footer-col-title">The Resort</p>
+      <ul class="footer-links">
+        <li><a href="#gamehlo">Soak in splendour</a></li>
+        <li><a href="#">Te'a Auça — Dining</a></li>
+        <li><a href="#">Te'a Çimughn — Spa</a></li>
+        <li><a href="#">Activities Beach</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Destinations</p>
+      <ul class="footer-links">
+        <li><a href="#">I — Gamehlo</a></li>
+        <li><a href="#">II — Qha'Lh'ûume</a></li>
+        <li><a href="#">III — Ny'ma</a></li>
+        <li><a href="#">IV — Ma'hquana</a></li>
+        <li><a href="mailto:ledome24@gmail.com">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Plan Your Stay</p>
+      <ul class="footer-links">
+        <li><a href="#getting-here">Getting Here</a></li>
+        <li><a href="#reserve">Reservations</a></li>
+        <li><a href="#">Four Seasons Partnership</a></li>
+        <li><a href="#">Mahsu · National Tourism</a></li>
+        <li><a href="#">Bashuwi Language Guide</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Çimughn kān Maori. All rights reserved. Gamehlo, Mahsu.</span>
+    <span class="footer-four-seasons">A Four Seasons Residence · Gulf of Guinea</span>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+/* ─── CUSTOM CURSOR ─── */
+const cursor     = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mouseX = 0, mouseY = 0;
+let ringX  = 0, ringY  = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top  = mouseY + 'px';
+});
+
+/* Lag on ring for smooth trailing */
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top  = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+/* Cursor expand on hover */
+document.querySelectorAll('a, button, .dest-card, .img-frame, .experience-pill').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width  = '16px';
+    cursor.style.height = '16px';
+    cursorRing.style.width  = '56px';
+    cursorRing.style.height = '56px';
+    cursorRing.style.borderColor = 'rgba(201,169,110,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width  = '8px';
+    cursor.style.height = '8px';
+    cursorRing.style.width  = '36px';
+    cursorRing.style.height = '36px';
+    cursorRing.style.borderColor = 'rgba(201,169,110,0.5)';
+  });
+});
+
+
+/* ─── NAVIGATION SCROLL ─── */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+
+/* ─── HERO SLIDESHOW ─── */
+const slides      = document.querySelectorAll('.slide');
+const headlines   = document.querySelectorAll('.hero-headline');
+const dots        = document.querySelectorAll('.slide-dot');
+const progress    = document.getElementById('hero-progress');
+const SLIDE_DUR   = 6000;  // ms per slide
+let   currentSlide = 0;
+let   slideTimer;
+let   progressStart;
+
+function goToSlide(idx) {
+  slides[currentSlide].classList.remove('active');
+  slides[currentSlide].classList.add('prev');
+  headlines[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+
+  setTimeout(() => {
+    slides[currentSlide].classList.remove('prev');
+    currentSlide = idx;
+    slides[currentSlide].classList.add('active');
+    headlines[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+    startProgress();
+  }, 50);
+}
+
+function nextSlide() {
+  goToSlide((currentSlide + 1) % slides.length);
+}
+
+function startProgress() {
+  progress.style.transition = 'none';
+  progress.style.width = '0%';
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      progress.style.transition = `width ${SLIDE_DUR}ms linear`;
+      progress.style.width = '100%';
+    });
+  });
+  clearInterval(slideTimer);
+  slideTimer = setInterval(nextSlide, SLIDE_DUR);
+}
+
+dots.forEach(dot => {
+  dot.addEventListener('click', () => {
+    const target = parseInt(dot.dataset.target);
+    clearInterval(slideTimer);
+    goToSlide(target);
+  });
+});
+
+startProgress();
+
+
+/* ─── GALLERY SLIDER ─── */
+const track     = document.getElementById('gallery-track');
+const prevBtn   = document.getElementById('gallery-prev');
+const nextBtn   = document.getElementById('gallery-next');
+const panels    = track.querySelectorAll('.gallery-panel');
+let   galIndex  = 0;
+const panelW    = () => window.innerWidth * 0.5;
+
+function moveGallery(dir) {
+  const max = panels.length - 2;
+  galIndex  = Math.max(0, Math.min(galIndex + dir, max));
+  track.style.transform = `translateX(-${galIndex * panelW()}px)`;
+}
+
+prevBtn.addEventListener('click', () => moveGallery(-1));
+nextBtn.addEventListener('click', () => moveGallery(1));
+
+/* Touch/drag for gallery */
+let touchStartX = 0;
+track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+track.addEventListener('touchend',   e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 50) moveGallery(dx < 0 ? 1 : -1);
+});
+
+
+/* ─── SCROLL REVEAL (IntersectionObserver) ─── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => revealObs.observe(el));
+
+
+/* ─── PARALLAX ON SCROLL ─── */
+const heroSection = document.getElementById('hero');
+const slideImgs   = document.querySelectorAll('.slide-img');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const heroH   = heroSection.offsetHeight;
+
+  if (scrollY < heroH) {
+    const pct = scrollY / heroH;
+    slideImgs.forEach(img => {
+      img.style.transform = `scale(1) translateY(${scrollY * 0.25}px)`;
+    });
+  }
+
+  /* Gamehlo bg text parallax */
+  const bgText = document.querySelector('.gamehlo-bg-text');
+  if (bgText) {
+    const rect = bgText.parentElement.getBoundingClientRect();
+    bgText.style.transform = `translate(-50%, calc(-50% + ${rect.top * -0.08}px))`;
+  }
+});
+
+
+/* ─── KEYBOARD NAV FOR SLIDES ─── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') nextSlide();
+  if (e.key === 'ArrowLeft')  goToSlide((currentSlide - 1 + slides.length) % slides.length);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Activities · Çimughn kān Maori × Four Seasons</title>
+<link rel="icon" type="image/png" href="Branddesign.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A96E;--gold-light:#E8D5A8;--gold-dim:#8A6C3E;
+  --obsidian:#0A0A08;--deep:#0F0E0C;--stone:#1C1A16;--panel:#161410;
+  --warm-white:#F5F0E8;--teal:#1A6B6B;--teal-bright:#2CA8A8;
+  --font-display:'Cinzel',serif;--font-serif:'Cormorant Garamond',serif;--font-sans:'Jost',sans-serif;
+  --ease-silk:cubic-bezier(0.25,0.46,0.45,0.94);--ease-expo:cubic-bezier(0.19,1,0.22,1);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--obsidian);color:var(--warm-white);font-family:var(--font-sans);font-weight:300;overflow-x:hidden;cursor:none;}
+::selection{background:var(--gold);color:var(--obsidian);}
+#cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,169,110,.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .4s,height .4s;}
+.grain{position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+
+nav{position:fixed;top:0;left:0;right:0;height:76px;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(10,10,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,169,110,.12);}
+.nav-logo{text-decoration:none;display:flex;flex-direction:column;}
+.nav-logo-main{font-family:var(--font-display);font-size:14px;letter-spacing:.25em;color:var(--gold);}
+.nav-logo-sub{font-family:var(--font-sans);font-size:9px;letter-spacing:.35em;color:rgba(201,169,110,.45);text-transform:uppercase;margin-top:3px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-family:var(--font-sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,240,232,.7);text-decoration:none;position:relative;transition:color .3s;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .4s var(--ease-expo);}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{font-family:var(--font-sans);font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.4);padding:11px 22px;text-decoration:none;transition:all .3s;}
+.nav-cta:hover{background:var(--gold);color:var(--obsidian);}
+
+/* HERO */
+.act-hero{position:relative;height:88vh;overflow:hidden;}
+.act-hero-bg{position:absolute;inset:-5%;width:110%;height:110%;background:url('Gamehlo_y_mahwani.png') center 40%/cover;filter:brightness(.45) saturate(1.2);}
+.act-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,8,.1) 0%,rgba(10,10,8,.05) 40%,rgba(10,10,8,.75) 85%,rgba(10,10,8,1) 100%);}
+.act-hero-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:90px;text-align:center;z-index:10;}
+.act-hero-eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.65em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;opacity:0;animation:fadeUp .9s var(--ease-expo) .3s forwards;}
+.act-hero-title{font-family:var(--font-display);font-size:clamp(40px,7vw,88px);font-weight:400;letter-spacing:.1em;color:var(--warm-white);line-height:1;margin-bottom:14px;opacity:0;animation:fadeUp .9s var(--ease-expo) .6s forwards;}
+.act-hero-sub{font-family:var(--font-serif);font-size:clamp(16px,2vw,21px);font-style:italic;color:var(--gold-light);opacity:0;animation:fadeUp .9s var(--ease-expo) .9s forwards;max-width:600px;}
+
+/* CONCIERGE NOTE */
+.concierge-note{background:var(--stone);border-top:1px solid rgba(201,169,110,.12);border-bottom:1px solid rgba(201,169,110,.12);padding:40px 60px;}
+.cn-inner{max-width:1000px;margin:0 auto;display:flex;gap:32px;align-items:flex-start;}
+.cn-icon{font-size:32px;flex-shrink:0;opacity:.7;margin-top:4px;}
+.cn-text{}
+.cn-title{font-family:var(--font-display);font-size:16px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:8px;}
+.cn-body{font-family:var(--font-serif);font-size:16px;color:rgba(245,240,232,.55);line-height:1.8;font-style:italic;}
+
+/* SECTION SHARED */
+.section-wrap{max-width:1280px;margin:0 auto;padding:100px 60px;}
+.eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+.section-title{font-family:var(--font-display);font-size:clamp(26px,4vw,48px);font-weight:400;letter-spacing:.08em;color:var(--warm-white);margin-bottom:12px;line-height:1.15;}
+.section-sub{font-family:var(--font-serif);font-size:17px;font-style:italic;color:rgba(245,240,232,.5);margin-bottom:52px;line-height:1.7;}
+
+/* ACTIVITIES GRID */
+.activities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.act-card{background:var(--stone);border:1px solid rgba(201,169,110,.06);overflow:hidden;transition:border-color .4s,transform .4s var(--ease-silk);cursor:none;}
+.act-card:hover{border-color:rgba(201,169,110,.25);transform:translateY(-3px);}
+.act-card-img{position:relative;height:220px;overflow:hidden;}
+.act-card-img-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s var(--ease-silk);filter:brightness(.75) saturate(1.1);}
+.act-card:hover .act-card-img-bg{transform:scale(1.08);}
+.act-card-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,8,.7),transparent 60%);}
+.act-card-cost-badge{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--font-sans);font-size:7px;letter-spacing:.3em;text-transform:uppercase;padding:5px 10px;}
+.badge-standard{color:rgba(245,240,232,.6);border:1px solid rgba(245,240,232,.2);}
+.badge-premium{color:var(--gold);border:1px solid rgba(201,169,110,.3);}
+.badge-expedition{color:#E86E6E;border:1px solid rgba(232,110,110,.3);}
+.act-card-body{padding:22px 20px 24px;}
+.act-card-icon{font-size:18px;margin-bottom:10px;}
+.act-card-name{font-family:var(--font-display);font-size:15px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:6px;}
+.act-card-desc{font-family:var(--font-serif);font-size:13px;font-style:italic;color:rgba(245,240,232,.5);line-height:1.7;margin-bottom:14px;}
+.act-tier-access{display:flex;flex-direction:column;gap:4px;}
+.tier-access-row{display:flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:8px;letter-spacing:.2em;}
+.tier-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.dot-t1{background:rgba(245,240,232,.3);}
+.dot-t2{background:var(--gold-dim);}
+.dot-t3{background:var(--gold);}
+.tier-access-label{color:rgba(245,240,232,.4);}
+
+/* FEATURED ACTIVITY: MOUNT MAI */
+.featured-act{background:var(--deep);padding:0;}
+.featured-act-inner{max-width:1280px;margin:0 auto;}
+.featured-act-hero{position:relative;height:70vh;overflow:hidden;}
+.featured-act-hero-bg{position:absolute;inset:0;background:url('image_6998e56f.png') center/cover;filter:brightness(.4) saturate(1.1);}
+.featured-act-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,8,.1),rgba(10,10,8,.85));}
+.featured-act-hero-content{position:absolute;bottom:0;left:0;right:0;padding:60px;z-index:2;}
+.feat-eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.6em;text-transform:uppercase;color:var(--teal-bright);margin-bottom:12px;display:flex;align-items:center;gap:12px;}
+.feat-eyebrow::before{content:'';width:24px;height:1px;background:var(--teal-bright);}
+.feat-title{font-family:var(--font-display);font-size:clamp(28px,5vw,64px);letter-spacing:.08em;color:var(--warm-white);line-height:1.05;margin-bottom:10px;}
+.feat-sub{font-family:var(--font-serif);font-size:18px;font-style:italic;color:var(--gold-light);}
+.featured-act-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.fab-text{padding:60px;}
+.fab-body{font-family:var(--font-serif);font-size:17px;color:rgba(245,240,232,.65);line-height:1.95;margin-bottom:28px;}
+.fab-facts{display:flex;flex-direction:column;gap:0;margin-bottom:32px;}
+.fab-fact{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(201,169,110,.08);}
+.fab-fact-icon{font-size:16px;flex-shrink:0;margin-top:2px;}
+.fab-fact-text{font-family:var(--font-sans);font-size:10px;letter-spacing:.15em;color:rgba(245,240,232,.55);line-height:1.7;}
+.fab-fact-text strong{color:var(--warm-white);font-weight:400;display:block;margin-bottom:2px;}
+.fab-visual{position:relative;overflow:hidden;}
+.fab-visual img{width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(1.15);}
+.fab-visual-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--deep) 0%,transparent 30%);}
+
+/* NEIGHBOURING ISLANDS */
+.islands-section{background:var(--stone);padding:80px 0;}
+.islands-inner{max-width:1280px;margin:0 auto;padding:0 60px;}
+.islands-title-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:20px;}
+.islands-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;}
+.island-card{background:var(--panel);border:1px solid rgba(201,169,110,.08);padding:24px 20px;transition:border-color .3s,background .3s;cursor:none;}
+.island-card:hover{border-color:rgba(201,169,110,.3);background:rgba(201,169,110,.04);}
+.island-card-name{font-family:var(--font-display);font-size:14px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:4px;}
+.island-card-native{font-family:var(--font-serif);font-size:12px;font-style:italic;color:var(--gold);margin-bottom:10px;}
+.island-card-desc{font-family:var(--font-serif);font-size:13px;color:rgba(245,240,232,.45);line-height:1.7;}
+
+/* TIER PRICING GUIDE */
+.pricing-guide{background:var(--panel);border-top:1px solid rgba(201,169,110,.12);padding:80px 60px;}
+.pg-inner{max-width:1100px;margin:0 auto;}
+.pg-title{font-family:var(--font-display);font-size:clamp(22px,3vw,36px);letter-spacing:.08em;color:var(--warm-white);margin-bottom:8px;}
+.pg-sub{font-family:var(--font-serif);font-size:16px;font-style:italic;color:rgba(245,240,232,.45);margin-bottom:48px;}
+.pg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.pg-card{padding:32px 28px;display:flex;flex-direction:column;}
+.pg-card-1{background:var(--stone);border:1px solid rgba(255,255,255,.05);}
+.pg-card-2{background:#1a1308;border:1px solid rgba(201,169,110,.15);}
+.pg-card-3{background:#120e04;border:1px solid rgba(201,169,110,.3);}
+.pg-tier-name{font-family:var(--font-display);font-size:13px;letter-spacing:.15em;color:var(--warm-white);margin-bottom:4px;}
+.pg-tier-icon{font-size:18px;margin-bottom:12px;}
+.pg-tier-price{font-family:var(--font-display);font-size:11px;letter-spacing:.1em;color:var(--gold);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(201,169,110,.1);}
+.pg-rules{display:flex;flex-direction:column;gap:8px;}
+.pg-rule{display:flex;align-items:flex-start;gap:8px;font-family:var(--font-sans);font-size:9px;letter-spacing:.12em;color:rgba(245,240,232,.5);line-height:1.6;}
+.pg-rule::before{content:'→';color:var(--gold);flex-shrink:0;margin-top:1px;}
+
+/* TATTOO */
+.tattoo-section{background:var(--deep);padding:80px 60px;}
+.tattoo-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.tattoo-visual{position:relative;height:480px;overflow:hidden;background:var(--stone);}
+.tattoo-visual-bg{position:absolute;inset:0;background:url('Yanakumeh.png') center/cover;filter:brightness(.7) saturate(1.1);}
+.tattoo-visual-overlay{position:absolute;inset:0;background:linear-gradient(to right,transparent,rgba(10,10,8,.5));}
+.tattoo-body{}
+.tattoo-eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.tattoo-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+.tattoo-title{font-family:var(--font-display);font-size:clamp(22px,3vw,38px);letter-spacing:.07em;color:var(--warm-white);margin-bottom:12px;line-height:1.2;}
+.tattoo-native{font-family:var(--font-serif);font-size:18px;font-style:italic;color:var(--gold-light);margin-bottom:24px;}
+.tattoo-body-text{font-family:var(--font-serif);font-size:16px;color:rgba(245,240,232,.6);line-height:1.9;margin-bottom:28px;}
+.tattoo-types{display:flex;flex-direction:column;gap:12px;margin-bottom:28px;}
+.tattoo-type{background:var(--stone);border:1px solid rgba(201,169,110,.1);padding:16px 20px;}
+.tt-name{font-family:var(--font-display);font-size:12px;letter-spacing:.12em;color:var(--gold);margin-bottom:4px;}
+.tt-desc{font-family:var(--font-serif);font-size:13px;font-style:italic;color:rgba(245,240,232,.5);}
+
+/* BOAT TRIPS */
+.boat-section{background:var(--obsidian);padding:80px 60px;}
+.boat-inner{max-width:1200px;margin:0 auto;}
+.boat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:48px;}
+.boat-card{position:relative;height:320px;overflow:hidden;cursor:none;}
+.boat-card-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.65) saturate(1.15);transition:transform .9s var(--ease-silk);}
+.boat-card:hover .boat-card-bg{transform:scale(1.07);}
+.boat-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,8,.9) 0%,rgba(10,10,8,.2) 60%,transparent 100%);}
+.boat-card-content{position:absolute;bottom:0;left:0;right:0;padding:24px 22px;z-index:2;}
+.boat-card-name{font-family:var(--font-display);font-size:16px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:4px;}
+.boat-card-desc{font-family:var(--font-serif);font-size:13px;font-style:italic;color:rgba(245,240,232,.55);}
+.boat-private-note{font-family:var(--font-sans);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:8px;}
+
+/* FINAL CTA */
+.act-cta{position:relative;height:55vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
+.act-cta-bg{position:absolute;inset:-5%;width:110%;height:110%;background:url('Qhalumeresort.jpg') center/cover;filter:brightness(.25) saturate(1.1);}
+.act-cta-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,8,.2),rgba(10,10,8,.8));}
+.act-cta-content{position:relative;z-index:2;padding:0 40px;}
+.act-cta-title{font-family:var(--font-display);font-size:clamp(26px,5vw,56px);letter-spacing:.08em;color:var(--warm-white);margin-bottom:12px;}
+.act-cta-sub{font-family:var(--font-serif);font-size:18px;font-style:italic;color:var(--gold-light);margin-bottom:36px;}
+.btn-group{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;padding:16px 32px;text-decoration:none;transition:all .3s;cursor:none;border:none;}
+.btn-gold{background:var(--gold);color:var(--obsidian);}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-ghost{color:var(--gold);border:1px solid rgba(201,169,110,.4);}
+.btn-ghost:hover{background:rgba(201,169,110,.08);border-color:var(--gold);}
+
+footer{background:var(--obsidian);border-top:1px solid rgba(201,169,110,.1);padding:40px 60px;}
+.footer-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-copy{font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:rgba(245,240,232,.2);}
+.footer-links{display:flex;gap:28px;}
+.footer-links a{font-family:var(--font-sans);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,240,232,.3);text-decoration:none;transition:color .3s;}
+.footer-links a:hover{color:var(--gold);}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease-expo),transform .9s var(--ease-expo);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.22s;}.rd3{transition-delay:.36s;}.rd4{transition-delay:.5s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}.nav-links{display:none;}
+  .concierge-note{padding:32px 24px;}
+  .section-wrap{padding:60px 24px;}
+  .activities-grid{grid-template-columns:1fr 1fr;}
+  .featured-act-body{grid-template-columns:1fr;}
+  .fab-text{padding:36px 24px;}
+  .islands-grid{grid-template-columns:1fr 1fr;}
+  .pg-grid{grid-template-columns:1fr;}
+  .tattoo-inner{grid-template-columns:1fr;}
+  .tattoo-visual{height:280px;}
+  .boat-grid{grid-template-columns:1fr;}
+  .pricing-guide,.boat-section,.tattoo-section{padding:60px 24px;}
+  .islands-inner{padding:0 24px;}
+  footer{padding:32px 24px;}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-main">ÇIMUGHN KĀN MAORI</span>
+    <span class="nav-logo-sub">Gamehlo · A Four Seasons Resort</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="gamehlo.html">The Resort</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="membership.html">Membership</a></li>
+    <li><a href="activities.html" class="active">Activities</a></li>
+  </ul>
+  <a href="booking.html" class="nav-cta">Reserve →</a>
+</nav>
+
+<!-- HERO -->
+<div class="act-hero">
+  <div class="act-hero-bg"></div>
+  <div class="act-hero-overlay"></div>
+  <div class="act-hero-content">
+    <p class="act-hero-eyebrow">Island Activities · Gamehlo & Beyond</p>
+    <h1 class="act-hero-title">The Island<br>Is the Amenity.</h1>
+    <p class="act-hero-sub">Çimughn is the concierge. Mahsu is the playground. Everything is arranged — at preferred partner rates — so you just show up.</p>
+  </div>
+</div>
+
+<!-- CONCIERGE NOTE -->
+<div class="concierge-note">
+  <div class="cn-inner">
+    <div class="cn-icon">⚓</div>
+    <div class="cn-text">
+      <div class="cn-title">How It Works</div>
+      <div class="cn-body">The resort doesn't run these activities — the island does. Mahsuwi operators, guides, captains, and artisans are the ones who know this land. Çimughn kān Maori acts as your concierge and negotiator, securing the best rates and guaranteed reservations. Most boat trips and private charters fill up fast — the hotel gets you in first. You pay at the partner rate. We take care of the logistics.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES GRID -->
+<section style="background:var(--deep);">
+  <div class="section-wrap">
+    <p class="eyebrow reveal">On the Island · What's Possible</p>
+    <h2 class="section-title reveal rd1">Choose your adventure.</h2>
+    <p class="section-sub reveal rd2">From crystal-water kayaks to volcanic crater swims — colour-coded by cost tier and member access level.</p>
+
+    <div style="display:flex;gap:16px;margin-bottom:36px;flex-wrap:wrap;" class="reveal rd2">
+      <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:rgba(245,240,232,.4);"><span style="width:8px;height:8px;border:1px solid rgba(245,240,232,.3);display:inline-block;"></span>Standard Activity</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:var(--gold);"><span style="width:8px;height:8px;border:1px solid rgba(201,169,110,.4);display:inline-block;"></span>Premium Activity</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:#E86E6E;"><span style="width:8px;height:8px;border:1px solid rgba(232,110,110,.35);display:inline-block;"></span>High-Cost Expedition</div>
+    </div>
+
+    <div class="activities-grid">
+
+      <!-- Kayaking -->
+      <div class="act-card reveal">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('glasskayak.jpeg');"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-standard">Standard</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🛶</div>
+          <div class="act-card-name">Kayaking · Hanguwi Kéña</div>
+          <div class="act-card-desc">Paddle the crystal bay at your own pace. Single and double kayaks available from the Activities Beach at dawn.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Free (weighted)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snorkelling -->
+      <div class="act-card reveal rd1">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('Snorkelling.jpeg');background-position:center 70%;"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-standard">Standard</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🤿</div>
+          <div class="act-card-name">Snorkelling</div>
+          <div class="act-card-desc">Guided snorkel tours of Hanguwi Kéña reef. Equipment provided. Sessions at 07:00 and 14:00 daily.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Free (weighted)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scuba Diving -->
+      <div class="act-card reveal rd2">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('scuba.jpeg');"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-premium">Premium</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🌊</div>
+          <div class="act-card-name">Scuba Diving</div>
+          <div class="act-card-desc">Certified dive instructors accompany every session. Reef dives, wall dives, and night dives available depending on conditions.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Weighted discount or free</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rainforest -->
+      <div class="act-card reveal">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('rainforesttrek.jpeg');"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-standard">Standard</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🌿</div>
+          <div class="act-card-name">Rainforest Trek</div>
+          <div class="act-card-desc">Gamehlo's interior forest is famously safe. No large predators, extraordinary birdlife, and endemic flora. Guided half-day and full-day treks available.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Free (weighted)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geothermal Mud Baths -->
+      <div class="act-card reveal rd1">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('Mudvolcanoes.jpg');"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-standard">Standard</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🌋</div>
+          <div class="act-card-name">Geothermal Mud Baths</div>
+          <div class="act-card-desc">Private excursions to inland geothermal mud pots — mineral-rich, skin-healing. One of Mahsu's most unique natural experiences.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Free (weighted)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Volcano Hike -->
+      <div class="act-card reveal rd2">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('volcanohike.jpeg');background-position:center 40%;"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-premium">Premium</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">⛰️</div>
+          <div class="act-card-name">Extinct Volcano Hike</div>
+          <div class="act-card-desc">Trek the dormant volcanic plugs of Gamehlo's interior. Certified guides lead every ascent. Views extend to the outer reef.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Free (weighted)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Island Tour -->
+      <div class="act-card reveal">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('Gamehlo y mahwani.png');"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-standard">Standard</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🗺️</div>
+          <div class="act-card-name">Island Tour · Gamehlo</div>
+          <div class="act-card-desc">Full-day guided tour of Gamehlo. Fishing villages, highland farms, coastal ruins, and a visit to the Palace of Gamehlo'ña'awah'u.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Free (weighted)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beach Horseback -->
+      <div class="act-card reveal rd1">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('horseback.jpeg');background-position:center 30%;"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-premium">Premium</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🐎</div>
+          <div class="act-card-name">Beach Horseback & Zebra Riding</div>
+          <div class="act-card-desc">Ride horses and zebras along the shoreline at sunrise or sunset. Available through the resort's island partner stable at Hanguwi Kéña.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Free (weighted)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paragliding -->
+      <div class="act-card reveal rd2">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('Paragliding.jpeg');background-position:center 20%;"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-expedition">Expedition</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🪂</div>
+          <div class="act-card-name">Paragliding · Cliff Launch</div>
+          <div class="act-card-desc">Tandem paragliding from Gamehlo's cliffs over the bay. Weather-dependent, typically available October–May. Advance booking essential.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Weighted discount</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fishing -->
+      <div class="act-card reveal">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('fishmarket.jpeg');background-position:center 80%;"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-standard">Standard</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🎣</div>
+          <div class="act-card-name">Fishing & Fish Markets</div>
+          <div class="act-card-desc">Join local Mahsuwi fishermen on early morning excursions or visit the island's fish markets. Your catch can be prepared by Te'a Auça.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Free (weighted)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Museums & Breweries -->
+      <div class="act-card reveal rd1">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('Nyma.jpg');"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-standard">Standard</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🏛️</div>
+          <div class="act-card-name">Museums, Ruins & Breweries</div>
+          <div class="act-card-desc">Tour Gamehlo's historical ruins, the Palace of Gamehlo'ña'awah'u, island museums, and the local craft breweries producing Mahsuwi grain ales.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Free (weighted)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dolphins -->
+      <div class="act-card reveal rd2">
+        <div class="act-card-img"><div class="act-card-img-bg" style="background-image:url('dolphins.jpeg');background-position:center 30%;"></div><div class="act-card-img-overlay"></div><div class="act-card-cost-badge badge-premium">Premium</div></div>
+        <div class="act-card-body">
+          <div class="act-card-icon">🐬</div>
+          <div class="act-card-name">Dolphin Boat Trip</div>
+          <div class="act-card-desc">Morning boat excursion to the open waters of the Gulf of Guinea where spinner dolphins and bottlenose pods are regularly spotted.</div>
+          <div class="act-tier-access">
+            <div class="tier-access-row"><div class="tier-dot dot-t1"></div><span class="tier-access-label">Explorer: Standard rate</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t2"></div><span class="tier-access-label">Cove: 10% off</span></div>
+            <div class="tier-access-row"><div class="tier-dot dot-t3"></div><span class="tier-access-label">Pure Çimughn: Free (weighted)</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED: MOUNT MAI -->
+<div class="featured-act">
+  <div class="featured-act-inner">
+    <div class="featured-act-hero">
+      <div class="featured-act-hero-bg"></div>
+      <div class="featured-act-hero-overlay"></div>
+      <div class="featured-act-hero-content">
+        <p class="feat-eyebrow">Te'ch'umbe · State Excursion · By Air</p>
+        <h2 class="feat-title">Mount Mai<br>Caldera Lake.</h2>
+        <p class="feat-sub">A self-regulating infinity pool built by a volcano. Only in Mahsu.</p>
+      </div>
+    </div>
+    <div class="featured-act-body">
+      <div class="fab-text reveal">
+        <p class="fab-body">
+          In the neighbouring state of <strong>Te'ch'umbe</strong>, an extinct volcano called <strong>Mount Mai</strong> sits in a circular ridge, cradling at its centre a lake that should not exist by any ordinary logic. It does not overflow. It does not dry up. It simply is — self-regulating, crystal-clear, and completely swimmable.
+        </p>
+        <p class="fab-body" style="margin-bottom:32px;">
+          The water arrives through two silent systems: groundwater pushing up through ancient aquifer pressure beneath the basalt floor, and the mountain's rim acting as a cloud trap, collecting moisture from passing weather and trickling it invisibly through the soil. The crater walls trap air differently than the rim — it can be sunny at the top and foggy and mysterious at the lake below.
+        </p>
+        <div class="fab-facts">
+          <div class="fab-fact">
+            <span class="fab-fact-icon">🪨</span>
+            <div class="fab-fact-text"><strong>Columnar Basalt "Stairway"</strong>The natural path to the lake is formed from hexagonal basalt columns — like a volcanic Giant's Causeway. They look like stairs and are guided with safety lines. Not advised in rainy season: the moss makes them glass-smooth.</div>
+          </div>
+          <div class="fab-fact">
+            <span class="fab-fact-icon">✈️</span>
+            <div class="fab-fact-text"><strong>20-Minute Bush Plane Flight</strong>The easiest way to reach Mount Mai is by small aircraft over the crater rim — landing inside at the guided drop-off point near the basalt stairway. Te'ch'umbe has one of the busiest small-aircraft hubs in Mahsu precisely because of this.</div>
+          </div>
+          <div class="fab-fact">
+            <span class="fab-fact-icon">🏊</span>
+            <div class="fab-fact-text"><strong>You Can Swim In It</strong>The Mai Crater Lake is open for swimming. Calm, geothermally-tempered water at the base of ancient rock. Microclimate mist often rolls across the surface at dawn.</div>
+          </div>
+          <div class="fab-fact">
+            <span class="fab-fact-icon">🌲</span>
+            <div class="fab-fact-text"><strong>Temperate Forest Setting</strong>Not a thick rainforest — a temperate forest zone with open views, endemic birds, and no dangerous predators. Safe, scenic, and completely unlike anywhere else in Mahsu.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="booking.html" class="btn btn-gold">Book This Excursion →</a>
+          <span style="font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:rgba(245,240,232,.3);display:flex;align-items:center;">High-Cost Expedition · Weighted for Tier 3</span>
+        </div>
+      </div>
+      <div class="fab-visual reveal rd1">
+        <img src="Caldera.png" alt="Mount Mai volcanic crater region" loading="lazy"/>
+        <div class="fab-visual-overlay"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEIGHBOURING ISLANDS -->
+<div class="islands-section">
+  <div class="islands-inner">
+    <div class="islands-title-row">
+      <div>
+        <p class="eyebrow reveal">Satellite Island Tours · Day Trips</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(22px,3vw,36px);letter-spacing:.08em;color:var(--warm-white);" class="reveal rd1">The islands around Gamehlo.</h2>
+      </div>
+      <a href="booking.html" class="btn btn-ghost reveal rd1" style="display:inline-flex;">Book a Tour →</a>
+    </div>
+    <div class="islands-grid reveal rd2">
+      <div class="island-card">
+        <div class="island-card-name">Ymov</div>
+        <div class="island-card-native">Ymov</div>
+        <div class="island-card-desc">Pristine offshore island. Private day-trip charters.</div>
+      </div>
+      <div class="island-card">
+        <div class="island-card-name">Q'ái</div>
+        <div class="island-card-native">Q'ái</div>
+        <div class="island-card-desc">Small fishing community. Real estate hub. Traditional village life.</div>
+      </div>
+      <div class="island-card">
+        <div class="island-card-name">Hanguwi Kéña</div>
+        <div class="island-card-native">The Korean Village Bay</div>
+        <div class="island-card-desc">Cultural exchange community. Korean diaspora settled during the early trade era.</div>
+      </div>
+      <div class="island-card">
+        <div class="island-card-name">Arguna</div>
+        <div class="island-card-native">Arguna</div>
+        <div class="island-card-desc">Offshore Island with scenic offshore rock formation. Diving and snorkelling site of exceptional biodiversity.</div>
+      </div>
+      <div class="island-card" style="border-color:rgba(201,169,110,.25);background:rgba(201,169,110,.04);">
+        <div class="island-card-name">Mahwa</div>
+        <div class="island-card-native">Ma'h'wá'iné · Twin Island</div>
+        <div class="island-card-desc">Gamehlo's twin. Full-day boat trip with cruise from Gamehlo → Mahwa → Ny'ma and back. Meals included on board. Partner hotel stop at Ny'ma for rest.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NÁKÚMEH TATTOO -->
+<div class="tattoo-section">
+  <div class="tattoo-inner">
+    <div class="tattoo-visual reveal">
+      <div class="tattoo-visual-bg"></div>
+      <div class="tattoo-visual-overlay"></div>
+    </div>
+    <div class="tattoo-body reveal rd1">
+      <p class="tattoo-eyebrow">Cultural Experience · Island Artisans</p>
+      <h2 class="tattoo-title">Nákúmeh — The Mark of Mahsu</h2>
+      <p class="tattoo-native">Sánm'etéwé — Textile Tattoo · Culturally Beautiful</p>
+      <p class="tattoo-body-text">Nákúmeh means tattoo in Bashuwi. Mahsu has two distinct tattoo traditions, and the resort works with certified island artisans to offer guests an authentic experience in both. These are not tourist novelties. They are living art forms with real cultural roots — treated accordingly.</p>
+      <div class="tattoo-types">
+        <div class="tattoo-type">
+          <div class="tt-name">Sánm'etéwé · Textile Tattoo</div>
+          <div class="tt-desc">Inspired by traditional Mahsuwi woven patterns. Culturally beautiful, widely accessible, and often featuring island flora, fauna, and geometric motifs. Performed with modern equipment.</div>
+        </div>
+        <div class="tattoo-type">
+          <div class="tt-name">Hē'tsómi'qá · Traditional Tribal Method</div>
+          <div class="tt-desc">The ancient stick-and-poke technique. Carries significant tribal meaning. Only offered through specific indigenous artisans with cultural authorisation. Not available to Non-indigenous-Mahsuwi guest — context and consultation required.</div>
+        </div>
+      </div>
+      <a href="booking.html" class="btn btn-gold" style="display:inline-flex;">Enquire with Concierge →</a>
+    </div>
+  </div>
+</div>
+
+<!-- BOAT TRIPS -->
+<div class="boat-section">
+  <div class="boat-inner">
+    <p class="eyebrow reveal">On the Water · Privately Chartered</p>
+    <h2 class="section-title reveal rd1">The Gulf of Guinea<br>by private vessel.</h2>
+    <p class="section-sub reveal rd2" style="max-width:640px;">All boat trips are privately chartered through partner operators. The hotel secures your reservation — boats fill fast. Pure Çimughn members do not share vessels.</p>
+
+    <div class="boat-grid">
+      <div class="boat-card reveal">
+        <div class="boat-card-bg" style="background-image:url('boattrip.jpeg');"></div>
+        <div class="boat-card-overlay"></div>
+        <div class="boat-card-content">
+          <div class="boat-card-name">Full-Day Boat Trip</div>
+          <div class="boat-card-desc">Island circumnavigation with meals prepared on board.</div>
+          <div class="boat-private-note">Private charter · Meals included</div>
+        </div>
+      </div>
+      <div class="boat-card reveal rd1">
+        <div class="boat-card-bg" style="background-image:url('cruise.jpeg');"></div>
+        <div class="boat-card-overlay"></div>
+        <div class="boat-card-content">
+          <div class="boat-card-name">Gamehlo → Mahwa → Ny'ma Cruise</div>
+          <div class="boat-card-desc">The full three-island route. Departs at dawn, returns at dusk.</div>
+          <div class="boat-private-note">Private cruise · All meals included</div>
+        </div>
+      </div>
+      <div class="boat-card reveal rd2">
+        <div class="boat-card-bg" style="background-image:url('image_6998e56f.png');"></div>
+        <div class="boat-card-overlay"></div>
+        <div class="boat-card-content">
+          <div class="boat-card-name">Turtle & Dolphin Watch</div>
+          <div class="boat-card-desc">Early-morning guided trip to open sea for dolphin pods and sea turtle habitats.</div>
+          <div class="boat-private-note">Private vessel · Guide included</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIER PRICING GUIDE -->
+<div class="pricing-guide">
+  <div class="pg-inner">
+    <p class="eyebrow reveal" style="justify-content:flex-start;">Member Access · How It Works</p>
+    <h3 class="pg-title reveal rd1">Activity access by membership tier.</h3>
+    <p class="pg-sub reveal rd2">The Value-Balance Algorithm — protecting the business, rewarding the loyal.</p>
+    <div class="pg-grid reveal rd2">
+      <div class="pg-card pg-card-1">
+        <div class="pg-tier-icon">◇</div>
+        <div class="pg-tier-name">Explorer</div>
+        <div class="pg-tier-price">Free Membership</div>
+        <div class="pg-rules">
+          <div class="pg-rule">All activities available at the Standard Resort Rate</div>
+          <div class="pg-rule">Resort makes a commission on every booking</div>
+          <div class="pg-rule">Full access to concierge booking service</div>
+          <div class="pg-rule">No discount applies</div>
+        </div>
+      </div>
+      <div class="pg-card pg-card-2">
+        <div class="pg-tier-icon">◈</div>
+        <div class="pg-tier-name">Cove Member</div>
+        <div class="pg-tier-price">M₩3,750 initial · M₩500/year</div>
+        <div class="pg-rules">
+          <div class="pg-rule">Flat 10% discount on all standard island activities</div>
+          <div class="pg-rule">Applies to kayaking, hikes, brewery tours, snorkelling</div>
+          <div class="pg-rule">Resort margin protected — discount is the "thank you"</div>
+          <div class="pg-rule">High-cost expeditions at standard rate</div>
+        </div>
+      </div>
+      <div class="pg-card pg-card-3">
+        <div class="pg-tier-icon">✦</div>
+        <div class="pg-tier-name">Pure Çimughn</div>
+        <div class="pg-tier-price">M₩37,500 · or earned · M₩2,500/year</div>
+        <div class="pg-rules">
+          <div class="pg-rule">Standard activities: usually FREE if net profit stays ≥25% of total guest spend</div>
+          <div class="pg-rule">High-cost expeditions: weighted discount — guest pays enough to keep resort at 25% margin</div>
+          <div class="pg-rule">Ultra-premium assets (>M₩10,000): no obligation to discount regardless of spend</div>
+          <div class="pg-rule">Free activities capped at one major expedition per week</div>
+          <div class="pg-rule">Third-party aviation and specialty services passed through at cost</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="act-cta">
+  <div class="act-cta-bg"></div>
+  <div class="act-cta-overlay"></div>
+  <div class="act-cta-content">
+    <h2 class="act-cta-title">Your concierge is ready.</h2>
+    <p class="act-cta-sub">Reserve your stay. The activities come next.</p>
+    <div class="btn-group">
+      <a href="booking.html" class="btn btn-gold">Book Your Stay →</a>
+      <a href="membership.html" class="btn btn-ghost">Join the Ma'hhu →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2025 Çimughn kān Maori. All rights reserved. Gamehlo, Mahsu.</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="gamehlo.html">The Resort</a><a href="offers.html">Offers</a><a href="membership.html">Membership</a><a href="booking.html">Reserve</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.act-card,.island-card,.boat-card,.pg-card,.tier-card')){cur.style.width='14px';cur.style.height='14px';ring.style.width='52px';ring.style.height='52px';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,.act-card,.island-card,.boat-card,.pg-card,.tier-card')){cur.style.width='8px';cur.style.height='8px';ring.style.width='36px';ring.style.height='36px';}});
+
+/* PARALLAX HERO */
+window.addEventListener('scroll',()=>{
+  const bg=document.querySelector('.act-hero-bg');
+  if(bg&&scrollY<window.innerHeight)bg.style.transform=`translateY(${scrollY*.2}px)`;
+});
+
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

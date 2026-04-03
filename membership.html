@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Membership · Ma'hhu Clan · Çimughn kān Maori</title>
+<link rel="icon" type="image/png" href="Branddesign.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A96E;--gold-light:#E8D5A8;--gold-dim:#8A6C3E;
+  --obsidian:#0A0A08;--deep:#0F0E0C;--stone:#1C1A16;--panel:#161410;
+  --warm-white:#F5F0E8;
+  --t1:#3a3a3a;--t2:#2a2018;--t3:#1a150a;
+  --font-display:'Cinzel',serif;--font-serif:'Cormorant Garamond',serif;--font-sans:'Jost',sans-serif;
+  --ease-silk:cubic-bezier(0.25,0.46,0.45,0.94);--ease-expo:cubic-bezier(0.19,1,0.22,1);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--obsidian);color:var(--warm-white);font-family:var(--font-sans);font-weight:300;overflow-x:hidden;cursor:none;}
+::selection{background:var(--gold);color:var(--obsidian);}
+#cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,169,110,.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .4s,height .4s;}
+.grain{position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+
+nav{position:fixed;top:0;left:0;right:0;height:76px;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(10,10,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,169,110,.12);}
+.nav-logo{text-decoration:none;display:flex;flex-direction:column;}
+.nav-logo-main{font-family:var(--font-display);font-size:14px;letter-spacing:.25em;color:var(--gold);}
+.nav-logo-sub{font-family:var(--font-sans);font-size:9px;letter-spacing:.35em;color:rgba(201,169,110,.45);text-transform:uppercase;margin-top:3px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-family:var(--font-sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,240,232,.7);text-decoration:none;position:relative;transition:color .3s;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .4s var(--ease-expo);}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{font-family:var(--font-sans);font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.4);padding:11px 22px;text-decoration:none;transition:all .3s;}
+.nav-cta:hover{background:var(--gold);color:var(--obsidian);}
+
+/* HERO */
+.mem-hero{position:relative;height:90vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
+.mem-hero-bg{position:absolute;inset:-5%;width:110%;height:110%;background:url('Qhalumeresort.jpg') center/cover;filter:brightness(.3) saturate(1.1);}
+.mem-hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,8,.1),rgba(10,10,8,.8));}
+.mem-hero-content{position:relative;z-index:2;padding:0 40px;max-width:900px;}
+.mem-hero-eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.7em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0;animation:fadeUp .9s var(--ease-expo) .3s forwards;}
+.mem-hero-ornament{font-family:var(--font-display);font-size:clamp(48px,8vw,100px);letter-spacing:.15em;color:rgba(201,169,110,.15);margin-bottom:8px;opacity:0;animation:fadeIn 1.2s var(--ease-expo) .5s forwards;display:block;}
+.mem-hero-title{font-family:var(--font-display);font-size:clamp(32px,5.5vw,72px);font-weight:400;letter-spacing:.1em;color:var(--warm-white);line-height:1.05;margin-bottom:16px;opacity:0;animation:fadeUp .9s var(--ease-expo) .7s forwards;}
+.mem-hero-sub{font-family:var(--font-serif);font-size:clamp(16px,2vw,22px);font-style:italic;color:var(--gold-light);opacity:0;animation:fadeUp .9s var(--ease-expo) 1s forwards;line-height:1.6;max-width:600px;margin:0 auto;}
+
+/* INTRO */
+.mem-intro{background:var(--deep);padding:100px 60px;}
+.mem-intro-inner{max-width:800px;margin:0 auto;text-align:center;}
+.eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:24px;}
+.eyebrow::before,.eyebrow::after{content:'';width:28px;height:1px;background:var(--gold);}
+.intro-title{font-family:var(--font-display);font-size:clamp(26px,4vw,48px);letter-spacing:.07em;color:var(--warm-white);margin-bottom:20px;line-height:1.2;}
+.intro-body{font-family:var(--font-serif);font-size:18px;color:rgba(245,240,232,.6);line-height:1.95;font-style:italic;}
+
+/* TIERS SECTION */
+.tiers-section{background:var(--obsidian);padding:80px 0 100px;}
+.tiers-wrap{max-width:1280px;margin:0 auto;padding:0 40px;}
+.tiers-eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:16px;}
+.tiers-heading{font-family:var(--font-display);font-size:clamp(24px,3.5vw,44px);letter-spacing:.08em;color:var(--warm-white);text-align:center;margin-bottom:60px;}
+
+/* TIER CARD */
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.tier-card{position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease-silk);}
+.tier-card:hover{transform:translateY(-4px);}
+
+/* Tier 1 */
+.tier-1{background:var(--stone);border:1px solid rgba(255,255,255,.06);}
+.tier-1 .tier-accent{background:rgba(245,240,232,.1);}
+/* Tier 2 */
+.tier-2{background:var(--t2);border:1px solid rgba(201,169,110,.2);}
+.tier-2 .tier-accent{background:linear-gradient(135deg,var(--gold-dim),var(--gold));}
+/* Tier 3 */
+.tier-3{background:var(--t3);border:1px solid rgba(201,169,110,.45);}
+.tier-3 .tier-accent{background:linear-gradient(135deg,var(--gold),var(--gold-light));}
+
+.tier-header{padding:36px 32px 28px;}
+.tier-accent{width:40px;height:3px;margin-bottom:20px;}
+.tier-icon{font-size:28px;margin-bottom:12px;}
+.tier-number{font-family:var(--font-sans);font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:8px;}
+.tier-name{font-family:var(--font-display);font-size:22px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:6px;}
+.tier-tagline{font-family:var(--font-serif);font-size:14px;font-style:italic;color:rgba(245,240,232,.5);margin-bottom:20px;line-height:1.6;}
+.tier-price-block{margin-bottom:8px;}
+.tier-price{font-family:var(--font-display);font-size:26px;letter-spacing:.06em;color:var(--gold);}
+.tier-price-note{font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:rgba(245,240,232,.3);margin-top:4px;}
+
+.tier-divider{height:1px;background:rgba(201,169,110,.1);margin:0 32px;}
+
+.tier-perks{padding:28px 32px;flex:1;}
+.tier-perks-title{font-family:var(--font-sans);font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:16px;}
+.perk{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(201,169,110,.06);}
+.perk:last-child{border-bottom:none;}
+.perk-icon{font-size:11px;color:var(--gold);flex-shrink:0;margin-top:2px;}
+.perk-text{font-family:var(--font-sans);font-size:10px;letter-spacing:.1em;color:rgba(245,240,232,.6);line-height:1.6;}
+.perk-text strong{color:var(--warm-white);font-weight:400;}
+
+/* Inherited from */
+.tier-inherits{font-family:var(--font-serif);font-size:12px;font-style:italic;color:rgba(201,169,110,.5);padding:0 32px 20px;display:flex;align-items:center;gap:8px;}
+.tier-inherits::before{content:'↑';color:var(--gold);}
+
+.tier-footer{padding:28px 32px;margin-top:auto;}
+.tier-cta{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-sans);font-size:10px;letter-spacing:.35em;text-transform:uppercase;padding:15px;text-decoration:none;transition:all .3s;cursor:none;border:none;}
+.tier-1 .tier-cta{color:rgba(245,240,232,.7);border:1px solid rgba(245,240,232,.2);}
+.tier-1 .tier-cta:hover{border-color:rgba(245,240,232,.5);color:var(--warm-white);}
+.tier-2 .tier-cta{background:var(--gold);color:var(--obsidian);}
+.tier-2 .tier-cta:hover{background:var(--gold-light);}
+.tier-3 .tier-cta{background:linear-gradient(135deg,var(--gold-dim),var(--gold));color:var(--obsidian);}
+.tier-3 .tier-cta:hover{background:linear-gradient(135deg,var(--gold),var(--gold-light));}
+.featured-badge{position:absolute;top:0;right:0;font-family:var(--font-sans);font-size:7px;letter-spacing:.35em;text-transform:uppercase;background:var(--gold);color:var(--obsidian);padding:6px 14px;}
+
+/* ISLAND KEY SECTION */
+.island-key{position:relative;overflow:hidden;background:var(--panel);padding:100px 60px;}
+.island-key::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;border:1px solid rgba(201,169,110,.06);pointer-events:none;}
+.island-key::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:900px;border-radius:50%;border:1px solid rgba(201,169,110,.03);pointer-events:none;}
+.island-key-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.ik-visual{text-align:center;}
+.ik-card{display:inline-block;width:280px;height:175px;background:linear-gradient(135deg,#1a150a 0%,#2a2018 40%,#1a150a 100%);border:1px solid rgba(201,169,110,.35);border-radius:4px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(201,169,110,.15);}
+.ik-card::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.12),transparent);}
+.ik-card-content{padding:24px 28px;height:100%;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1;}
+.ik-card-logo{font-family:var(--font-display);font-size:11px;letter-spacing:.3em;color:var(--gold);}
+.ik-card-name{font-family:var(--font-display);font-size:16px;letter-spacing:.15em;color:var(--warm-white);}
+.ik-card-bottom{display:flex;justify-content:space-between;align-items:flex-end;}
+.ik-card-tier{font-family:var(--font-sans);font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:rgba(201,169,110,.6);}
+.ik-card-symbol{font-size:20px;color:rgba(201,169,110,.4);}
+.ik-label{font-family:var(--font-sans);font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-top:20px;text-align:center;}
+.ik-body{}
+.ik-eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.ik-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+.ik-title{font-family:var(--font-display);font-size:clamp(24px,3.5vw,40px);letter-spacing:.07em;color:var(--warm-white);margin-bottom:16px;line-height:1.2;}
+.ik-desc{font-family:var(--font-serif);font-size:16px;color:rgba(245,240,232,.6);line-height:1.9;margin-bottom:28px;}
+.ik-features{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;}
+.ik-feat{display:flex;align-items:center;gap:12px;font-family:var(--font-sans);font-size:10px;letter-spacing:.15em;color:rgba(245,240,232,.55);}
+.ik-feat::before{content:'✦';color:var(--gold);font-size:9px;flex-shrink:0;}
+
+/* T&C SECTION */
+.tc-section{background:var(--deep);padding:80px 60px;}
+.tc-inner{max-width:900px;margin:0 auto;}
+.tc-title{font-family:var(--font-display);font-size:20px;letter-spacing:.12em;color:var(--warm-white);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid rgba(201,169,110,.12);}
+.tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.tc-item{background:var(--stone);border:1px solid rgba(201,169,110,.08);padding:24px 20px;}
+.tc-item-title{font-family:var(--font-sans);font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.tc-item-text{font-family:var(--font-serif);font-size:14px;color:rgba(245,240,232,.5);line-height:1.8;}
+
+/* FINAL CTA */
+.mem-cta{position:relative;height:60vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
+.mem-cta-bg{position:absolute;inset:-5%;width:110%;height:110%;background:url('image_6998e56f.png') center/cover;filter:brightness(.25) saturate(1.1);}
+.mem-cta-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,8,.2),rgba(10,10,8,.75));}
+.mem-cta-content{position:relative;z-index:2;padding:0 40px;}
+.mem-cta-title{font-family:var(--font-display);font-size:clamp(28px,5vw,56px);letter-spacing:.08em;color:var(--warm-white);margin-bottom:12px;}
+.mem-cta-sub{font-family:var(--font-serif);font-size:18px;font-style:italic;color:var(--gold-light);margin-bottom:36px;}
+.btn-group{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;padding:16px 32px;text-decoration:none;transition:all .3s;cursor:none;border:none;}
+.btn-gold{background:var(--gold);color:var(--obsidian);}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-ghost{color:var(--gold);border:1px solid rgba(201,169,110,.4);}
+.btn-ghost:hover{background:rgba(201,169,110,.08);border-color:var(--gold);}
+
+footer{background:var(--obsidian);border-top:1px solid rgba(201,169,110,.1);padding:40px 60px;}
+.footer-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-copy{font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:rgba(245,240,232,.2);}
+.footer-links{display:flex;gap:28px;}
+.footer-links a{font-family:var(--font-sans);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,240,232,.3);text-decoration:none;transition:color .3s;}
+.footer-links a:hover{color:var(--gold);}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease-expo),transform .9s var(--ease-expo);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.22s;}.rd3{transition-delay:.36s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}.nav-links{display:none;}
+  .mem-intro{padding:80px 24px;}
+  .tiers-section{padding:60px 0 80px;}
+  .tiers-wrap{padding:0 16px;}
+  .tier-grid{grid-template-columns:1fr;}
+  .island-key{padding:80px 24px;}
+  .island-key-inner{grid-template-columns:1fr;}
+  .tc-section{padding:60px 24px;}
+  .tc-grid{grid-template-columns:1fr;}
+  footer{padding:32px 24px;}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-main">ÇIMUGHN KĀN MAORI</span>
+    <span class="nav-logo-sub">Gamehlo · A Four Seasons Resort</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="gamehlo.html">The Resort</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="membership.html" class="active">Membership</a></li>
+    <li><a href="activities.html">Activities</a></li>
+  </ul>
+  <a href="booking.html" class="nav-cta">Reserve →</a>
+</nav>
+
+<!-- HERO -->
+<div class="mem-hero">
+  <div class="mem-hero-bg"></div>
+  <div class="mem-hero-overlay"></div>
+  <div class="mem-hero-content">
+    <p class="mem-hero-eyebrow">The Ma'hhu · The Clan · Gamehlo, Mahsu</p>
+    <span class="mem-hero-ornament">✦</span>
+    <h1 class="mem-hero-title">Belong to the<br>Ma'hhu Clan.</h1>
+    <p class="mem-hero-sub">Discover uniquely Çimughn experiences and access member benefits and rates that create fresh opportunities to explore the world with us.</p>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="mem-intro">
+  <div class="mem-intro-inner">
+    <p class="eyebrow reveal">What Is Ma'hhu</p>
+    <h2 class="intro-title reveal rd1">Not a loyalty programme.<br>A belonging.</h2>
+    <p class="intro-body reveal rd2">Ma'hhu means clan in Bashuwi. Not a group of strangers collecting points, but a community of people who have chosen this island — repeatedly, intentionally — and are recognised for it. Three tiers. Each earned differently. Each unlocking a deeper version of what Çimughn kān Maori has to offer.</p>
+  </div>
+</div>
+
+<!-- TIERS -->
+<div class="tiers-section">
+  <div class="tiers-wrap">
+    <p class="tiers-eyebrow reveal">Three Tiers · One Clan</p>
+    <h2 class="tiers-heading reveal rd1">Choose your level of belonging.</h2>
+
+    <div class="tier-grid">
+
+      <!-- TIER 1 -->
+      <div class="tier-card tier-1 reveal">
+        <div class="tier-header">
+          <div class="tier-accent"></div>
+          <div class="tier-icon">◇</div>
+          <div class="tier-number">Tier I</div>
+          <div class="tier-name">Explorer</div>
+          <div class="tier-tagline">For the first-time guest. The island is about to introduce itself.</div>
+          <div class="tier-price-block">
+            <div class="tier-price">Free</div>
+            <div class="tier-price-note">Sign up at check-in · No purchase required</div>
+          </div>
+        </div>
+        <div class="tier-divider"></div>
+        <div class="tier-perks">
+          <div class="tier-perks-title">What You Receive</div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Late Check-Out</strong> — Stay until 14:00 instead of 11:00</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Welcome Drink & Meal</strong> — Complimentary on arrival at Te'a Auça bar</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Standard Activity Rates</strong> — Full access to island activities at resort rates</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Personalised Profile</strong> — Your preferences stored for next time</span></div>
+        </div>
+        <div class="tier-footer">
+          <a href="booking.html" class="tier-cta">Join at Check-In →</a>
+        </div>
+      </div>
+
+      <!-- TIER 2 -->
+      <div class="tier-card tier-2 reveal rd1" style="position:relative;">
+        <div class="featured-badge">Most Popular</div>
+        <div class="tier-header">
+          <div class="tier-accent"></div>
+          <div class="tier-icon">◈</div>
+          <div class="tier-number">Tier II</div>
+          <div class="tier-name">Cove Member</div>
+          <div class="tier-tagline">For the returning guest. You've chosen us — we choose you back.</div>
+          <div class="tier-price-block">
+            <div class="tier-price">M₩3,750</div>
+            <div class="tier-price-note">Initial fee + M₩500/year · 7-night minimum stay required</div>
+          </div>
+        </div>
+        <div class="tier-divider"></div>
+        <div class="tier-perks">
+          <div class="tier-perks-title">What You Receive</div>
+          <div class="tier-inherits">Everything in Explorer, plus:</div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>20% Off All Room Rates</strong> — Year-round, every tier, every season except Festive</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Priority Booking</strong> — Access to rooms before they open to general availability</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>10% Off Standard Island Activities</strong> — Kayaking, hikes, local brewery tours, snorkelling</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Partner Discounts</strong> — Selected restaurants and island partners</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Dedicated Member Line</strong> — Direct concierge contact, no queue</span></div>
+        </div>
+        <div class="tier-footer">
+          <a href="booking.html" class="tier-cta">Become a Cove Member →</a>
+        </div>
+      </div>
+
+      <!-- TIER 3 -->
+      <div class="tier-card tier-3 reveal rd2">
+        <div class="tier-header">
+          <div class="tier-accent"></div>
+          <div class="tier-icon">✦</div>
+          <div class="tier-number">Tier III</div>
+          <div class="tier-name">Pure Çimughn</div>
+          <div class="tier-tagline">Earned loyalty. The island recognises its own.</div>
+          <div class="tier-price-block">
+            <div class="tier-price">M₩37,500</div>
+            <div class="tier-price-note">Upfront membership · Or 30+ nights / M₩55,000+ spend in a single year · M₩2,500/year maintenance</div>
+          </div>
+        </div>
+        <div class="tier-divider"></div>
+        <div class="tier-perks">
+          <div class="tier-perks-title">What You Receive</div>
+          <div class="tier-inherits">Everything in Explorer & Cove, plus:</div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Room Upgrades</strong> — Complimentary if available at time of request</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>The Island Key</strong> — A physical high-end metal card. Access to the Members-Only Mountain Lounge</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Free Activities</strong> — Weighted against your stay spend (see algorithm below)</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Free Meals & Laundry</strong> — For member + 1 guest in your room. House wines & standard spirits included</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>No Cancellation Fees</strong> — The 14-day rule is waived entirely for Pure Çimughn members</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Airport Pickup & Drop-Off</strong> — Exclusive private transfer from AmaQhawe</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>Exclusive Island Excursions</strong> — Private access to neighbouring islands at no extra charge (weighted)</span></div>
+          <div class="perk"><span class="perk-icon">✦</span><span class="perk-text"><strong>VIP Perks</strong> — Private dining events, cultural access, resort partnerships</span></div>
+        </div>
+        <div class="tier-footer">
+          <a href="booking.html" class="tier-cta">Enquire About Pure Çimughn →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ISLAND KEY -->
+<div class="island-key">
+  <div class="island-key-inner">
+    <div class="ik-visual reveal">
+      <div class="ik-card">
+        <div class="ik-card-content">
+          <div class="ik-card-logo">ÇIMUGHN KĀN MAORI</div>
+          <div class="ik-card-name">THE ISLAND KEY</div>
+          <div class="ik-card-bottom">
+            <div>
+              <div class="ik-card-tier">Pure Çimughn · Ma'hhu Clan</div>
+            </div>
+            <div class="ik-card-symbol">✦</div>
+          </div>
+        </div>
+      </div>
+      <div class="ik-label">Physical Metal Card · Issued to Pure Çimughn Members</div>
+    </div>
+    <div class="ik-body reveal rd1">
+      <p class="ik-eyebrow">The Island Key · Tier III Exclusive</p>
+      <h2 class="ik-title">The lounge at<br>the top of everything.</h2>
+      <p class="ik-desc">Deep in Gamehlo's mountainous interior — at an elevation where the ocean spreads to every horizon and the resort below looks like a model — sits the Members-Only Lounge. There is no signage. There is no queue. The Island Key opens the door.</p>
+      <div class="ik-features">
+        <div class="ik-feat">Physical brushed-metal card, individually numbered</div>
+        <div class="ik-feat">Access to the Mountain Lounge — views unrivalled on the island</div>
+        <div class="ik-feat">Private events and cultural evenings, members only</div>
+        <div class="ik-feat">Renewed annually with M₩2,500 maintenance fee</div>
+        <div class="ik-feat">Transferable within your registered booking party</div>
+      </div>
+      <a href="booking.html" class="btn btn-gold" style="display:inline-flex;">Enquire About Pure Çimughn →</a>
+    </div>
+  </div>
+</div>
+
+<!-- T&Cs -->
+<div class="tc-section">
+  <div class="tc-inner">
+    <h3 class="tc-title reveal">Membership Terms & Conditions</h3>
+    <div class="tc-grid">
+      <div class="tc-item reveal"><div class="tc-item-title">The Alcohol Rule</div><div class="tc-item-text">Free meals include house wines and standard spirits. Premium vintages (bottles priced at M₩1,000+) remain fully chargeable at retail price.</div></div>
+      <div class="tc-item reveal rd1"><div class="tc-item-title">The Guest Rule</div><div class="tc-item-text">The free meals perk applies to the member and one registered guest sharing their room only. It does not extend to additional guests, family members, or dining companions beyond this.</div></div>
+      <div class="tc-item reveal"><div class="tc-item-title">Annual Dues</div><div class="tc-item-text">Pure Çimughn members pay M₩2,500 per year in maintenance fees to keep the Island Key active. Failure to renew suspends Key access until dues are settled.</div></div>
+      <div class="tc-item reveal rd1"><div class="tc-item-title">Activity Weighting</div><div class="tc-item-text">Free activities for Tier 3 are subject to the Net Profit Algorithm. The resort must maintain a 25% profit floor after activity costs. High-cost expeditions may be weighted discounts rather than free.</div></div>
+      <div class="tc-item reveal"><div class="tc-item-title">The Hard Ceiling</div><div class="tc-item-text">No membership benefit — regardless of tier — applies to single items or experiences priced above M₩10,000. The resort has no obligation to discount ultra-premium or luxury asset purchases.</div></div>
+      <div class="tc-item reveal rd1"><div class="tc-item-title">Festive Exclusion</div><div class="tc-item-text">The 20% Cove Member room rate discount does not apply during the Festive Season window (Dec 20 – Jan 5). All other perks remain active during this period.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="mem-cta">
+  <div class="mem-cta-bg"></div>
+  <div class="mem-cta-overlay"></div>
+  <div class="mem-cta-content">
+    <h2 class="mem-cta-title">Join the Ma'hhu.</h2>
+    <p class="mem-cta-sub">Your first stay begins the relationship. What you do with it is yours to decide.</p>
+    <div class="btn-group">
+      <a href="booking.html" class="btn btn-gold">Reserve & Join →</a>
+      <a href="activities.html" class="btn btn-ghost">Explore Activities →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2025 Çimughn kān Maori. All rights reserved. Gamehlo, Mahsu.</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="gamehlo.html">The Resort</a><a href="offers.html">Offers</a><a href="activities.html">Activities</a><a href="booking.html">Reserve</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.tier-card,.tc-item,.mc-tier')){cur.style.width='14px';cur.style.height='14px';ring.style.width='52px';ring.style.height='52px';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,.tier-card,.tc-item,.mc-tier')){cur.style.width='8px';cur.style.height='8px';ring.style.width='36px';ring.style.height='36px';}});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Reserve · Çimughn kān Maori × Four Seasons</title>
+<link rel="icon" type="image/png" href="Branddesign.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A96E;--gold-light:#E8D5A8;--gold-dim:#8A6C3E;
+  --obsidian:#0A0A08;--deep:#0F0E0C;--stone:#1C1A16;--panel:#161410;
+  --warm-white:#F5F0E8;--cream:#EDE5D0;--teal:#1A6B6B;--teal-bright:#2CA8A8;
+  --error:#C0392B;--success:#27AE60;
+  --font-display:'Cinzel',serif;--font-serif:'Cormorant Garamond',serif;--font-sans:'Jost',sans-serif;
+  --ease-silk:cubic-bezier(0.25,0.46,0.45,0.94);--ease-expo:cubic-bezier(0.19,1,0.22,1);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--obsidian);color:var(--warm-white);font-family:var(--font-sans);font-weight:300;overflow-x:hidden;cursor:none;min-height:100vh;}
+::selection{background:var(--gold);color:var(--obsidian);}
+input,select,textarea,button{font-family:var(--font-sans);cursor:none;}
+
+/* CURSOR */
+#cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,169,110,.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .4s,height .4s,border-color .3s;}
+
+/* GRAIN */
+.grain{position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:72px;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(10,10,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,169,110,.12);}
+.nav-logo{text-decoration:none;display:flex;flex-direction:column;}
+.nav-logo-main{font-family:var(--font-display);font-size:14px;letter-spacing:.25em;color:var(--gold);}
+.nav-logo-sub{font-family:var(--font-sans);font-size:9px;letter-spacing:.35em;color:rgba(201,169,110,.45);text-transform:uppercase;margin-top:3px;}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-back{font-family:var(--font-sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.5);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:8px;}
+.nav-back:hover{color:var(--gold);}
+.nav-currency{background:transparent;border:1px solid rgba(201,169,110,.25);color:var(--gold);font-family:var(--font-sans);font-size:10px;letter-spacing:.15em;padding:7px 12px;transition:border-color .3s;}
+.nav-currency option{background:var(--obsidian);}
+.nav-user{font-family:var(--font-display);font-size:11px;letter-spacing:.2em;color:var(--warm-white);display:flex;align-items:center;gap:10px;}
+.nav-user-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+.nav-tier-badge{font-family:var(--font-sans);font-size:8px;letter-spacing:.3em;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(201,169,110,.3);color:var(--gold);}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;padding-top:72px;}
+.screen.active{display:block;}
+
+/* SHARED */
+.page-wrap{max-width:1100px;margin:0 auto;padding:60px 40px;}
+.page-eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.page-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+.page-title{font-family:var(--font-display);font-size:clamp(28px,4vw,48px);font-weight:400;letter-spacing:.08em;color:var(--warm-white);margin-bottom:8px;line-height:1.15;}
+.page-sub{font-family:var(--font-serif);font-size:17px;font-style:italic;color:rgba(245,240,232,.5);margin-bottom:48px;}
+
+/* FORMS */
+.form-group{margin-bottom:24px;}
+.form-label{display:block;font-family:var(--font-sans);font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.5);margin-bottom:10px;}
+.form-input{width:100%;background:rgba(245,240,232,.04);border:1px solid rgba(201,169,110,.18);color:var(--warm-white);font-family:var(--font-sans);font-size:13px;padding:14px 18px;transition:border-color .3s,background .3s;outline:none;}
+.form-input:focus{border-color:rgba(201,169,110,.6);background:rgba(201,169,110,.04);}
+.form-input::placeholder{color:rgba(245,240,232,.2);}
+.form-select{width:100%;background:var(--stone);border:1px solid rgba(201,169,110,.18);color:var(--warm-white);font-family:var(--font-sans);font-size:13px;padding:14px 18px;outline:none;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;padding:16px 32px;border:none;transition:all .3s;cursor:none;text-decoration:none;}
+.btn-gold{background:var(--gold);color:var(--obsidian);}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-ghost{background:transparent;color:var(--gold);border:1px solid rgba(201,169,110,.4);}
+.btn-ghost:hover{background:rgba(201,169,110,.08);border-color:var(--gold);}
+.btn-full{width:100%;justify-content:center;}
+.btn-sm{padding:10px 20px;font-size:9px;}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:16px;margin:28px 0;}
+.divider-line{flex:1;height:1px;background:rgba(201,169,110,.15);}
+.divider-text{font-family:var(--font-sans);font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.3);}
+
+/* SUMMARY */
+.booking-summary{background:var(--panel);border:1px solid rgba(201,169,110,.12);padding:28px;margin-bottom:32px;}
+.summary-title{font-family:var(--font-display);font-size:13px;letter-spacing:.2em;color:var(--gold);margin-bottom:20px;}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(201,169,110,.07);}
+.summary-row:last-child{border-bottom:none;padding-top:16px;}
+.summary-key{font-family:var(--font-sans);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,240,232,.4);}
+.summary-val{font-family:var(--font-serif);font-size:15px;color:var(--warm-white);}
+.summary-total{font-family:var(--font-display);font-size:20px;letter-spacing:.06em;color:var(--gold);}
+
+/* POLICY CHECKBOXES */
+.policy-box{background:var(--stone);border:1px solid rgba(201,169,110,.1);padding:20px 24px;margin-bottom:12px;}
+.policy-check-row{display:flex;align-items:flex-start;gap:14px;}
+.policy-checkbox{width:18px;height:18px;border:1px solid rgba(201,169,110,.35);background:transparent;flex-shrink:0;margin-top:2px;cursor:none;appearance:none;-webkit-appearance:none;position:relative;}
+.policy-checkbox:checked{background:var(--gold);border-color:var(--gold);}
+.policy-checkbox:checked::after{content:'✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--obsidian);font-size:11px;font-weight:700;}
+.policy-check-text{font-family:var(--font-sans);font-size:11px;letter-spacing:.08em;color:rgba(245,240,232,.55);line-height:1.7;}
+.policy-check-text a{color:var(--gold);text-decoration:none;}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,10,8,.85);z-index:800;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+.modal-overlay.active{display:flex;}
+.modal-box{background:var(--stone);border:1px solid rgba(201,169,110,.25);padding:40px;max-width:500px;width:90%;position:relative;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:var(--font-display);font-size:18px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:8px;}
+.modal-body{font-family:var(--font-serif);font-size:15px;font-style:italic;color:rgba(245,240,232,.55);line-height:1.8;margin-bottom:24px;}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:rgba(245,240,232,.4);font-size:18px;transition:color .3s;}
+.modal-close:hover{color:var(--gold);}
+
+/* ══════════════════════════════
+   SCREEN: LOGIN
+══════════════════════════════ */
+#screen-login{background:var(--obsidian);}
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;}
+.login-left{position:relative;background:var(--stone);overflow:hidden;}
+.login-left-img{position:absolute;inset:0;background:url('Kan_Maori.jpg') center/cover;filter:brightness(.5) saturate(1.1);}
+.login-left-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,8,.3),rgba(10,10,8,.7));}
+.login-left-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:60px;}
+.login-left-title{font-family:var(--font-display);font-size:clamp(24px,3vw,40px);letter-spacing:.08em;color:var(--warm-white);margin-bottom:12px;line-height:1.2;}
+.login-left-sub{font-family:var(--font-serif);font-size:16px;font-style:italic;color:var(--gold-light);}
+.login-right{display:flex;align-items:center;justify-content:center;padding:60px 48px;background:var(--deep);}
+.login-box{width:100%;max-width:420px;}
+.login-logo{font-family:var(--font-display);font-size:13px;letter-spacing:.3em;color:var(--gold);margin-bottom:4px;}
+.login-tagline{font-family:var(--font-serif);font-size:14px;font-style:italic;color:rgba(245,240,232,.4);margin-bottom:40px;}
+.social-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(245,240,232,.04);border:1px solid rgba(201,169,110,.18);color:var(--warm-white);font-family:var(--font-sans);font-size:11px;letter-spacing:.2em;padding:14px;margin-bottom:12px;transition:all .3s;}
+.social-btn:hover{background:rgba(245,240,232,.07);border-color:rgba(201,169,110,.35);}
+.login-switch{font-family:var(--font-sans);font-size:11px;color:rgba(245,240,232,.4);text-align:center;margin-top:20px;}
+.login-switch a{color:var(--gold);text-decoration:none;}
+
+/* ══════════════════════════════
+   SCREEN: PROFILE DASHBOARD
+══════════════════════════════ */
+#screen-profile{background:var(--deep);}
+.profile-grid{display:grid;grid-template-columns:280px 1fr;gap:32px;max-width:1200px;margin:0 auto;padding:48px 40px;}
+.profile-sidebar{position:sticky;top:90px;height:fit-content;}
+.profile-card{background:var(--stone);border:1px solid rgba(201,169,110,.12);padding:28px;margin-bottom:12px;}
+.profile-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dim),var(--gold));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:20px;color:var(--obsidian);margin-bottom:14px;}
+.profile-name{font-family:var(--font-display);font-size:15px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:4px;}
+.profile-email{font-family:var(--font-sans);font-size:10px;color:rgba(245,240,232,.4);}
+.profile-tier-display{margin-top:12px;padding-top:12px;border-top:1px solid rgba(201,169,110,.1);}
+.ptd-label{font-family:var(--font-sans);font-size:8px;letter-spacing:.35em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:6px;}
+.ptd-tier{font-family:var(--font-display);font-size:13px;letter-spacing:.1em;color:var(--gold);}
+.ptd-benefit{font-family:var(--font-serif);font-size:12px;font-style:italic;color:rgba(245,240,232,.45);margin-top:2px;}
+.sidebar-nav{display:flex;flex-direction:column;gap:2px;}
+.sidebar-link{font-family:var(--font-sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.5);padding:12px 16px;border-left:2px solid transparent;transition:all .3s;background:none;border-top:none;border-right:none;border-bottom:none;text-align:left;width:100%;}
+.sidebar-link:hover,.sidebar-link.active{color:var(--gold);border-left-color:var(--gold);background:rgba(201,169,110,.04);}
+.section-heading{font-family:var(--font-display);font-size:18px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid rgba(201,169,110,.12);}
+
+/* Booking card */
+.booking-card{background:var(--stone);border:1px solid rgba(201,169,110,.1);margin-bottom:12px;overflow:hidden;transition:border-color .3s;}
+.booking-card:hover{border-color:rgba(201,169,110,.3);}
+.booking-card-top{display:grid;grid-template-columns:80px 1fr auto;gap:20px;align-items:center;padding:20px 24px;}
+.booking-room-thumb{width:80px;height:56px;background:url('Kan_Maori.jpg') center/cover;flex-shrink:0;}
+.booking-info-name{font-family:var(--font-display);font-size:13px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:4px;}
+.booking-info-dates{font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:rgba(245,240,232,.4);}
+.booking-status{font-family:var(--font-sans);font-size:8px;letter-spacing:.3em;text-transform:uppercase;padding:5px 12px;}
+.status-confirmed{color:var(--success);border:1px solid rgba(39,174,96,.3);}
+.booking-card-bottom{border-top:1px solid rgba(201,169,110,.07);padding:14px 24px;display:flex;gap:10px;}
+
+/* Countdown */
+.countdown-widget{background:var(--panel);border:1px solid rgba(201,169,110,.15);padding:24px;margin-bottom:20px;}
+.countdown-label{font-family:var(--font-sans);font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.countdown-unit{text-align:center;}
+.countdown-num{font-family:var(--font-display);font-size:28px;color:var(--warm-white);display:block;}
+.countdown-unit-label{font-family:var(--font-sans);font-size:7px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-top:4px;}
+.countdown-checkin{font-family:var(--font-serif);font-size:13px;font-style:italic;color:rgba(245,240,232,.4);margin-top:14px;padding-top:14px;border-top:1px solid rgba(201,169,110,.08);}
+
+/* Activity booking card in profile */
+.act-booking-card{background:var(--stone);border:1px solid rgba(201,169,110,.08);margin-bottom:10px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:border-color .3s;}
+.act-booking-card:hover{border-color:rgba(201,169,110,.25);}
+.act-booking-icon{font-size:20px;flex-shrink:0;}
+.act-booking-name{font-family:var(--font-display);font-size:12px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:3px;}
+.act-booking-date{font-family:var(--font-sans);font-size:9px;letter-spacing:.15em;color:rgba(245,240,232,.35);}
+.act-booking-price{font-family:var(--font-display);font-size:14px;letter-spacing:.06em;color:var(--gold);flex-shrink:0;}
+
+/* ══════════════════════════════
+   CALENDAR
+══════════════════════════════ */
+#screen-dates{background:var(--deep);}
+.dates-wrap{max-width:900px;margin:0 auto;padding:60px 40px;}
+.calendar-container{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:28px;}
+.calendar-month{background:var(--stone);padding:24px;}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.cal-month-name{font-family:var(--font-display);font-size:13px;letter-spacing:.15em;color:var(--warm-white);}
+.cal-nav-btn{background:none;border:1px solid rgba(201,169,110,.2);color:var(--gold);width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:13px;transition:background .3s;}
+.cal-nav-btn:hover{background:rgba(201,169,110,.1);}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px;}
+.cal-weekday{font-family:var(--font-sans);font-size:7px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.25);text-align:center;padding:5px 0;}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cal-day{font-family:var(--font-sans);font-size:11px;color:rgba(245,240,232,.65);text-align:center;padding:9px 3px;transition:all .2s;position:relative;border:1px solid transparent;}
+.cal-day:hover:not(.disabled):not(.past){background:rgba(201,169,110,.1);border-color:rgba(201,169,110,.2);}
+.cal-day.past{color:rgba(245,240,232,.18);pointer-events:none;}
+.cal-day.check-in{background:var(--gold);color:var(--obsidian);}
+.cal-day.check-out{background:var(--gold-dim);color:var(--warm-white);}
+.cal-day.in-range{background:rgba(201,169,110,.15);}
+.cal-day.today::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:3px;height:3px;border-radius:50%;background:var(--gold);}
+.season-badge{display:inline-block;font-family:var(--font-sans);font-size:7px;letter-spacing:.3em;text-transform:uppercase;padding:3px 8px;margin-top:3px;}
+.season-low{color:#7EB8B8;border:1px solid rgba(126,184,184,.3);}
+.season-mid{color:#C9A96E;border:1px solid rgba(201,169,110,.3);}
+.season-high{color:#E8A86E;border:1px solid rgba(232,168,110,.3);}
+.season-festive{color:#E86E6E;border:1px solid rgba(232,110,110,.3);}
+.date-summary{background:var(--stone);border:1px solid rgba(201,169,110,.15);padding:20px 24px;margin-bottom:24px;display:grid;grid-template-columns:1fr 1fr auto;gap:20px;align-items:center;}
+.date-sum-label{font-family:var(--font-sans);font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:5px;}
+.date-sum-val{font-family:var(--font-display);font-size:15px;color:var(--warm-white);}
+.date-sum-nights{font-family:var(--font-serif);font-size:14px;font-style:italic;color:var(--gold);}
+.modify-dates-btn{font-family:var(--font-sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);background:none;border:1px solid rgba(201,169,110,.25);padding:8px 16px;transition:all .3s;}
+.modify-dates-btn:hover{border-color:var(--gold);background:rgba(201,169,110,.05);}
+
+/* ══════════════════════════════
+   SCREEN: ROOMS
+══════════════════════════════ */
+#screen-rooms{background:var(--deep);}
+.rooms-wrap{max-width:1200px;margin:0 auto;padding:48px 40px;}
+.rooms-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:16px;}
+.rooms-filter{display:flex;gap:6px;flex-wrap:wrap;}
+.filter-btn{font-family:var(--font-sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.45);border:1px solid rgba(201,169,110,.12);padding:8px 14px;background:none;transition:all .3s;}
+.filter-btn.active,.filter-btn:hover{color:var(--gold);border-color:rgba(201,169,110,.5);}
+
+/* Membership discount banner on rooms */
+.member-discount-banner{background:rgba(201,169,110,.08);border:1px solid rgba(201,169,110,.25);padding:14px 20px;margin-bottom:24px;display:flex;align-items:center;gap:14px;}
+.mdb-icon{font-size:18px;}
+.mdb-text{font-family:var(--font-sans);font-size:10px;letter-spacing:.15em;color:var(--gold-light);}
+.mdb-text strong{color:var(--gold);font-weight:400;}
+
+.room-card{display:grid;grid-template-columns:340px 1fr;background:var(--stone);border:1px solid rgba(201,169,110,.08);margin-bottom:3px;overflow:hidden;transition:border-color .4s;}
+.room-card:hover{border-color:rgba(201,169,110,.3);}
+.room-card.booked{opacity:.5;pointer-events:none;}
+.room-img{position:relative;overflow:hidden;}
+.room-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-silk);filter:brightness(.88) saturate(1.1);min-height:240px;}
+.room-card:hover .room-img img{transform:scale(1.04);}
+.room-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--stone));}
+.room-booked-badge{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--font-sans);font-size:8px;letter-spacing:.3em;text-transform:uppercase;background:rgba(192,57,43,.85);color:white;padding:5px 10px;}
+.room-info{padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;}
+.room-tier{font-family:var(--font-sans);font-size:7px;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.room-name{font-family:var(--font-display);font-size:18px;letter-spacing:.08em;color:var(--warm-white);margin-bottom:5px;}
+.room-tagline{font-family:var(--font-serif);font-size:13px;font-style:italic;color:rgba(245,240,232,.45);margin-bottom:14px;}
+.room-features{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.room-feature{font-family:var(--font-sans);font-size:8px;letter-spacing:.18em;color:rgba(245,240,232,.4);border:1px solid rgba(201,169,110,.1);padding:4px 10px;}
+.room-price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.room-price-season{font-family:var(--font-sans);font-size:7px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:3px;}
+/* Pricing with discount */
+.price-original{font-family:var(--font-display);font-size:14px;color:rgba(245,240,232,.3);text-decoration:line-through;letter-spacing:.04em;}
+.price-discounted{font-family:var(--font-display);font-size:24px;letter-spacing:.05em;color:var(--gold);}
+.price-standard{font-family:var(--font-display);font-size:24px;letter-spacing:.05em;color:var(--gold);}
+.price-per{font-family:var(--font-sans);font-size:8px;letter-spacing:.2em;color:rgba(245,240,232,.3);}
+.price-total{font-family:var(--font-serif);font-size:11px;font-style:italic;color:rgba(245,240,232,.35);}
+.member-rate-badge{font-family:var(--font-sans);font-size:7px;letter-spacing:.3em;text-transform:uppercase;color:var(--obsidian);background:var(--gold);padding:3px 8px;margin-top:4px;display:inline-block;}
+.upgrade-nudge{font-family:var(--font-serif);font-size:11px;font-style:italic;color:rgba(201,169,110,.5);margin-top:4px;}
+
+/* ══════════════════════════════
+   SCREEN: GUEST DETAILS
+══════════════════════════════ */
+#screen-guest{background:var(--deep);}
+.guest-wrap{max-width:800px;margin:0 auto;padding:60px 40px;}
+.hold-timer-bar{background:var(--stone);border:1px solid rgba(201,169,110,.2);padding:14px 22px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:72px;z-index:100;backdrop-filter:blur(10px);}
+.hold-timer-label{font-family:var(--font-sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.45);}
+.hold-timer-time{font-family:var(--font-display);font-size:20px;letter-spacing:.1em;color:var(--gold);}
+.hold-timer-time.warning{color:var(--error);animation:timerPulse .8s ease-in-out infinite;}
+.hold-timer-room{font-family:var(--font-serif);font-size:12px;font-style:italic;color:rgba(245,240,232,.35);}
+@keyframes timerPulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+
+/* ══════════════════════════════
+   SCREEN: PAYMENT
+══════════════════════════════ */
+#screen-payment{background:var(--deep);}
+.payment-wrap{max-width:780px;margin:0 auto;padding:60px 40px;}
+.payment-choice{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:32px;}
+.pay-option{padding:22px 26px;border:2px solid rgba(201,169,110,.12);background:var(--stone);transition:all .3s;text-align:left;}
+.pay-option:hover{border-color:rgba(201,169,110,.35);}
+.pay-option.selected{border-color:var(--gold);background:rgba(201,169,110,.05);}
+.pay-option-title{font-family:var(--font-display);font-size:13px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:5px;}
+.pay-option-sub{font-family:var(--font-serif);font-size:13px;font-style:italic;color:rgba(245,240,232,.4);}
+.pay-option-badge{display:inline-block;font-family:var(--font-sans);font-size:7px;letter-spacing:.3em;text-transform:uppercase;color:var(--obsidian);background:var(--gold);padding:3px 9px;margin-top:8px;}
+.stripe-box{background:var(--panel);border:1px solid rgba(201,169,110,.13);padding:28px;margin-bottom:22px;}
+.stripe-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.stripe-title{font-family:var(--font-sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.45);}
+.stripe-logos{display:flex;gap:6px;}
+.stripe-logo-chip{font-family:var(--font-sans);font-size:7px;letter-spacing:.2em;border:1px solid rgba(201,169,110,.2);padding:3px 7px;color:rgba(245,240,232,.4);}
+.card-visual{background:linear-gradient(135deg,#1a1a14,#2a2720);border:1px solid rgba(201,169,110,.18);border-radius:2px;padding:22px;margin-bottom:20px;position:relative;overflow:hidden;}
+.card-visual::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.07),transparent);}
+.card-chip{width:32px;height:26px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1px;padding:3px;}
+.card-chip div{background:rgba(10,10,8,.3);}
+.card-number-display{font-family:var(--font-display);font-size:14px;letter-spacing:.22em;color:var(--warm-white);margin-bottom:14px;}
+.card-bottom{display:flex;justify-content:space-between;align-items:flex-end;}
+.card-label-sm{font-family:var(--font-sans);font-size:6px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.35);margin-bottom:3px;}
+.card-name-display,.card-expiry-display{font-family:var(--font-display);font-size:10px;letter-spacing:.15em;color:var(--warm-white);}
+.bank-tabs{display:flex;gap:2px;margin-bottom:18px;flex-wrap:wrap;}
+.bank-tab{font-family:var(--font-sans);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,240,232,.35);border:1px solid rgba(201,169,110,.1);padding:7px 14px;background:none;transition:all .3s;}
+.bank-tab.active,.bank-tab:hover{color:var(--gold);border-color:rgba(201,169,110,.4);}
+.guarantee-note{background:rgba(201,169,110,.05);border-left:2px solid var(--gold);padding:14px 18px;margin-bottom:22px;font-family:var(--font-serif);font-size:14px;font-style:italic;color:rgba(245,240,232,.55);line-height:1.7;}
+
+/* ══════════════════════════════
+   SCREEN: SUCCESS
+══════════════════════════════ */
+#screen-success{background:var(--obsidian);display:none;align-items:center;justify-content:center;min-height:100vh;}
+#screen-success.active{display:flex;}
+.success-wrap{text-align:center;padding:60px 40px;max-width:560px;}
+.success-ring{width:110px;height:110px;border-radius:50%;border:2px solid rgba(201,169,110,.2);margin:0 auto 28px;display:flex;align-items:center;justify-content:center;position:relative;animation:successRing 2s var(--ease-expo) forwards;}
+.success-ring::before{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(201,169,110,.07);animation:successRingOuter 2.5s var(--ease-expo) .3s both;}
+.success-check{font-size:36px;animation:checkPop .5s var(--ease-expo) .8s both;}
+.success-title{font-family:var(--font-display);font-size:clamp(22px,4vw,38px);letter-spacing:.1em;color:var(--warm-white);margin-bottom:10px;animation:fadeUp .8s var(--ease-expo) 1s both;}
+.success-native{font-family:var(--font-serif);font-size:17px;font-style:italic;color:var(--gold);margin-bottom:20px;animation:fadeUp .8s var(--ease-expo) 1.2s both;}
+.success-sub{font-family:var(--font-sans);font-size:10px;letter-spacing:.2em;color:rgba(245,240,232,.35);animation:fadeUp .8s var(--ease-expo) 1.4s both;}
+@keyframes successRing{0%{transform:scale(0);opacity:0;}60%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}
+@keyframes successRingOuter{0%{transform:scale(0);opacity:0;}100%{transform:scale(1);opacity:1;}}
+@keyframes checkPop{0%{transform:scale(0);opacity:0;}100%{transform:scale(1);opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══════════════════════════════
+   RECEIPT
+══════════════════════════════ */
+#screen-receipt{background:var(--deep);}
+.receipt-wrap{max-width:780px;margin:0 auto;padding:60px 40px;}
+.receipt-doc{background:var(--stone);border:1px solid rgba(201,169,110,.18);padding:44px;}
+.receipt-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid rgba(201,169,110,.1);}
+.receipt-brand-name{font-family:var(--font-display);font-size:15px;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:3px;}
+.receipt-brand-sub{font-family:var(--font-sans);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:rgba(201,169,110,.35);}
+.receipt-badge{font-family:var(--font-sans);font-size:8px;letter-spacing:.4em;text-transform:uppercase;padding:7px 16px;border:1px solid rgba(39,174,96,.4);color:var(--success);}
+.receipt-id{font-family:var(--font-display);font-size:10px;letter-spacing:.18em;color:rgba(245,240,232,.25);margin-top:7px;}
+.receipt-section{margin-bottom:24px;}
+.receipt-section-title{font-family:var(--font-sans);font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.receipt-field-label{font-family:var(--font-sans);font-size:7px;letter-spacing:.35em;text-transform:uppercase;color:rgba(245,240,232,.25);margin-bottom:3px;}
+.receipt-field-val{font-family:var(--font-serif);font-size:14px;color:var(--warm-white);}
+.receipt-divider{height:1px;background:rgba(201,169,110,.08);margin:20px 0;}
+.receipt-total-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;}
+.receipt-total-label{font-family:var(--font-sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.4);}
+.receipt-total-amt{font-family:var(--font-display);font-size:22px;color:var(--gold);}
+.receipt-policy-note{background:rgba(201,169,110,.03);border:1px solid rgba(201,169,110,.08);padding:14px 18px;margin-top:20px;font-family:var(--font-sans);font-size:9px;letter-spacing:.1em;color:rgba(245,240,232,.35);line-height:1.8;}
+.receipt-countdown{background:var(--panel);border:1px solid rgba(201,169,110,.1);padding:22px;margin-top:24px;text-align:center;}
+.receipt-countdown-label{font-family:var(--font-sans);font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.receipt-countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:0 auto;}
+.rcd-num{font-family:var(--font-display);font-size:26px;color:var(--warm-white);display:block;}
+.rcd-label{font-family:var(--font-sans);font-size:7px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.25);margin-top:3px;}
+
+/* ══════════════════════════════
+   SCREEN: BOOKED (pay at checkin)
+══════════════════════════════ */
+#screen-booked{background:var(--deep);}
+.booked-wrap{max-width:680px;margin:0 auto;padding:80px 40px;text-align:center;}
+.booked-ornament{font-family:var(--font-display);font-size:56px;color:rgba(201,169,110,.12);margin-bottom:10px;}
+.booked-title{font-family:var(--font-display);font-size:clamp(22px,4vw,42px);letter-spacing:.1em;color:var(--warm-white);margin-bottom:10px;}
+.booked-native{font-family:var(--font-serif);font-size:18px;font-style:italic;color:var(--gold);margin-bottom:28px;}
+.booked-detail-card{background:var(--stone);border:1px solid rgba(201,169,110,.12);padding:28px;text-align:left;margin-bottom:24px;}
+
+/* ══════════════════════════════
+   SCREEN: EXPIRED
+══════════════════════════════ */
+#screen-expired{background:var(--deep);}
+.expired-wrap{max-width:560px;margin:0 auto;padding:120px 40px;text-align:center;}
+
+/* ══════════════════════════════
+   SCREEN: POLICIES
+══════════════════════════════ */
+#screen-policies{background:var(--deep);}
+.policy-doc{max-width:780px;margin:0 auto;padding:60px 40px;}
+.policy-section-block{margin-bottom:36px;}
+.policy-section-title{font-family:var(--font-display);font-size:15px;letter-spacing:.12em;color:var(--gold);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(201,169,110,.12);}
+.policy-text{font-family:var(--font-serif);font-size:15px;color:rgba(245,240,232,.6);line-height:1.9;}
+.policy-text strong{color:var(--warm-white);font-weight:400;}
+
+/* ══════════════════════════════
+   SCREEN: ACTIVITIES CATALOGUE
+══════════════════════════════ */
+#screen-activities{background:var(--deep);}
+.act-catalogue-wrap{max-width:1200px;margin:0 auto;padding:48px 40px;}
+.act-cat-header{margin-bottom:40px;}
+.act-cat-tabs{display:flex;gap:3px;margin-bottom:32px;flex-wrap:wrap;}
+.act-cat-tab{font-family:var(--font-sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.4);border:1px solid rgba(201,169,110,.1);padding:10px 18px;background:none;transition:all .3s;}
+.act-cat-tab.active,.act-cat-tab:hover{color:var(--gold);border-color:rgba(201,169,110,.45);}
+
+/* Tier discount notice on activities */
+.act-tier-notice{background:rgba(201,169,110,.06);border:1px solid rgba(201,169,110,.2);padding:12px 18px;margin-bottom:28px;display:flex;align-items:center;gap:12px;}
+.atn-text{font-family:var(--font-sans);font-size:10px;letter-spacing:.12em;color:var(--gold-light);}
+
+.act-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.act-item{background:var(--stone);border:1px solid rgba(201,169,110,.07);overflow:hidden;transition:border-color .3s,transform .3s var(--ease-silk);cursor:none;}
+.act-item:hover{border-color:rgba(201,169,110,.3);transform:translateY(-2px);}
+.act-item.free-activity{opacity:.85;}
+.act-item-img{height:180px;position:relative;overflow:hidden;}
+.act-item-img-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.7) saturate(1.1);transition:transform .9s var(--ease-silk);}
+.act-item:hover .act-item-img-bg{transform:scale(1.07);}
+.act-item-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,8,.65),transparent 55%);}
+.cost-badge{position:absolute;top:10px;right:10px;z-index:2;font-family:var(--font-sans);font-size:7px;letter-spacing:.3em;text-transform:uppercase;padding:4px 9px;}
+.cb-standard{color:rgba(245,240,232,.6);border:1px solid rgba(245,240,232,.18);}
+.cb-premium{color:var(--gold);border:1px solid rgba(201,169,110,.3);}
+.cb-expedition{color:#E86E6E;border:1px solid rgba(232,110,110,.28);}
+.cb-free{color:var(--success);border:1px solid rgba(39,174,96,.3);}
+.act-item-body{padding:16px 18px 18px;}
+.act-item-icon{font-size:16px;margin-bottom:8px;}
+.act-item-name{font-family:var(--font-display);font-size:13px;letter-spacing:.08em;color:var(--warm-white);margin-bottom:4px;}
+.act-item-partner{font-family:var(--font-sans);font-size:8px;letter-spacing:.18em;color:rgba(245,240,232,.3);margin-bottom:8px;}
+.act-item-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+.act-price-original{font-family:var(--font-display);font-size:11px;color:rgba(245,240,232,.25);text-decoration:line-through;}
+.act-price-final{font-family:var(--font-display);font-size:15px;letter-spacing:.05em;color:var(--gold);}
+.act-price-tax{font-family:var(--font-sans);font-size:7px;letter-spacing:.2em;color:rgba(245,240,232,.25);}
+.act-item-btn{font-family:var(--font-sans);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);background:none;border:1px solid rgba(201,169,110,.2);padding:6px 14px;transition:all .3s;}
+.act-item-btn:hover{background:rgba(201,169,110,.08);border-color:var(--gold);}
+
+/* ══════════════════════════════
+   SCREEN: ACTIVITY DETAIL
+══════════════════════════════ */
+#screen-act-detail{background:var(--deep);}
+.act-detail-wrap{max-width:860px;margin:0 auto;padding:60px 40px;}
+.act-detail-hero{height:380px;position:relative;overflow:hidden;margin-bottom:40px;}
+.act-detail-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.65) saturate(1.15);}
+.act-detail-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,8,.85) 0%,rgba(10,10,8,.2) 60%,transparent 100%);}
+.act-detail-hero-content{position:absolute;bottom:0;left:0;right:0;padding:32px 36px;z-index:2;}
+.act-detail-category{font-family:var(--font-sans);font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.act-detail-title{font-family:var(--font-display);font-size:clamp(24px,4vw,44px);letter-spacing:.08em;color:var(--warm-white);margin-bottom:6px;}
+.act-detail-tagline{font-family:var(--font-serif);font-size:15px;font-style:italic;color:var(--gold-light);}
+.act-detail-body{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start;}
+.act-detail-desc{font-family:var(--font-serif);font-size:16px;color:rgba(245,240,232,.65);line-height:1.95;margin-bottom:24px;}
+.act-detail-notes{display:flex;flex-direction:column;gap:8px;margin-bottom:28px;}
+.act-note{display:flex;align-items:flex-start;gap:10px;font-family:var(--font-sans);font-size:9px;letter-spacing:.12em;color:rgba(245,240,232,.45);line-height:1.6;}
+.act-note::before{content:'→';color:var(--gold);flex-shrink:0;margin-top:1px;}
+/* Partner cards */
+.act-partners{margin-bottom:28px;}
+.act-partners-title{font-family:var(--font-sans);font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:12px;}
+.partner-chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:9px;letter-spacing:.18em;color:rgba(245,240,232,.55);border:1px solid rgba(201,169,110,.15);padding:7px 14px;margin:0 6px 6px 0;}
+.partner-chip::before{content:'✓';color:var(--gold);font-size:9px;}
+/* Pricing card */
+.act-price-card{background:var(--panel);border:1px solid rgba(201,169,110,.18);padding:28px;position:sticky;top:90px;}
+.apc-title{font-family:var(--font-display);font-size:12px;letter-spacing:.18em;color:var(--gold);margin-bottom:20px;}
+.apc-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(201,169,110,.06);}
+.apc-row:last-of-type{border-bottom:none;}
+.apc-key{font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,232,.35);}
+.apc-val{font-family:var(--font-serif);font-size:14px;color:var(--warm-white);}
+.apc-val.struck{text-decoration:line-through;color:rgba(245,240,232,.25);font-size:12px;}
+.apc-val.discount{color:var(--gold);}
+.apc-total-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid rgba(201,169,110,.15);}
+.apc-total-label{font-family:var(--font-sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.4);}
+.apc-total-amt{font-family:var(--font-display);font-size:22px;color:var(--gold);}
+.apc-tax-note{font-family:var(--font-sans);font-size:8px;letter-spacing:.12em;color:rgba(245,240,232,.25);margin-top:8px;margin-bottom:20px;}
+/* Date picker for activity */
+.act-date-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.act-qty-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.qty-label{font-family:var(--font-sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.4);flex:1;}
+.qty-ctrl{display:flex;align-items:center;gap:0;}
+.qty-btn{width:32px;height:32px;background:var(--stone);border:1px solid rgba(201,169,110,.2);color:var(--gold);font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .3s;}
+.qty-btn:hover{background:rgba(201,169,110,.1);}
+.qty-num{width:40px;text-align:center;font-family:var(--font-display);font-size:15px;color:var(--warm-white);border-top:1px solid rgba(201,169,110,.2);border-bottom:1px solid rgba(201,169,110,.2);}
+
+/* ══════════════════════════════
+   SCREEN: MEMBERSHIP (in booking)
+══════════════════════════════ */
+#screen-membership{background:var(--deep);}
+.mem-booking-wrap{max-width:1000px;margin:0 auto;padding:60px 40px;}
+.mem-current-card{background:var(--stone);border:1px solid rgba(201,169,110,.15);padding:28px;margin-bottom:32px;display:flex;align-items:center;gap:24px;}
+.mcc-icon{font-size:32px;}
+.mcc-tier{font-family:var(--font-display);font-size:18px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:4px;}
+.mcc-desc{font-family:var(--font-serif);font-size:14px;font-style:italic;color:rgba(245,240,232,.45);}
+.mcc-badge{font-family:var(--font-sans);font-size:8px;letter-spacing:.35em;text-transform:uppercase;color:var(--obsidian);background:var(--gold);padding:5px 12px;margin-left:auto;}
+.mem-tiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:40px;}
+.mem-tier-card{background:var(--stone);border:2px solid transparent;padding:28px;transition:border-color .3s,background .3s;cursor:none;}
+.mem-tier-card:hover{background:rgba(201,169,110,.04);}
+.mem-tier-card.current{border-color:var(--gold);}
+.mem-tier-card.upgradeable{border-color:rgba(201,169,110,.25);cursor:pointer;}
+.mtc-icon{font-size:22px;margin-bottom:10px;}
+.mtc-number{font-family:var(--font-sans);font-size:7px;letter-spacing:.5em;text-transform:uppercase;color:rgba(245,240,232,.25);margin-bottom:6px;}
+.mtc-name{font-family:var(--font-display);font-size:16px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:5px;}
+.mtc-price{font-family:var(--font-display);font-size:18px;color:var(--gold);margin-bottom:12px;}
+.mtc-price-note{font-family:var(--font-sans);font-size:8px;letter-spacing:.15em;color:rgba(245,240,232,.25);display:block;margin-top:-8px;margin-bottom:16px;}
+.mtc-perks{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;}
+.mtc-perk{font-family:var(--font-sans);font-size:9px;letter-spacing:.1em;color:rgba(245,240,232,.5);display:flex;gap:8px;line-height:1.5;}
+.mtc-perk::before{content:'✦';color:var(--gold);font-size:7px;flex-shrink:0;margin-top:2px;}
+.mem-current-label{font-family:var(--font-sans);font-size:8px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);text-align:center;padding:10px;border:1px solid rgba(201,169,110,.3);}
+.mem-upgrade-btn{width:100%;font-family:var(--font-sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--obsidian);background:var(--gold);border:none;padding:12px;transition:background .3s;}
+.mem-upgrade-btn:hover{background:var(--gold-light);}
+
+/* Newsletter */
+.newsletter-section{background:var(--panel);border:1px solid rgba(201,169,110,.12);padding:36px;margin-bottom:32px;}
+.nl-title{font-family:var(--font-display);font-size:16px;letter-spacing:.12em;color:var(--warm-white);margin-bottom:6px;}
+.nl-sub{font-family:var(--font-serif);font-size:14px;font-style:italic;color:rgba(245,240,232,.45);margin-bottom:20px;line-height:1.7;}
+.nl-row{display:flex;gap:12px;align-items:flex-end;}
+.nl-input-wrap{flex:1;}
+.nl-checkbox-row{display:flex;align-items:center;gap:12px;margin-top:12px;}
+.nl-checkbox{width:16px;height:16px;border:1px solid rgba(201,169,110,.3);background:transparent;flex-shrink:0;appearance:none;-webkit-appearance:none;position:relative;}
+.nl-checkbox:checked{background:var(--gold);border-color:var(--gold);}
+.nl-checkbox:checked::after{content:'✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--obsidian);font-size:10px;font-weight:700;}
+.nl-checkbox-label{font-family:var(--font-sans);font-size:10px;letter-spacing:.1em;color:rgba(245,240,232,.45);}
+
+/* ══════════════════════════════
+   MISC
+══════════════════════════════ */
+.text-gold{color:var(--gold);}
+.mt-16{margin-top:16px;}.mt-24{margin-top:24px;}.mt-32{margin-top:32px;}
+.flex{display:flex;}.gap-12{gap:12px;}.items-center{align-items:center;}.justify-between{justify-content:space-between;}
+
+@media(max-width:768px){
+  nav{padding:0 16px;}
+  .login-wrap{grid-template-columns:1fr;}.login-left{display:none;}
+  .profile-grid{grid-template-columns:1fr;padding:24px 16px;}
+  .profile-sidebar{position:static;}
+  .calendar-container{grid-template-columns:1fr;}
+  .room-card{grid-template-columns:1fr;}
+  .payment-choice{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .receipt-grid{grid-template-columns:1fr;}
+  .date-summary{grid-template-columns:1fr;}
+  .act-grid{grid-template-columns:1fr 1fr;}
+  .act-detail-body{grid-template-columns:1fr;}
+  .mem-tiers-grid{grid-template-columns:1fr;}
+  .act-price-card{position:static;}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-main">ÇIMUGHN KĀN MAORI</span>
+    <span class="nav-logo-sub">Reserve · Gamehlo, Mahsu</span>
+  </a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Back to Resort</a>
+    <select class="nav-currency" id="currency-select" onchange="changeCurrency(this.value)">
+      <option value="MWI">M₩ Mauwii</option>
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="GBP">£ GBP</option>
+      <option value="JPY">¥ JPY</option>
+      <option value="AED">د.إ AED</option>
+      <option value="NGN">₦ NGN</option>
+      <option value="BRL">R$ BRL</option>
+      <option value="KRW">₩ KRW</option>
+      <option value="CNY">¥ CNY</option>
+      <option value="CHF">CHF</option>
+      <option value="SAR">﷼ SAR</option>
+      <option value="SGD">S$ SGD</option>
+      <option value="AUD">A$ AUD</option>
+      <option value="CAD">C$ CAD</option>
+    </select>
+    <div class="nav-user" id="nav-user-area" style="display:none;">
+      <div class="nav-user-dot"></div>
+      <span id="nav-user-name">Guest</span>
+      <span class="nav-tier-badge" id="nav-tier-badge">Explorer</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ SCREEN: LOGIN ══ -->
+<div class="screen active" id="screen-login">
+  <div class="login-wrap">
+    <div class="login-left">
+      <div class="login-left-img"></div>
+      <div class="login-left-overlay"></div>
+      <div class="login-left-content">
+        <h2 class="login-left-title">Your stay begins<br>before you arrive.</h2>
+        <p class="login-left-sub">Book rooms, schedule activities, manage membership — all from your Çimughn passport.</p>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-box">
+        <div class="login-logo">ÇIMUGHN KĀN MAORI</div>
+        <div class="login-tagline">Yerí — Welcome back.</div>
+        <button class="social-btn" onclick="socialLogin('Google')"><span>G</span> Continue with Google</button>
+        <button class="social-btn" onclick="socialLogin('Apple')"><span>⌘</span> Continue with Apple</button>
+        <div class="divider"><div class="divider-line"></div><span class="divider-text">or</span><div class="divider-line"></div></div>
+        <div id="login-form-wrap">
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="login-email" placeholder="your@email.com"/></div>
+          <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="login-password" placeholder="••••••••"/></div>
+          <button class="btn btn-gold btn-full mt-16" onclick="doLogin()">Sign In →</button>
+          <div class="login-switch mt-16">No account? <a onclick="showRegister()">Create one</a></div>
+        </div>
+        <div id="register-form-wrap" style="display:none;">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" id="reg-first" placeholder="First"/></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" id="reg-last" placeholder="Last"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="reg-email" placeholder="your@email.com"/></div>
+          <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="reg-password" placeholder="Create password"/></div>
+          <!-- Newsletter opt-in at registration -->
+          <div style="background:rgba(201,169,110,.05);border:1px solid rgba(201,169,110,.15);padding:16px 18px;margin-bottom:20px;">
+            <div class="nl-checkbox-row">
+              <input type="checkbox" class="nl-checkbox" id="reg-newsletter" checked/>
+              <label class="nl-checkbox-label" for="reg-newsletter">Subscribe to <strong style="color:var(--gold-light);">Simply Çimughn</strong> — our newsletter. Island stories, exclusive offers, and early access.</label>
+            </div>
+          </div>
+          <button class="btn btn-gold btn-full" onclick="doRegister()">Create Account →</button>
+          <div class="login-switch mt-16">Have an account? <a onclick="showLogin()">Sign in</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: PROFILE ══ -->
+<div class="screen" id="screen-profile">
+  <div class="profile-grid">
+    <div class="profile-sidebar">
+      <div class="profile-card">
+        <div class="profile-avatar" id="profile-avatar">G</div>
+        <div class="profile-name" id="profile-name-display">Guest</div>
+        <div class="profile-email" id="profile-email-display">—</div>
+        <div class="profile-tier-display">
+          <div class="ptd-label">Membership Tier</div>
+          <div class="ptd-tier" id="ptd-tier-name">Explorer</div>
+          <div class="ptd-benefit" id="ptd-tier-benefit">Late check-out · Welcome drink</div>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <button class="sidebar-link active" onclick="profileTab('bookings')">My Bookings</button>
+        <button class="sidebar-link" onclick="profileTab('activities')">My Activities</button>
+        <button class="sidebar-link" onclick="profileTab('profile-details')">Profile Details</button>
+        <button class="sidebar-link" onclick="profileTab('membership-tab')">Membership</button>
+        <button class="sidebar-link" onclick="showScreen('screen-dates')">+ Reserve a Room</button>
+        <button class="sidebar-link" onclick="showScreen('screen-activities')">+ Book an Activity</button>
+        <button class="sidebar-link" onclick="doLogout()">Sign Out</button>
+      </div>
+    </div>
+    <div>
+      <!-- BOOKINGS TAB -->
+      <div id="tab-bookings">
+        <div class="section-heading">My Room Reservations</div>
+        <div id="active-booking-countdown" style="display:none;">
+          <div class="countdown-widget">
+            <div class="countdown-label">Time Until Your Stay</div>
+            <div class="countdown-grid">
+              <div class="countdown-unit"><span class="countdown-num" id="cd-days">--</span><div class="countdown-unit-label">Days</div></div>
+              <div class="countdown-unit"><span class="countdown-num" id="cd-hours">--</span><div class="countdown-unit-label">Hours</div></div>
+              <div class="countdown-unit"><span class="countdown-num" id="cd-mins">--</span><div class="countdown-unit-label">Mins</div></div>
+              <div class="countdown-unit"><span class="countdown-num" id="cd-secs">--</span><div class="countdown-unit-label">Secs</div></div>
+            </div>
+            <div class="countdown-checkin" id="cd-checkin-info">Check-in: 15:00 · Gamehlo, Mahsu</div>
+          </div>
+        </div>
+        <div id="bookings-list"></div>
+        <button class="btn btn-ghost mt-24" onclick="showScreen('screen-dates')">+ Reserve a Stay →</button>
+      </div>
+      <!-- ACTIVITIES TAB -->
+      <div id="tab-activities" style="display:none;">
+        <div class="section-heading">My Activity Bookings</div>
+        <div id="activity-bookings-list"></div>
+        <button class="btn btn-ghost mt-24" onclick="showScreen('screen-activities')">+ Book an Activity →</button>
+      </div>
+      <!-- PROFILE DETAILS TAB -->
+      <div id="tab-profile-details" style="display:none;">
+        <div class="section-heading">Profile Details</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" id="pf-first"/></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" id="pf-last"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="pf-email" type="email"/></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="pf-phone" placeholder="+1 000 000 0000"/></div>
+        <div class="form-group"><label class="form-label">Nationality</label><input class="form-input" id="pf-nationality" placeholder="e.g. Mahsuwi"/></div>
+        <!-- Newsletter in profile -->
+        <div class="newsletter-section" style="margin-top:24px;">
+          <div class="nl-title">Simply Çimughn Newsletter</div>
+          <div class="nl-sub">Island stories, exclusive member offers, and early access to new experiences — delivered to your inbox.</div>
+          <div class="nl-checkbox-row" style="margin-bottom:16px;">
+            <input type="checkbox" class="nl-checkbox" id="pf-newsletter" checked/>
+            <label class="nl-checkbox-label" for="pf-newsletter">Yes, send me the Simply Çimughn newsletter</label>
+          </div>
+          <div class="nl-row">
+            <div class="nl-input-wrap"><div class="form-group" style="margin:0;"><input class="form-input" id="pf-nl-email" placeholder="Confirm email for newsletter"/></div></div>
+            <button class="btn btn-gold btn-sm" onclick="subscribeNewsletter()">Subscribe →</button>
+          </div>
+        </div>
+        <button class="btn btn-gold mt-24" onclick="saveProfile()">Save Changes →</button>
+      </div>
+      <!-- MEMBERSHIP TAB -->
+      <div id="tab-membership-tab" style="display:none;">
+        <div class="section-heading">Ma'hhu Clan Membership</div>
+        <div class="mem-current-card">
+          <div class="mcc-icon" id="mcc-icon">◇</div>
+          <div>
+            <div class="mcc-tier" id="mcc-tier">Explorer</div>
+            <div class="mcc-desc" id="mcc-desc">Late check-out · Welcome drink & meal · Standard activity rates</div>
+          </div>
+          <div class="mcc-badge" id="mcc-badge">Current Tier</div>
+        </div>
+        <div class="mem-tiers-grid" id="membership-tiers-grid"></div>
+        <!-- Newsletter in membership tab -->
+        <div class="newsletter-section">
+          <div class="nl-title">Simply Çimughn Newsletter</div>
+          <div class="nl-sub">Members receive exclusive early access, curated island stories, and rate alerts before anyone else.</div>
+          <div class="nl-checkbox-row" style="margin-bottom:16px;">
+            <input type="checkbox" class="nl-checkbox" id="mem-newsletter" checked/>
+            <label class="nl-checkbox-label" for="mem-newsletter">Subscribe to Simply Çimughn Newsletter</label>
+          </div>
+          <div class="nl-row">
+            <div class="nl-input-wrap"><div class="form-group" style="margin:0;"><input class="form-input" id="mem-nl-email" placeholder="Your email address"/></div></div>
+            <button class="btn btn-gold btn-sm" onclick="subscribeNewsletter()">Subscribe →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: DATES ══ -->
+<div class="screen" id="screen-dates">
+  <div class="dates-wrap">
+    <div class="page-eyebrow">Step 1 of 4 · Select Dates</div>
+    <h1 class="page-title">When will you arrive?</h1>
+    <p class="page-sub">Rates adjust automatically by season.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+      <span class="season-badge season-low">Low · May–Aug</span>
+      <span class="season-badge season-mid">Mid · Mar–Apr, Sep–Oct</span>
+      <span class="season-badge season-high">High · Nov, Jan–Feb</span>
+      <span class="season-badge season-festive">Festive · Dec 20–Jan 5 (7+ nights)</span>
+    </div>
+    <div class="calendar-container" id="calendar-container"></div>
+    <div class="date-summary" id="date-summary" style="display:none;">
+      <div><div class="date-sum-label">Check-In · 15:00</div><div class="date-sum-val" id="sum-checkin">—</div></div>
+      <div><div class="date-sum-label">Check-Out · 11:00</div><div class="date-sum-val" id="sum-checkout">—</div></div>
+      <div><div class="date-sum-nights" id="sum-nights">—</div><div class="date-sum-label" id="sum-season-label" style="margin-top:4px;"></div></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn btn-ghost" onclick="showScreen('screen-profile')">← Back</button>
+      <button class="btn btn-gold" id="dates-next-btn" disabled onclick="goToRooms()" style="opacity:.4;">Select Rooms →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: ROOMS ══ -->
+<div class="screen" id="screen-rooms">
+  <div class="rooms-wrap">
+    <div class="page-eyebrow">Step 2 of 4 · Choose Your Residence</div>
+    <div class="rooms-header">
+      <div>
+        <h1 class="page-title" style="margin-bottom:4px;">Select Your Room</h1>
+        <p style="font-family:var(--font-serif);font-size:14px;font-style:italic;color:rgba(245,240,232,.4);" id="rooms-date-label">—</p>
+      </div>
+      <button class="modify-dates-btn" onclick="showScreen('screen-dates')">✦ Modify Dates</button>
+    </div>
+    <div id="member-discount-banner" style="display:none;" class="member-discount-banner">
+      <div class="mdb-icon">✦</div>
+      <div class="mdb-text" id="mdb-text-content">Member discount applied.</div>
+    </div>
+    <div class="rooms-filter">
+      <button class="filter-btn active" onclick="filterRooms('all',this)">All</button>
+      <button class="filter-btn" onclick="filterRooms('standard',this)">Standard</button>
+      <button class="filter-btn" onclick="filterRooms('suite',this)">Suites</button>
+      <button class="filter-btn" onclick="filterRooms('villa',this)">Cliffside Villas</button>
+      <button class="filter-btn" onclick="filterRooms('residence',this)">Residences</button>
+    </div>
+    <div id="rooms-list" style="margin-top:24px;"></div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: GUEST ══ -->
+<div class="screen" id="screen-guest">
+  <div class="guest-wrap">
+    <div class="hold-timer-bar">
+      <div><div class="hold-timer-label">Room Hold · Expires In</div><div class="hold-timer-room" id="hold-room-name">—</div></div>
+      <div class="hold-timer-time" id="hold-timer-display">15:00</div>
+    </div>
+    <div class="page-eyebrow">Step 3 of 4 · Guest Details</div>
+    <h1 class="page-title">Your Information</h1>
+    <div class="booking-summary" id="guest-booking-summary"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Legal First Name</label><input class="form-input" id="gd-first" placeholder="As on passport"/></div>
+      <div class="form-group"><label class="form-label">Legal Last Name</label><input class="form-input" id="gd-last" placeholder="As on passport"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">ID / Passport Type</label><select class="form-select" id="gd-id-type"><option value="">Select type</option><option>International Passport</option><option>National ID Card</option><option>Driver's Licence</option><option>Resident Permit</option></select></div>
+      <div class="form-group"><label class="form-label">ID Number</label><input class="form-input" id="gd-id-num" placeholder="Document number"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="gd-email" placeholder="Receipt sent here"/></div>
+      <div class="form-group"><label class="form-label">Phone (room-ready notification)</label><input class="form-input" id="gd-phone" placeholder="+1 000 000 0000"/></div>
+    </div>
+    <div class="form-group"><label class="form-label">Estimated Arrival Time</label>
+      <select class="form-select" id="gd-arrival">
+        <option>15:00 – 16:00 (Standard check-in)</option>
+        <option>12:00 – 15:00 (Early — subject to availability)</option>
+        <option>16:00 – 18:00</option>
+        <option>18:00 – 20:00</option>
+        <option>After 20:00 (Late arrival)</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Special Requests (Optional)</label><textarea class="form-input" id="gd-requests" rows="3" style="resize:vertical;" placeholder="Dietary, celebrations, accessibility…"></textarea></div>
+    <div style="display:flex;gap:12px;margin-top:28px;">
+      <button class="btn btn-ghost" onclick="showScreen('screen-rooms')">← Back</button>
+      <button class="btn btn-gold" onclick="goToPayment()">Continue to Payment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: PAYMENT ══ -->
+<div class="screen" id="screen-payment">
+  <div class="payment-wrap">
+    <div class="page-eyebrow">Step 4 of 4 · Payment</div>
+    <h1 class="page-title">Complete Your Stay</h1>
+    <div class="booking-summary" id="payment-booking-summary"></div>
+    <div class="payment-choice">
+      <button class="pay-option selected" id="opt-prepay" onclick="selectPayment('prepay')">
+        <div class="pay-option-title">Pay Now</div><div class="pay-option-sub">Full payment. Immediate confirmation.</div><div class="pay-option-badge">Recommended</div>
+      </button>
+      <button class="pay-option" id="opt-checkin" onclick="selectPayment('checkin')">
+        <div class="pay-option-title">Pay at Check-In</div><div class="pay-option-sub">Card guarantee required.</div>
+      </button>
+    </div>
+    <div id="prepay-section">
+      <div class="bank-tabs">
+        <button class="bank-tab active" onclick="selectBank('card',this)">Credit / Debit Card</button>
+        <button class="bank-tab" onclick="selectBank('stripe',this)">Stripe</button>
+        <button class="bank-tab" onclick="selectBank('paypal',this)">PayPal</button>
+        <button class="bank-tab" onclick="selectBank('apple',this)">Apple Pay</button>
+        <button class="bank-tab" onclick="selectBank('google',this)">Google Pay</button>
+        <button class="bank-tab" onclick="selectBank('wire',this)">Bank Transfer</button>
+      </div>
+      <div id="bank-card" class="stripe-box">
+        <div class="stripe-header"><div class="stripe-title">Secure Card Payment</div><div class="stripe-logos"><div class="stripe-logo-chip">VISA</div><div class="stripe-logo-chip">MC</div><div class="stripe-logo-chip">AMEX</div><div class="stripe-logo-chip">SSL ✓</div></div></div>
+        <div class="card-visual">
+          <div class="card-chip"><div></div><div></div><div></div><div></div></div>
+          <div class="card-number-display" id="card-num-display">•••• •••• •••• ••••</div>
+          <div class="card-bottom">
+            <div><div class="card-label-sm">Cardholder</div><div class="card-name-display" id="card-name-display">YOUR NAME</div></div>
+            <div><div class="card-label-sm">Expires</div><div class="card-expiry-display" id="card-expiry-display">MM/YY</div></div>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"/></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Cardholder Name</label><input class="form-input" id="card-name" placeholder="Name on card" oninput="document.getElementById('card-name-display').textContent=this.value.toUpperCase()||'YOUR NAME'"/></div>
+          <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" id="card-expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">CVV</label><input class="form-input" id="card-cvv" placeholder="•••" maxlength="4" type="password"/></div>
+      </div>
+      <div id="bank-stripe" class="stripe-box" style="display:none;"><div class="stripe-header"><div class="stripe-title">Stripe Checkout</div><div class="stripe-logo-chip">stripe</div></div><p style="font-family:var(--font-serif);font-size:15px;font-style:italic;color:rgba(245,240,232,.45);padding:16px 0;">Stripe hosted checkout simulation.</p><div class="form-group"><label class="form-label">Stripe Email</label><input class="form-input" placeholder="stripe@email.com"/></div></div>
+      <div id="bank-paypal" class="stripe-box" style="display:none;"><p style="font-family:var(--font-serif);font-size:15px;font-style:italic;color:rgba(245,240,232,.45);padding:16px 0;">PayPal redirect simulation.</p></div>
+      <div id="bank-apple" class="stripe-box" style="display:none;"><p style="font-family:var(--font-serif);font-size:15px;font-style:italic;color:rgba(245,240,232,.45);padding:16px 0;">⌘ Apple Pay · Face ID / Touch ID simulation.</p></div>
+      <div id="bank-google" class="stripe-box" style="display:none;"><p style="font-family:var(--font-serif);font-size:15px;font-style:italic;color:rgba(245,240,232,.45);padding:16px 0;">G Google Pay simulation.</p></div>
+      <div id="bank-wire" class="stripe-box" style="display:none;"><p style="font-family:var(--font-serif);font-size:15px;color:rgba(245,240,232,.55);line-height:1.9;"><strong style="color:var(--warm-white);font-weight:400;">Bank Transfer</strong><br><br>Bank: Mahsu National Bank · AmaQhawe<br>Account: Çimughn kān Maori Resort Holdings Ltd<br>SWIFT: MNBMAHSU · IBAN: MH00 1234 5678 9012 3456 78<br><br><span style="font-size:12px;color:rgba(245,240,232,.35);">Reference your booking ID. Allow 2–3 business days.</span></p></div>
+    </div>
+    <div id="checkin-section" style="display:none;">
+      <div class="guarantee-note">A <strong>$0.00 card authorisation</strong> will verify your card. No charge until check-in.</div>
+      <div class="stripe-box">
+        <div class="stripe-header"><div class="stripe-title">Card Guarantee</div><div class="stripe-logo-chip">$0 Auth</div></div>
+        <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" id="guar-number" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"/></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Cardholder Name</label><input class="form-input" id="guar-name"/></div>
+          <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" id="guar-expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)"/></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom:24px;">
+      <div class="policy-box"><div class="policy-check-row"><input type="checkbox" class="policy-checkbox" id="chk-cancel"/><label class="policy-check-text" for="chk-cancel">I have read and agree to the <a onclick="showPolicies('cancellation')">Cancellation Policy</a>.</label></div></div>
+      <div class="policy-box"><div class="policy-check-row"><input type="checkbox" class="policy-checkbox" id="chk-tos"/><label class="policy-check-text" for="chk-tos">I agree to the <a onclick="showPolicies('tos')">Terms of Service</a>.</label></div></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn btn-ghost" onclick="showScreen('screen-guest')">← Back</button>
+      <button class="btn btn-gold" onclick="processPayment()"><span id="pay-btn-text">Complete Reservation →</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: SUCCESS ══ -->
+<div class="screen" id="screen-success">
+  <div class="success-wrap">
+    <div class="success-ring"><div class="success-check">✦</div></div>
+    <h1 class="success-title" id="success-title">Payment Confirmed</h1>
+    <p class="success-native" id="success-native">Çimughn awaits you.</p>
+    <p class="success-sub" id="success-sub">Preparing your reservation details…</p>
+  </div>
+</div>
+
+<!-- ══ SCREEN: RECEIPT ══ -->
+<div class="screen" id="screen-receipt">
+  <div class="receipt-wrap">
+    <div class="page-eyebrow">Reservation Confirmed</div>
+    <div style="display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;">
+      <button class="btn btn-ghost btn-sm" onclick="window.print()">Print Receipt</button>
+      <button class="modify-dates-btn" onclick="showScreen('screen-dates')">✦ Modify Dates</button>
+      <button class="btn btn-ghost btn-sm" onclick="showScreen('screen-profile')">← My Profile</button>
+    </div>
+    <div class="receipt-doc">
+      <div class="receipt-header">
+        <div><span class="receipt-brand-name">ÇIMUGHN KĀN MAORI</span><span class="receipt-brand-sub">× Four Seasons · Gamehlo, Mahsu</span><div class="receipt-id" id="receipt-booking-id">Booking ID: —</div></div>
+        <div style="text-align:right;"><div class="receipt-badge">CONFIRMED ✓</div><div class="receipt-id" id="receipt-date-issued" style="margin-top:6px;">—</div></div>
+      </div>
+      <div class="receipt-section"><div class="receipt-section-title">Guest Details</div>
+        <div class="receipt-grid">
+          <div><div class="receipt-field-label">Full Legal Name</div><div class="receipt-field-val" id="r-name">—</div></div>
+          <div><div class="receipt-field-label">ID / Passport</div><div class="receipt-field-val" id="r-id">—</div></div>
+          <div><div class="receipt-field-label">Email</div><div class="receipt-field-val" id="r-email">—</div></div>
+          <div><div class="receipt-field-label">Phone</div><div class="receipt-field-val" id="r-phone">—</div></div>
+        </div>
+      </div>
+      <div class="receipt-divider"></div>
+      <div class="receipt-section"><div class="receipt-section-title">Reservation Details</div>
+        <div class="receipt-grid">
+          <div><div class="receipt-field-label">Room</div><div class="receipt-field-val" id="r-room">—</div></div>
+          <div><div class="receipt-field-label">Season</div><div class="receipt-field-val" id="r-season">—</div></div>
+          <div><div class="receipt-field-label">Check-In</div><div class="receipt-field-val" id="r-checkin">—</div></div>
+          <div><div class="receipt-field-label">Check-Out</div><div class="receipt-field-val" id="r-checkout">—</div></div>
+          <div><div class="receipt-field-label">Duration</div><div class="receipt-field-val" id="r-nights">—</div></div>
+          <div><div class="receipt-field-label">Arrival</div><div class="receipt-field-val" id="r-arrival">—</div></div>
+        </div>
+      </div>
+      <div class="receipt-divider"></div>
+      <div class="receipt-section"><div class="receipt-section-title">Payment</div>
+        <div class="summary-row"><span class="summary-key">Nightly Rate</span><span class="summary-val" id="r-rate">—</span></div>
+        <div class="summary-row" id="r-discount-row" style="display:none;"><span class="summary-key" id="r-discount-key">Member Discount</span><span class="summary-val" id="r-discount-val" style="color:var(--success);">—</span></div>
+        <div class="summary-row"><span class="summary-key">Nights</span><span class="summary-val" id="r-nights2">—</span></div>
+        <div class="summary-row"><span class="summary-key">Resort Fee (3%)</span><span class="summary-val" id="r-fee">—</span></div>
+        <div class="summary-row"><span class="summary-key">Payment</span><span class="summary-val" id="r-paymethod">—</span></div>
+        <div class="receipt-total-row"><span class="receipt-total-label">Total</span><span class="receipt-total-amt" id="r-total">—</span></div>
+      </div>
+      <div class="receipt-policy-note" id="r-policy-note"></div>
+      <div class="receipt-countdown">
+        <div class="receipt-countdown-label">Your Stay Begins In</div>
+        <div class="receipt-countdown-grid">
+          <div><span class="rcd-num" id="rcd-days">--</span><div class="rcd-label">Days</div></div>
+          <div><span class="rcd-num" id="rcd-hours">--</span><div class="rcd-label">Hours</div></div>
+          <div><span class="rcd-num" id="rcd-mins">--</span><div class="rcd-label">Mins</div></div>
+          <div><span class="rcd-num" id="rcd-secs">--</span><div class="rcd-label">Secs</div></div>
+        </div>
+        <div class="countdown-checkin" id="rcd-info">Check-in 15:00 · Gamehlo, Mahsu</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: BOOKED ══ -->
+<div class="screen" id="screen-booked">
+  <div class="booked-wrap">
+    <div class="booked-ornament">✦</div>
+    <h1 class="booked-title">Your Room is Reserved</h1>
+    <p class="booked-native">Çimughn kān Maori awaits you.</p>
+    <div class="booked-detail-card"><div id="booked-details-content"></div></div>
+    <div class="receipt-countdown" style="margin-bottom:24px;">
+      <div class="receipt-countdown-label">Your Stay Begins In</div>
+      <div class="receipt-countdown-grid">
+        <div><span class="rcd-num" id="bcd-days">--</span><div class="rcd-label">Days</div></div>
+        <div><span class="rcd-num" id="bcd-hours">--</span><div class="rcd-label">Hours</div></div>
+        <div><span class="rcd-num" id="bcd-mins">--</span><div class="rcd-label">Mins</div></div>
+        <div><span class="rcd-num" id="bcd-secs">--</span><div class="rcd-label">Secs</div></div>
+      </div>
+      <div class="countdown-checkin">Check-in 15:00 · Gamehlo, Mahsu</div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="modify-dates-btn" onclick="showScreen('screen-dates')">✦ Modify Dates</button>
+      <button class="btn btn-ghost" onclick="showScreen('screen-profile')">← My Profile</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: EXPIRED ══ -->
+<div class="screen" id="screen-expired">
+  <div class="expired-wrap">
+    <div style="font-family:var(--font-display);font-size:44px;color:var(--error);opacity:.5;margin-bottom:16px;">⏱</div>
+    <h1 style="font-family:var(--font-display);font-size:28px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:10px;">Hold Expired</h1>
+    <p style="font-family:var(--font-serif);font-size:16px;font-style:italic;color:rgba(245,240,232,.45);margin-bottom:28px;" id="expired-msg">Your hold expired. Please check availability and try again.</p>
+    <button class="btn btn-gold" onclick="returnToRooms()">← Return to Rooms</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: POLICIES ══ -->
+<div class="screen" id="screen-policies">
+  <div class="policy-doc">
+    <div class="page-eyebrow" id="policy-eyebrow">Policy</div>
+    <h1 class="page-title" id="policy-title">Policy</h1>
+    <button class="btn btn-ghost btn-sm" id="policy-back-btn" style="margin-bottom:36px;">← Back</button>
+    <div id="policy-content"></div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: ACTIVITIES CATALOGUE ══ -->
+<div class="screen" id="screen-activities">
+  <div class="act-catalogue-wrap">
+    <div class="page-eyebrow">Island Activities · Book with Concierge</div>
+    <h1 class="page-title">Explore Gamehlo & Beyond</h1>
+    <p class="page-sub" style="margin-bottom:28px;">All activities arranged at preferred partner rates. Prices include 10% Tourism Tax.</p>
+    <div id="act-tier-notice" class="act-tier-notice" style="display:none;">
+      <span style="font-size:16px;">✦</span>
+      <div class="atn-text" id="atn-text-content">Member discount applied to eligible activities.</div>
+    </div>
+    <div class="act-cat-tabs">
+      <button class="act-cat-tab active" onclick="filterActivities('all',this)">All Activities</button>
+      <button class="act-cat-tab" onclick="filterActivities('water',this)">Water & Beach</button>
+      <button class="act-cat-tab" onclick="filterActivities('expedition',this)">Air & Land</button>
+      <button class="act-cat-tab" onclick="filterActivities('cultural',this)">Island & Cultural</button>
+      <button class="act-cat-tab" onclick="filterActivities('wellness',this)">Wellness & Unique</button>
+    </div>
+    <div class="act-grid" id="act-grid"></div>
+    <button class="btn btn-ghost mt-32" onclick="showScreen('screen-profile')">← Back to Profile</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: ACTIVITY DETAIL ══ -->
+<div class="screen" id="screen-act-detail">
+  <div class="act-detail-wrap">
+    <button class="btn btn-ghost btn-sm" id="act-detail-back" style="margin-bottom:28px;" onclick="showScreen('screen-activities')">← All Activities</button>
+    <div class="act-detail-hero">
+      <div class="act-detail-hero-bg" id="adh-bg"></div>
+      <div class="act-detail-hero-overlay"></div>
+      <div class="act-detail-hero-content">
+        <div class="act-detail-category" id="ad-category">—</div>
+        <h1 class="act-detail-title" id="ad-title">—</h1>
+        <p class="act-detail-tagline" id="ad-tagline">—</p>
+      </div>
+    </div>
+    <div class="act-detail-body">
+      <div>
+        <p class="act-detail-desc" id="ad-desc">—</p>
+        <div class="act-detail-notes" id="ad-notes"></div>
+        <div class="act-partners">
+          <div class="act-partners-title">Verified Partners</div>
+          <div id="ad-partners"></div>
+        </div>
+      </div>
+      <div>
+        <div class="act-price-card">
+          <div class="apc-title">Booking Summary</div>
+          <div class="apc-row"><span class="apc-key">Base Price</span><span class="apc-val" id="apc-base">—</span></div>
+          <div class="apc-row" id="apc-discount-row" style="display:none;"><span class="apc-key" id="apc-discount-key">Member Discount</span><span class="apc-val discount" id="apc-discount-val">—</span></div>
+          <div class="apc-row"><span class="apc-key">Tourism Tax (10%)</span><span class="apc-val" id="apc-tax">—</span></div>
+          <div class="apc-total-row"><span class="apc-total-label">Per Person</span><span class="apc-total-amt" id="apc-total">—</span></div>
+          <div class="apc-tax-note">All prices in <span id="apc-currency">M₩</span>. Tax included in total.</div>
+          <!-- Date & qty -->
+          <div class="form-group"><label class="form-label">Activity Date</label><input class="form-input" type="date" id="act-date-input"/></div>
+          <div class="act-qty-row">
+            <span class="qty-label">Guests</span>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <div class="qty-num" id="qty-display">1</div>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          <div class="apc-row"><span class="apc-key">Total</span><span class="apc-val" id="apc-grand-total" style="color:var(--gold);font-family:var(--font-display);font-size:18px;">—</span></div>
+          <button class="btn btn-gold btn-full" style="margin-top:16px;" onclick="bookActivity()">Book This Activity →</button>
+          <div style="font-family:var(--font-sans);font-size:8px;letter-spacing:.15em;color:rgba(245,240,232,.2);margin-top:10px;line-height:1.7;">Booking arranged through hotel concierge at partner rates. Confirmation within 24hrs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: ACTIVITY SUCCESS ══ -->
+<div class="screen" id="screen-act-success">
+  <div style="max-width:560px;margin:0 auto;padding:100px 40px;text-align:center;">
+    <div class="success-ring" style="animation:successRing 2s var(--ease-expo) forwards;"><div class="success-check">✦</div></div>
+    <h1 class="success-title">Activity Booked</h1>
+    <p class="success-native">Your concierge will confirm within 24 hours.</p>
+    <p class="success-sub" id="act-success-detail">—</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:32px;">
+      <button class="btn btn-ghost" onclick="showScreen('screen-activities')">Book Another →</button>
+      <button class="btn btn-gold" onclick="showScreen('screen-profile')">My Profile →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TIMER WARNING MODAL ══ -->
+<div class="modal-overlay" id="timer-warning-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('timer-warning-modal')">✕</button>
+    <div class="modal-title">Your hold is expiring</div>
+    <div class="modal-body">You have <strong id="warning-time-left" style="color:var(--error);">5:00</strong> remaining to complete your booking.</div>
+    <div style="display:flex;gap:12px;">
+      <button class="btn btn-gold" onclick="closeModal('timer-warning-modal')">Continue →</button>
+      <button class="btn btn-ghost" onclick="returnToRooms()">Release Room</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MEMBERSHIP UPGRADE MODAL ══ -->
+<div class="modal-overlay" id="upgrade-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('upgrade-modal')">✕</button>
+    <div class="modal-title" id="upgrade-modal-title">Upgrade Membership</div>
+    <div class="modal-body" id="upgrade-modal-body">—</div>
+    <div class="stripe-box" style="margin-bottom:20px;">
+      <div class="stripe-header"><div class="stripe-title">Membership Payment</div><div class="stripe-logo-chip">SSL ✓</div></div>
+      <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" id="upg-card" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"/></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Name</label><input class="form-input" id="upg-name"/></div>
+        <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" id="upg-expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)"/></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;">
+      <button class="btn btn-gold" id="upgrade-confirm-btn" onclick="confirmUpgrade()">Confirm & Pay →</button>
+      <button class="btn btn-ghost" onclick="closeModal('upgrade-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══ CURSOR ═══ */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,input,select,textarea,.room-card,.act-item,.mem-tier-card,.island-card')){cur.style.width='14px';cur.style.height='14px';ring.style.width='52px';ring.style.height='52px';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,input,select,textarea,.room-card,.act-item,.mem-tier-card,.island-card')){cur.style.width='8px';cur.style.height='8px';ring.style.width='36px';ring.style.height='36px';}});
+
+/* ═══ CURRENCY ═══ */
+const FX={MWI:1,USD:1,EUR:0.92,GBP:0.79,JPY:149.5,AED:3.67,NGN:1550,BRL:4.97,KRW:1320,CNY:7.24,CHF:0.89,SAR:3.75,SGD:1.34,AUD:1.53,CAD:1.36};
+const SYM={MWI:'M₩',USD:'$',EUR:'€',GBP:'£',JPY:'¥',AED:'د.إ',NGN:'₦',BRL:'R$',KRW:'₩',CNY:'¥',CHF:'CHF ',SAR:'﷼',SGD:'S$',AUD:'A$',CAD:'C$'};
+const state={user:null,checkIn:null,checkOut:null,nights:0,season:'',selectedRoom:null,guestDetails:{},payMode:'prepay',bookings:[],activityBookings:[],holdTimer:null,holdSeconds:900,warnFired:false,currency:'MWI',selectedActivity:null,activityQty:1,upgradeTarget:null,prevScreen:null};
+
+function changeCurrency(c){state.currency=c;if(state.selectedActivity)updateActivityPriceCard(state.selectedActivity);if(state.checkIn&&state.checkOut)renderRooms();}
+function fmt(mwi){
+  const c=state.currency,rate=c==='MWI'?1:FX[c],val=mwi*rate,sym=SYM[c]||c+' ';
+  if(c==='JPY'||c==='KRW'||c==='NGN')return sym+Math.round(val).toLocaleString();
+  return sym+val.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:0});
+}
+
+/* ═══ SEASON ═══ */
+function getSeason(d){const dt=new Date(d),m=dt.getMonth()+1,day=dt.getDate();if((m===12&&day>=20)||(m===1&&day<=5))return'festive';if(m===11||(m===1&&day>5)||m===2)return'high';if(m===3||m===4||m===9||m===10)return'mid';return'low';}
+function getSeasonLabel(s){return{low:'Low Season',mid:'Mid Season',high:'High Season',festive:'Festive Season'}[s];}
+const PRICES={standard:{low:750,mid:1125,high:1500,festive:2250},suite:{low:1400,mid:2100,high:2800,festive:4000},villa:{low:2800,mid:4200,high:5600,festive:8000},residence:{low:7500,mid:11250,high:15000,festive:22500}};
+
+/* ═══ MEMBERSHIP ═══ */
+const TIERS={
+  explorer:{name:'Explorer',icon:'◇',roomDiscount:0,actDiscount:0,desc:'Late check-out · Welcome drink & meal',price:0,priceNote:'Free · Sign up at check-in'},
+  cove:{name:'Cove Member',icon:'◈',roomDiscount:0.20,actDiscount:0.10,desc:'20% off room rates · 10% off activities · Priority booking',price:3750,priceNote:'M₩3,750 initial + M₩500/year · 7-night min'},
+  pure:{name:'Pure Çimughn',icon:'✦',roomDiscount:0.20,actDiscount:'weighted',desc:'Everything in Cove + Island Key + Free activities (weighted)',price:37500,priceNote:'M₩37,500 upfront · or 30 nights / M₩55,000 spend'}
+};
+function getUserTier(){return state.user?.tier||'explorer';}
+function getTierData(){return TIERS[getUserTier()];}
+function applyRoomDiscount(baseRate){const t=getTierData();if(t.roomDiscount>0){return{discounted:baseRate*(1-t.roomDiscount),discount:t.roomDiscount,original:baseRate};}return{discounted:baseRate,discount:0,original:baseRate};}
+function applyActDiscount(basePrice){
+  const t=getTierData();
+  if(t.actDiscount===0)return{final:basePrice,discount:0,label:''};
+  if(t.actDiscount===0.10)return{final:basePrice*0.90,discount:0.10,label:'10% Cove Discount'};
+  // Pure Çimughn weighted — simplified to 30% discount for UI
+  return{final:basePrice*0.70,discount:0.30,label:'Pure Çimughn Rate'};
+}
+
+/* ═══ ROOMS ═══ */
+const ROOMS=[
+  {id:'STD-01',tier:'standard',name:'The Gamehlo Room',tagline:'600 sq ft · Large terrace · Beach-tier placement',features:['600 sq ft','Private Terrace','Mountain View','Beach Access'],img:'Sea_Çimughn.jpg',totalUnits:80},
+  {id:'STE-01',tier:'suite',name:'The Kéña Suite',tagline:'Open-plan · Sitting area · Island visibility from bed',features:['Open Plan','Sitting Area','Island View','Butler Service'],img:'Room_Çimughn.jpg',totalUnits:30},
+  {id:'VIL-01',tier:'villa',name:'The Cliffside Villa',tagline:'Private infinity pool · Outdoor shower · 180° ocean view',features:['Private Pool','Outdoor Shower','180° View','Cliffside'],img:'Salize_Çimughn.jpg',totalUnits:25},
+  {id:'RES-01',tier:'residence',name:'The Private Residence',tagline:'3–5 bedrooms · Full kitchen · Private butler & chauffeur',features:['3–5 Bedrooms','Full Kitchen','Private Butler','Private Chauffeur','Concierge & Guide'],img:'Çimughn.jpg',totalUnits:10},
+];
+function isRoomBooked(id){return state.bookings.some(b=>{if(b.roomId!==id)return false;const bI=new Date(b.checkIn),bO=new Date(b.checkOut),sI=new Date(state.checkIn),sO=new Date(state.checkOut);return sI<bO&&sO>bI;});}
+
+/* ═══ ACTIVITIES DATA ═══ */
+const ACTIVITIES=[
+  // WATER
+  {id:'kayak',cat:'water',icon:'🛶',name:'Kayaking',tagline:'Paddle the crystal bay at Hanguwi Kéña',desc:'Single and double kayaks available from the Activities Beach. Pristine waters maintained by the Clean Sea and Soil mandate. Suitable for all experience levels.',notes:['Available daily from dawn','Single and double kayaks','Life vests and safety briefing provided','Part of the Clean Sea and Soil zone'],partners:['Kéña Waters','Blue Creek Kayaks','Mangrove Silent Paddlers'],basePrice:250,costTier:'standard',img:'Gamehlo_y_mahwani.png'},
+  {id:'snorkel',cat:'water',icon:'🤿',name:'Snorkelling',tagline:'Guided tours of the Coral Reef Protection Zones',desc:'Guided snorkel tours within the protected reef zones of Hanguwi Kéña. Equipment provided. Sessions at 07:00 and 14:00 daily.',notes:['Guided sessions only — reef protection zones','Equipment provided','07:00 and 14:00 daily','Minimum age 8'],partners:['Reef Guard Pro','Mahsu Coral Expeditions','Azure Fin Tours'],basePrice:180,costTier:'standard',img:'Gamehlo_y_mahwani.png'},
+  {id:'scuba',cat:'water',icon:'🌊',name:'Scuba Diving',tagline:'Surface, volcanic cave and wreck dives',desc:'Certified instructors accompany every session. Options include shallow reef dives, volcanic cave systems, and documented wreck sites in Gamehlo waters. Night dives available on request.',notes:['Certified instructor required — provided','Reef, cave, and wreck options','Night dives on request','PADI certification not required for guided dives'],partners:['Abyss Deep Blue','Volcanic Dive Tech','Sub-Aqua-Squad'],basePrice:650,costTier:'premium',img:'Sea_Çimughn.jpg'},
+  {id:'horseback',cat:'water',icon:'🐎',name:'Beach Horseback & Zebra Riding',tagline:'Ride the shoreline at Hanguwi Kéña at sunrise or sunset',desc:'Horses and zebras ridden along the beach at the golden hours. Available through the island partner stable. All animals are well-kept and accredited.',notes:['Sunrise and sunset sessions','Helmets and guidance provided','Zebra availability varies — confirm with concierge','Not suitable for riders under 40kg'],partners:['Safari Sands','Coastal Equestrian'],basePrice:320,costTier:'premium',img:'Sea_Çimughn.jpg'},
+  {id:'dolphin',cat:'water',icon:'🐬',name:'Dolphin Boat Trip',tagline:'Open-water dolphin watching in the Gulf of Guinea',desc:'Morning boat excursion to the open waters where spinner and bottlenose dolphin pods are regularly sighted. Marine biologist guide on board.',notes:['Morning departure — 06:30','Marine biologist on board','Weather-dependent — full refund if cancelled','Private charter for Pure Çimughn members'],partners:['Dolphin Watchers','Marine Mammal Guard'],basePrice:350,costTier:'premium',img:'Gamehlo_y_mahwani.png'},
+  {id:'turtle',cat:'water',icon:'🐢',name:'Turtle Time',tagline:'Dedicated immersive sea turtle experience',desc:'An intimate guided experience with the sea turtles of Gamehlos protected nesting areas. Conservation-led — observe without disturbing. One of the islands most quietly spectacular encounters.',notes:['Conservation protocol — no touching','Small group maximum 8 guests','Seasonal availability (nesting season peak: April–August)','Educational briefing included'],partners:['Blue Ocean Conservation','Dolphin Watchers','Marine Mammal Guard'],basePrice:200,costTier:'standard',img:'Gamehlo_y_mahwani.png'},
+  {id:'fullboat',cat:'water',icon:'⛵',name:'Full-Day Boat Trip',tagline:'Island circumnavigation with gourmet meals on board',desc:'A full-day private charter around Gamehlo and its surrounding waters. Gourmet meals prepared on board by a hired chef. Route includes cliff formations, satellite islets, and open Gulf waters.',notes:['Full day — departs 07:30, returns ~18:00','Gourmet meals included','Fully private charter','Alcohol available at additional cost'],partners:['Royal Gulf Charters','Maasuveni Sea-Luxe'],basePrice:1200,costTier:'premium',img:'Sea_Çimughn.jpg'},
+  {id:'cruise',cat:'water',icon:'🚢',name:'Gamehlo → Mahwa → Ny\'ma Cruise',tagline:'Three-island all-inclusive cruise with hotel stop',desc:'The definitive Mahsu island-hopping experience. All-inclusive cruise from Gamehlo to Mahwa to Ny\'ma, with an overnight rest stop at Aurora Springs Hotel in Ny\'ma before returning.',notes:['All-inclusive — meals, transfers, partner hotel stop','Multi-day option available','Advance booking essential — limited availability','Aurora Springs Hotel, Ny\'ma — partner accommodation'],partners:['Grand Canyon Waters','Aurora Springs Hotel','Island Hopper','South Star Tours'],basePrice:4000,costTier:'expedition',img:'Gamehlo_y_mahwani.png'},
+  {id:'surfing',cat:'water',icon:'🏄',name:'Surfing · West Coast Breaks',tagline:'Free access to Gamehlo\'s west coast surf beaches',desc:'The west coast breaks of Gamehlo are free and open to all. Equipment hire available from local operators on the beach at your own negotiation. The hotel can advise on the best breaks by season.',notes:['Beach access is free — no booking required','Equipment hire on-beach (personal negotiation)','Hotel can advise on seasonal breaks','No guide included — independent activity'],partners:[],basePrice:0,costTier:'free',img:'Gamehlo_y_mahwani.png'},
+  {id:'fishing',cat:'water',icon:'🎣',name:'Fishing & Fish Market Visit',tagline:'Join local Mahsuwi fishermen at dawn',desc:'Go out with local fishermen at dawn, visit the island\'s fish markets, and optionally have your catch prepared by Te\'a Auça. The hotel facilitates the connection — the experience is free.',notes:['Free activity — personal arrangement','Hotel facilitates introduction to local fishermen','Market visit can be arranged by concierge','Your catch can be prepared by Te\'a Auça'],partners:[],basePrice:0,costTier:'free',img:'Gamehlo_y_mahwani.png'},
+  // EXPEDITION
+  {id:'paraglide',cat:'expedition',icon:'🪂',name:'Paragliding · Cliff Launch',tagline:'Tandem flight over Hanguwi Kéña from the cliffs',desc:'Tandem paragliding launched from Gamehlo\'s cliffs, flying over the bay. One of the most dramatic vantage points on the island. Weather-dependent; best October–May.',notes:['Tandem only — instructor flies with you','Weather-dependent — advance booking essential','October–May recommended season','Weight limit: 110kg'],partners:['Vanguard Wings','Highland Gliders'],basePrice:950,costTier:'expedition',img:'image_6998e56f.png'},
+  {id:'mountmai',cat:'expedition',icon:'🌋',name:'Mount Mai Caldera Lake · Bush Plane + Swim',tagline:'Fly over the crater rim. Swim inside a volcano. Only in Mahsu.',desc:'In the state of Te\'ch\'umbe, an extinct volcano called Mount Mai cradles a self-regulating caldera lake at its centre. A 20-minute bush plane flight over the rim deposits you at the natural basalt stairway. Swim in mineral-clear water surrounded by volcanic walls. The lake does not overflow — it drains through ancient lava tubes into the surrounding lowlands. A temperate forest microclimate means conditions at the lake differ dramatically from the rim.',notes:['Price includes bush plane flight and environmental permit','Basalt stairway guided — safety lines provided','Rainy season hiking NOT advised — extremely slippery','Bush plane or helicopter drop-in available','Swimming area designated and safe — no dangerous marine life','Microclimate: may be foggy at lake level even on sunny days'],partners:['Mai Air','Caldera Aero-Excursions','Beluga BelAir'],basePrice:5500,costTier:'expedition',img:'image_6998e56f.png'},
+  {id:'rainforest',cat:'expedition',icon:'🌿',name:'Rainforest Trek',tagline:'Half-day and full-day guided treks through Gamehlo\'s interior',desc:'Gamehlo\'s rainforests are famously safe — no large predators, endemic birdlife, unique frogs, and lemur-like creatures. A certified guide leads every trek. The real risk is terrain, not wildlife, and guides handle that.',notes:['Certified guide required and provided','Half-day (3hr) and full-day (7hr) options','Insect repellent recommended','Sturdy footwear required'],partners:['Green Spine Trails','Ancient Forest Guides','Ecological Mahsu'],basePrice:220,costTier:'standard',img:'Qhalumeresort.jpg'},
+  {id:'volcano',cat:'expedition',icon:'⛰️',name:'Extinct Volcano Hike',tagline:'Summit the dormant volcanic plugs of Gamehlo',desc:'Trek the dormant volcanic plugs of Gamehlo\'s interior with a certified guide. Summit views extend to the outer reef and neighbouring islands. Moderately challenging.',notes:['Certified guide required and provided','Moderate difficulty — some scrambling','Approx 5hrs round trip','Weather-dependent'],partners:['Hotspot Hiker','Caldera Aero-Excursions','Pathfinder Mahsu'],basePrice:280,costTier:'standard',img:'image_6998e56f.png'},
+  {id:'hiking',cat:'expedition',icon:'🥾',name:'Hiking · General Trail Access',tagline:'Self-guided and guided trail access across Gamehlo',desc:'General trail access across Gamehlo\'s extensive trail network. A guide can be arranged through the concierge. Trails range from easy coastal walks to moderately challenging interior routes.',notes:['Guide optional — recommended for interior trails','Trail map provided at concierge','Easiest trails near resort — no guide needed','Full-day interior trails require guide'],partners:['Pathfinder Mahsu','Hotspot Hiker','Caldera Aero-Excursions'],basePrice:120,costTier:'standard',img:'Gamehlo_y_mahwani.png'},
+  // CULTURAL
+  {id:'islandtour',cat:'cultural',icon:'🗺️',name:'Island Tour · Gamehlo',tagline:'Full-day guided tour of the whole island',desc:'A full-day guided tour of Gamehlo covering fishing villages, highland farms, coastal ruins, and the Palace of Gamehlo\'ña\'awah\'u. Arranged and guided by the hotel\'s own tour team.',notes:['Full day — approx 8hrs','Hotel-guided: Explore Gamehlo with Çimughn','Includes transport and local entrance fees','Lunch at a local partner restaurant included'],partners:['Explore Gamehlo with Çimughn','South Star Tours'],basePrice:800,costTier:'premium',img:'Gamehlo_y_mahwani.png'},
+  {id:'satellite',cat:'cultural',icon:'🏝️',name:'Satellite Island Tour',tagline:'Ymov, Q\'ái, Hanguwi Kéña village, and Arguna',desc:'A boat tour visiting four satellite islands surrounding Gamehlo. Includes the uninhabited Ymov, the fishing village of Q\'ái, the Korean diaspora settlement of Hanguwi Kéña, and the diving site at Arguna.',notes:['Full-day boat departure','Guide with local knowledge of each island','Bring cash for village markets','Swimming stop at Arguna reef'],partners:['Island Hopper','South Star Tours'],basePrice:1800,costTier:'expedition',img:'Gamehlo_y_mahwani.png'},
+  {id:'mahwa',cat:'cultural',icon:'⛵',name:'Boat Trip to Twin Island Mahwa',tagline:'Day trip to Gamehlo\'s twin — Ma\'h\'wá\'iné',desc:'A private boat trip to Mahwa — the twin island of Gamehlo. Rich in parallel cultural history with its own distinct dialect and coast. Day trip includes guided exploration and return.',notes:['Private charter','Day trip — departs 08:00, returns ~17:00','Guide included','Bring cash for local markets'],partners:['Royal Gulf Charters','Island Hopper','South Star Tours'],basePrice:900,costTier:'premium',img:'Gamehlo_y_mahwani.png'},
+  {id:'palace',cat:'cultural',icon:'🏛️',name:'Tour of Palace of Gamehlo\'ña\'awah\'u',tagline:'Visit the present-day working Palace of Gamehlo',desc:'A guided tour of the Palace of Gamehlo\'ña\'awah\'u — the active seat of Gamehlo\'s governance. Parts of the palace grounds and ceremonial rooms are open for guided visits. One of the most significant cultural sites in the state.',notes:['Guided tour only — no self-guided access','Formal dress code: covered shoulders and knees','Photography restricted in ceremonial chambers','Tours run twice daily — 10:00 and 14:00'],partners:['Explore Gamehlo with Çimughn'],basePrice:150,costTier:'standard',img:'Qhalumeresort.jpg'},
+  {id:'ruins',cat:'cultural',icon:'🏚️',name:'Historical Ruins & Ancient Sites',tagline:'870 years of Mahsuwi history under open sky',desc:'Guided visits to Gamehlo\'s documented ruins and ancient sites spanning 870 years of the nation\'s history. Sites include pre-colonial settlements, trade-era structures, and ceremonial grounds.',notes:['Certified archaeologist or heritage guide','Half-day and full-day options','Some sites require permit — included in price','Comfortable walking shoes required'],partners:['Archaeology Mahsu','Mahsu National Arts','Curator\'s Choice'],basePrice:200,costTier:'standard',img:'Nyma.jpg'},
+  {id:'museum',cat:'cultural',icon:'🏺',name:'Museum Tour · National Artifacts',tagline:'Mahsu\'s national collections on one guided circuit',desc:'A guided circuit through Gamehlo\'s key museums covering national artifacts, indigenous culture, colonial history, and natural history. Can be combined with the brewery tour.',notes:['Guided tour — approx 3hrs','Combined with brewery tour available','Photography allowed in most galleries','Audio guide available in 6 languages'],partners:['Mahsu National Arts','Curator\'s Choice'],basePrice:100,costTier:'standard',img:'Nyma.jpg'},
+  {id:'brewery',cat:'cultural',icon:'🍺',name:'Brewery Tour · Palm Wine & Ginger Distilleries',tagline:'Visit ímani Davíid, Jalil Maroon, and Njé\'zhá Hể qá\'Rú',desc:'The hotel acts as concierge taking you to three of Gamehlo\'s most celebrated breweries: ímani Davíid (palm wine specialists), Jalil Maroon (aged grain ales), and Njé\'zhá Hể qá\'Rú (ginger distillery). Tastings included at each.',notes:['Hotel-arranged transport and introductions','Tastings included at all three breweries','Not suitable for guests under 18','Evening tour also available — check with concierge'],partners:['Explore Gamehlo with Çimughn','ímani Davíid Brewery','Jalil Maroon Brewery','Njé\'zhá Hể qá\'Rú Brewery'],basePrice:null,costTier:'free',freeNote:'Arranged by hotel concierge — brewery prices and tastings at personal cost',img:'Qhalumeresort.jpg'},
+  {id:'cultural',cat:'cultural',icon:'🎭',name:'Cultural Discovery',tagline:'Free exploration of Mahsuwi life and culture',desc:'Gamehlo\'s culture is lived in its streets, markets, festivals, and communities. The hotel can suggest areas and contexts, but cultural discovery is yours to do at your own pace and no cost.',notes:['Free — no booking required','Hotel can provide cultural briefing and map','Yerí is the formal greeting — use it freely','Respectful dress appreciated in community spaces'],partners:[],basePrice:0,costTier:'free',img:'Gamehlo_y_mahwani.png'},
+  {id:'memorial',cat:'cultural',icon:'🕊️',name:'Visit Memorials',tagline:'Free access to Gamehlo\'s memorial sites',desc:'Gamehlo\'s memorial sites are open to the public at no charge. The hotel can provide context and directions. These are places of quiet significance — please visit respectfully.',notes:['Free — no booking required','Hotel provides directions and background context','Photography permitted unless signposted otherwise','Moments of silence appreciated'],partners:[],basePrice:0,costTier:'free',img:'Nyma.jpg'},
+  {id:'zoo',cat:'cultural',icon:'🦎',name:'Zoo & Aquarium · Endemic Species',tagline:'Mahsu\'s endemic wildlife in accredited facilities',desc:'Gamehlo\'s zoo and aquarium house endemic species found nowhere else on earth. Accredited by international wildlife conservation bodies. Guided tours available.',notes:['Guided and self-guided options','Endemic species focus — rare specimens','Photography encouraged','Conservation levy included in price'],partners:['Marine Life Mahsu'],basePrice:150,costTier:'standard',img:'Gamehlo_y_mahwani.png'},
+  // WELLNESS
+  {id:'mudbath',cat:'wellness',icon:'🌋',name:'Geothermal Volcanic Mud Baths',tagline:'Soak in mineral-rich inland mud pots',desc:'Private excursions to Gamehlo\'s inland geothermal mud pots — mineral-rich, skin-healing, and unlike anything in a typical spa circuit. Natural temperature regulated by the island\'s volcanic substructure.',notes:['Private transport to inland sites','Changing facilities on-site','Skin-healing minerals — no products needed after','Not recommended for guests with open skin conditions'],partners:['Terra Spa Mahsu'],basePrice:350,costTier:'standard',img:'image_6998e56f.png'},
+  {id:'tattoo',cat:'wellness',icon:'✍️',name:'Nákúmeh · Textile Tattoo (Sánmetéwé)',tagline:'A cultural mark in the Mahsuwi textile tradition',desc:'The hotel connects guests with certified Mahsuwi tattoo artisans who practise the Sánm\'etéwé textile tradition — beautiful, culturally significant designs inspired by woven patterns. Price is subject to personal negotiation with the artisan. The hotel facilitates the introduction only.',notes:['Price by personal negotiation with artisan','Hotel provides introduction only — not a managed service','Tribal Hē\'tsómi\'qá method requires cultural consultation','Bring reference images if you have a design in mind'],partners:[],basePrice:0,costTier:'free',freeNote:'Personal arrangement — price negotiated directly with artisan',img:'Nyma.jpg'},
+];
+
+/* ═══ SCREEN MANAGER ═══ */
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el){el.classList.add('active');window.scrollTo(0,0);}}
+
+/* ═══ LOGIN ═══ */
+function socialLogin(p){const name=prompt(`Sign in with ${p}\n\nDisplay name:`)||'Guest';const email=prompt('Email:')||'guest@email.com';loginUser({name,email,provider:p,tier:'explorer'});}
+function doLogin(){const email=document.getElementById('login-email').value.trim(),pass=document.getElementById('login-password').value;if(!email||!pass){alert('Please enter your email and password.');return;}const name=email.split('@')[0].replace(/[^a-z]/gi,' ');loginUser({name:name.charAt(0).toUpperCase()+name.slice(1),email,tier:'explorer'});}
+function doRegister(){const first=document.getElementById('reg-first').value.trim(),last=document.getElementById('reg-last').value.trim(),email=document.getElementById('reg-email').value.trim(),pass=document.getElementById('reg-password').value;if(!first||!last||!email||!pass){alert('Please complete all fields.');return;}loginUser({name:`${first} ${last}`,email,first,last,tier:'explorer'});}
+function loginUser(user){
+  state.user=user;
+  document.getElementById('nav-user-name').textContent=user.name.split(' ')[0];
+  document.getElementById('nav-user-area').style.display='flex';
+  document.getElementById('nav-tier-badge').textContent=TIERS[user.tier]?.name||'Explorer';
+  document.getElementById('profile-name-display').textContent=user.name;
+  document.getElementById('profile-email-display').textContent=user.email;
+  document.getElementById('profile-avatar').textContent=user.name.charAt(0).toUpperCase();
+  updateTierDisplay();
+  if(user.first){document.getElementById('pf-first').value=user.first||'';document.getElementById('pf-last').value=user.last||'';}
+  document.getElementById('pf-email').value=user.email;
+  document.getElementById('gd-email').value=user.email;
+  if(user.first){document.getElementById('gd-first').value=user.first;document.getElementById('gd-last').value=user.last;}
+  renderProfileBookings();
+  renderMembershipTiers();
+  showScreen('screen-profile');
+}
+function updateTierDisplay(){
+  const t=getTierData();
+  document.getElementById('ptd-tier-name').textContent=t.name;
+  document.getElementById('ptd-tier-benefit').textContent=t.desc;
+  document.getElementById('mcc-icon').textContent=t.icon;
+  document.getElementById('mcc-tier').textContent=t.name;
+  document.getElementById('mcc-desc').textContent=t.desc;
+  document.getElementById('nav-tier-badge').textContent=t.name;
+}
+function doLogout(){state.user=null;document.getElementById('nav-user-area').style.display='none';showScreen('screen-login');}
+function showRegister(){document.getElementById('login-form-wrap').style.display='none';document.getElementById('register-form-wrap').style.display='block';}
+function showLogin(){document.getElementById('login-form-wrap').style.display='block';document.getElementById('register-form-wrap').style.display='none';}
+
+/* ═══ PROFILE TABS ═══ */
+function profileTab(tab){
+  ['bookings','activities','profile-details','membership-tab'].forEach(t=>{const el=document.getElementById('tab-'+t);if(el)el.style.display='none';});
+  const target=document.getElementById('tab-'+tab);if(target)target.style.display='block';
+  document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('active'));
+  const links=document.querySelectorAll('.sidebar-link');
+  links.forEach(l=>{if(l.textContent.toLowerCase().replace(/\s/g,'').includes(tab.replace(/-/g,'').toLowerCase()))l.classList.add('active');});
+  if(tab==='activities')renderActivityBookingsList();
+}
+function saveProfile(){alert('Profile saved. Yerí — '+document.getElementById('pf-first').value+'.');}
+function subscribeNewsletter(){alert('You\'ve subscribed to Simply Çimughn. Welcome to the island\'s story.');}
+
+/* ═══ BOOKINGS LIST ═══ */
+function renderProfileBookings(){
+  const list=document.getElementById('bookings-list'),cdWrap=document.getElementById('active-booking-countdown');
+  if(!state.bookings.length){list.innerHTML='<div style="font-family:var(--font-serif);font-size:15px;font-style:italic;color:rgba(245,240,232,.3);padding:36px 0;text-align:center;">No reservations yet. Begin your journey below.</div>';cdWrap.style.display='none';return;}
+  const upcoming=state.bookings.find(b=>new Date(b.checkIn)>new Date());
+  if(upcoming){cdWrap.style.display='block';startProfileCountdown(upcoming.checkIn);}
+  list.innerHTML=state.bookings.map(b=>`<div class="booking-card"><div class="booking-card-top"><div class="booking-room-thumb" style="background-image:url('${b.roomImg}');background-size:cover;"></div><div><div class="booking-info-name">${b.roomName}</div><div class="booking-info-dates">${fmtDate(b.checkIn)} → ${fmtDate(b.checkOut)} · ${b.nights} nights</div><div class="booking-info-dates" style="color:var(--gold);margin-top:3px;">ID: ${b.id}</div></div><div class="booking-status status-confirmed">CONFIRMED</div></div><div class="booking-card-bottom"><button class="modify-dates-btn" onclick="modifyBooking('${b.id}')">✦ Modify</button><button class="btn btn-ghost btn-sm" onclick="viewReceipt('${b.id}')">Receipt</button></div></div>`).join('');
+}
+function renderActivityBookingsList(){
+  const list=document.getElementById('activity-bookings-list');
+  if(!state.activityBookings.length){list.innerHTML='<div style="font-family:var(--font-serif);font-size:15px;font-style:italic;color:rgba(245,240,232,.3);padding:36px 0;text-align:center;">No activity bookings yet.</div>';return;}
+  list.innerHTML=state.activityBookings.map(b=>`<div class="act-booking-card"><div class="act-booking-icon">${b.icon}</div><div><div class="act-booking-name">${b.name}</div><div class="act-booking-date">${b.date} · ${b.qty} guest${b.qty>1?'s':''} · ${b.partners[0]||'Hotel Concierge'}</div></div><div class="act-booking-price">${fmt(b.totalPaid)}</div></div>`).join('');
+}
+function modifyBooking(id){state.modifyingBookingId=id;showScreen('screen-dates');}
+function viewReceipt(id){const b=state.bookings.find(x=>x.id===id);if(b){populateReceipt(b);showScreen('screen-receipt');}}
+
+/* ═══ MEMBERSHIP TIERS ═══ */
+function renderMembershipTiers(){
+  const userTier=getUserTier();
+  const tierOrder=['explorer','cove','pure'];
+  document.getElementById('membership-tiers-grid').innerHTML=tierOrder.map(key=>{
+    const t=TIERS[key],isCurrent=key===userTier;
+    const perks={explorer:['Late check-out until 14:00','Welcome drink & meal on arrival','Standard rates on all activities'],cove:['20% off all room rates (excl. Festive)','10% off all island activities','Priority booking access','Partner restaurant discounts'],pure:['Room upgrades when available','The Island Key — mountain lounge access','Free activities (weighted algorithm)','Free meals & laundry (member + 1 guest)','No cancellation fees','Airport pickup & drop-off','Private island excursions']}[key];
+    return`<div class="mem-tier-card${isCurrent?' current':''}">
+      <div class="mtc-icon">${t.icon}</div>
+      <div class="mtc-number">Tier ${key==='explorer'?'I':key==='cove'?'II':'III'}</div>
+      <div class="mtc-name">${t.name}</div>
+      <div class="mtc-price">${t.price>0?fmt(t.price):'Free'}</div>
+      <div class="mtc-price-note">${t.priceNote}</div>
+      <div class="mtc-perks">${perks.map(p=>`<div class="mtc-perk">${p}</div>`).join('')}</div>
+      ${isCurrent?`<div class="mem-current-label">✓ Your Current Tier</div>`:
+        key!=='explorer'?`<button class="mem-upgrade-btn" onclick="initiateUpgrade('${key}')">Upgrade to ${t.name} →</button>`:''}
+    </div>`;
+  }).join('');
+}
+let upgradeKey='';
+function initiateUpgrade(tierKey){
+  upgradeKey=tierKey;
+  const t=TIERS[tierKey];
+  document.getElementById('upgrade-modal-title').textContent=`Upgrade to ${t.name}`;
+  document.getElementById('upgrade-modal-body').textContent=`One-time fee of ${fmt(t.price)} ${state.currency==='MWI'?'M₩':state.currency}. ${t.priceNote}. All benefits activate immediately.`;
+  document.getElementById('upgrade-modal').classList.add('active');
+}
+function confirmUpgrade(){
+  const card=document.getElementById('upg-card').value.trim();
+  if(!card){alert('Please enter a card number.');return;}
+  state.user.tier=upgradeKey;
+  updateTierDisplay();
+  renderMembershipTiers();
+  closeModal('upgrade-modal');
+  alert(`Welcome to ${TIERS[upgradeKey].name}! Your membership is now active. All benefits apply immediately.`);
+}
+
+/* ═══ CALENDAR ═══ */
+let calMonthOffset=0;
+function renderCalendars(){
+  const container=document.getElementById('calendar-container');container.innerHTML='';
+  const today=new Date();
+  for(let i=0;i<2;i++){const d=new Date(today.getFullYear(),today.getMonth()+calMonthOffset+i,1);container.appendChild(buildCalendar(d,i===0));}
+}
+function buildCalendar(date,showPrev){
+  const wrap=document.createElement('div');wrap.className='calendar-month';
+  const y=date.getFullYear(),m=date.getMonth();
+  const mNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const firstDay=new Date(y,m,1).getDay(),daysInMonth=new Date(y,m+1,0).getDate();
+  const today=new Date();today.setHours(0,0,0,0);
+  wrap.innerHTML=`<div class="cal-header">${showPrev?`<button class="cal-nav-btn" onclick="calNav(-1)">←</button>`:'<div></div>'}<div class="cal-month-name">${mNames[m]} ${y}</div>${!showPrev?`<button class="cal-nav-btn" onclick="calNav(1)">→</button>`:'<div></div>'}</div><div class="cal-weekdays"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div><div class="cal-days" id="cg-${m}-${y}"></div>`;
+  const grid=wrap.querySelector('.cal-days');
+  for(let e=0;e<firstDay;e++){const d=document.createElement('div');d.className='cal-day';grid.appendChild(d);}
+  for(let day=1;day<=daysInMonth;day++){
+    const cellDate=new Date(y,m,day);cellDate.setHours(0,0,0,0);
+    const d=document.createElement('div');d.className='cal-day';d.textContent=day;
+    if(cellDate<today)d.classList.add('past');
+    if(cellDate.toDateString()===today.toDateString())d.classList.add('today');
+    if(state.checkIn&&state.checkOut){
+      const ci=new Date(state.checkIn);ci.setHours(0,0,0,0);const co=new Date(state.checkOut);co.setHours(0,0,0,0);
+      if(cellDate.toDateString()===ci.toDateString())d.classList.add('check-in');
+      else if(cellDate.toDateString()===co.toDateString())d.classList.add('check-out');
+      else if(cellDate>ci&&cellDate<co)d.classList.add('in-range');
+    } else if(state.checkIn){const ci=new Date(state.checkIn);ci.setHours(0,0,0,0);if(cellDate.toDateString()===ci.toDateString())d.classList.add('check-in');}
+    if(!d.classList.contains('past'))d.addEventListener('click',()=>selectDate(cellDate));
+    grid.appendChild(d);
+  }
+  return wrap;
+}
+function calNav(dir){calMonthOffset+=dir;renderCalendars();}
+function selectDate(date){
+  if(!state.checkIn||state.checkOut){state.checkIn=date;state.checkOut=null;state.nights=0;}
+  else{
+    if(date<=new Date(state.checkIn)){state.checkIn=date;state.checkOut=null;}
+    else{
+      state.checkOut=date;state.nights=Math.round((date-new Date(state.checkIn))/(86400000));
+      const s=getSeason(state.checkIn);
+      if(s==='festive'&&state.nights<7){alert('Festive Season requires a minimum 7-night stay.');state.checkOut=null;state.nights=0;renderCalendars();return;}
+      state.season=s;updateDateSummary();
+    }
+  }
+  renderCalendars();
+}
+function fmtDate(d){if(!d)return'—';return new Date(d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});}
+function updateDateSummary(){
+  const sum=document.getElementById('date-summary');
+  if(!state.checkIn||!state.checkOut){sum.style.display='none';document.getElementById('dates-next-btn').disabled=true;document.getElementById('dates-next-btn').style.opacity='.4';return;}
+  sum.style.display='grid';
+  document.getElementById('sum-checkin').textContent=fmtDate(state.checkIn)+' · 15:00';
+  document.getElementById('sum-checkout').textContent=fmtDate(state.checkOut)+' · 11:00';
+  document.getElementById('sum-nights').textContent=state.nights+' night'+(state.nights!==1?'s':'');
+  document.getElementById('sum-season-label').textContent=getSeasonLabel(state.season);
+  document.getElementById('dates-next-btn').disabled=false;document.getElementById('dates-next-btn').style.opacity='1';
+}
+
+/* ═══ ROOMS ═══ */
+let activeFilter='all';
+function filterRooms(tier,btn){activeFilter=tier;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderRooms();}
+function goToRooms(){document.getElementById('rooms-date-label').textContent=`${state.nights} nights · ${fmtDate(state.checkIn)} → ${fmtDate(state.checkOut)} · Gamehlo`;renderRooms();showMemberDiscountBanner();showScreen('screen-rooms');}
+function showMemberDiscountBanner(){
+  const tier=getUserTier(),banner=document.getElementById('member-discount-banner'),text=document.getElementById('mdb-text-content');
+  if(tier==='cove'){banner.style.display='flex';text.innerHTML='<strong>Cove Member Rate Active</strong> — 20% discount applied to all room rates below.';}
+  else if(tier==='pure'){banner.style.display='flex';text.innerHTML='<strong>Pure Çimughn Rate Active</strong> — 20% member discount applied. Island Key benefits included.';}
+  else{banner.style.display='none';}
+}
+function renderRooms(){
+  const list=document.getElementById('rooms-list');
+  const filtered=activeFilter==='all'?ROOMS:ROOMS.filter(r=>r.tier===activeFilter);
+  list.innerHTML=filtered.map(room=>{
+    const booked=isRoomBooked(room.id);
+    const baseRate=PRICES[room.tier][state.season];
+    const {discounted,discount,original}=applyRoomDiscount(baseRate);
+    const nights=state.nights||1;
+    const total=discounted*nights;
+    const fee=total*0.03;
+    const grand=total+fee;
+    const tierLabel={standard:'Standard Guest Room · 80 Units',suite:'Junior & Executive Suite · 30 Units',villa:'Standalone Cliffside Villa · 25 Units',residence:'Ultra-Luxury Residence · 10 Units'}[room.tier];
+    const hasDiscount=discount>0;
+    const upgradeNudge=!hasDiscount&&room.tier!=='residence'?`<div class="upgrade-nudge">Upgrade to Cove Member for 20% off</div>`:'';
+    return`<div class="room-card${booked?' booked':''}">
+      <div class="room-img">
+        <img src="${room.img}" alt="${room.name}" loading="lazy"/>
+        <div class="room-img-overlay"></div>
+        ${booked?`<div class="room-booked-badge">Unavailable</div>`:''}
+      </div>
+      <div class="room-info">
+        <div>
+          <div class="room-tier">${tierLabel}</div>
+          <div class="room-name">${room.name}</div>
+          <div class="room-tagline">${room.tagline}</div>
+          <div class="room-features">${room.features.map(f=>`<span class="room-feature">${f}</span>`).join('')}</div>
+        </div>
+        <div class="room-price-row">
+          <div>
+            <div class="room-price-season">${getSeasonLabel(state.season)} Rate</div>
+            ${hasDiscount?`<div class="price-original">${fmt(original)}</div><div><span class="price-discounted">${fmt(discounted)}</span><span class="price-per">/ night</span></div><div class="member-rate-badge">${TIERS[getUserTier()].name} Rate · ${Math.round(discount*100)}% off</div>`:`<div><span class="price-standard">${fmt(baseRate)}</span><span class="price-per">/ night</span></div>${upgradeNudge}`}
+            <div class="price-total">${nights} nights · Total ${fmt(grand)} (inc. 3% resort fee)</div>
+          </div>
+          ${!booked?`<button class="btn btn-gold btn-sm" onclick="selectRoom('${room.id}')">Select →</button>`:`<span style="font-family:var(--font-sans);font-size:9px;color:var(--error);">BOOKED</span>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function selectRoom(roomId){
+  state.selectedRoom=ROOMS.find(r=>r.id===roomId);
+  if(state.user){document.getElementById('gd-first').value=state.user.first||state.user.name.split(' ')[0]||'';document.getElementById('gd-last').value=state.user.last||state.user.name.split(' ')[1]||'';document.getElementById('gd-email').value=state.user.email||'';}
+  populateGuestSummary();startHoldTimer();showScreen('screen-guest');
+}
+
+/* ═══ HOLD TIMER ═══ */
+function startHoldTimer(){clearInterval(state.holdTimer);state.holdSeconds=900;state.warnFired=false;document.getElementById('hold-room-name').textContent=state.selectedRoom.name;updateTimerDisplay();state.holdTimer=setInterval(()=>{state.holdSeconds--;updateTimerDisplay();if(state.holdSeconds===300&&!state.warnFired){state.warnFired=true;showWarningModal();}if(state.holdSeconds<=0){clearInterval(state.holdTimer);holdExpired();}},1000);}
+function updateTimerDisplay(){const m=Math.floor(state.holdSeconds/60),s=state.holdSeconds%60,el=document.getElementById('hold-timer-display');if(el){el.textContent=`${m}:${s.toString().padStart(2,'0')}`;el.classList.toggle('warning',state.holdSeconds<=300);}}
+function showWarningModal(){document.getElementById('timer-warning-modal').classList.add('active');}
+function holdExpired(){closeModal('timer-warning-modal');const still=!isRoomBooked(state.selectedRoom.id);document.getElementById('expired-msg').textContent=still?`Your hold expired, but ${state.selectedRoom.name} is still available. You may re-select it.`:`Your hold expired and the ${state.selectedRoom.name} has been booked. Please choose another room.`;showScreen('screen-expired');}
+function returnToRooms(){renderRooms();showScreen('screen-rooms');}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+
+/* ═══ GUEST DETAILS ═══ */
+function populateGuestSummary(){
+  const r=state.selectedRoom,baseRate=PRICES[r.tier][state.season];
+  const {discounted,discount}=applyRoomDiscount(baseRate);
+  const total=discounted*state.nights,fee=total*0.03,grand=total+fee;
+  document.getElementById('guest-booking-summary').innerHTML=buildSummaryHTML(r,baseRate,discounted,discount,total,fee,grand);
+}
+function buildSummaryHTML(r,baseRate,discounted,discount,total,fee,grand){
+  const hasDisc=discount>0;
+  return`<div class="summary-title">Reservation Summary</div>
+    <div class="summary-row"><span class="summary-key">Room</span><span class="summary-val">${r.name}</span></div>
+    <div class="summary-row"><span class="summary-key">Check-In</span><span class="summary-val">${fmtDate(state.checkIn)} · 15:00</span></div>
+    <div class="summary-row"><span class="summary-key">Check-Out</span><span class="summary-val">${fmtDate(state.checkOut)} · 11:00</span></div>
+    <div class="summary-row"><span class="summary-key">Duration</span><span class="summary-val">${state.nights} nights · ${getSeasonLabel(state.season)}</span></div>
+    ${hasDisc?`<div class="summary-row"><span class="summary-key">Published Rate</span><span class="summary-val" style="text-decoration:line-through;opacity:.5;">${fmt(baseRate)}/night</span></div><div class="summary-row"><span class="summary-key">${TIERS[getUserTier()].name} Rate</span><span class="summary-val" style="color:var(--success);">${fmt(discounted)}/night (${Math.round(discount*100)}% off)</span></div>`:`<div class="summary-row"><span class="summary-key">Rate / Night</span><span class="summary-val">${fmt(baseRate)}</span></div>`}
+    <div class="summary-row"><span class="summary-key">Subtotal</span><span class="summary-val">${fmt(total)}</span></div>
+    <div class="summary-row"><span class="summary-key">Resort Fee (3%)</span><span class="summary-val">${fmt(fee)}</span></div>
+    <div class="summary-row"><span class="summary-key">Total</span><span class="summary-total">${fmt(grand)}</span></div>`;
+}
+function goToPayment(){
+  const first=document.getElementById('gd-first').value.trim(),last=document.getElementById('gd-last').value.trim(),idType=document.getElementById('gd-id-type').value,idNum=document.getElementById('gd-id-num').value.trim(),email=document.getElementById('gd-email').value.trim(),phone=document.getElementById('gd-phone').value.trim();
+  if(!first||!last||!idType||!idNum||!email||!phone){alert('Please complete all required guest details.');return;}
+  state.guestDetails={first,last,idType,idNum,email,phone,arrival:document.getElementById('gd-arrival').value,requests:document.getElementById('gd-requests').value};
+  const r=state.selectedRoom,baseRate=PRICES[r.tier][state.season];
+  const {discounted,discount}=applyRoomDiscount(baseRate);
+  const total=discounted*state.nights,fee=total*0.03,grand=total+fee;
+  document.getElementById('payment-booking-summary').innerHTML=buildSummaryHTML(r,baseRate,discounted,discount,total,fee,grand);
+  showScreen('screen-payment');
+}
+
+/* ═══ PAYMENT ═══ */
+function selectPayment(m){state.payMode=m;document.getElementById('opt-prepay').classList.toggle('selected',m==='prepay');document.getElementById('opt-checkin').classList.toggle('selected',m==='checkin');document.getElementById('prepay-section').style.display=m==='prepay'?'block':'none';document.getElementById('checkin-section').style.display=m==='checkin'?'block':'none';document.getElementById('pay-btn-text').textContent=m==='prepay'?'Complete & Pay →':'Confirm Reservation →';}
+function selectBank(bank,btn){document.querySelectorAll('.bank-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['card','stripe','paypal','apple','google','wire'].forEach(b=>{const el=document.getElementById('bank-'+b);if(el)el.style.display='none';});const target=document.getElementById('bank-'+bank);if(target)target.style.display='block';}
+function formatCard(input){let v=input.value.replace(/\D/g,'').substring(0,16);v=v.replace(/(.{4})/g,'$1 ').trim();input.value=v;const el=document.getElementById('card-num-display');if(el)el.textContent=v||'•••• •••• •••• ••••';}
+function formatExpiry(input){let v=input.value.replace(/\D/g,'');if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2,4);input.value=v;const el=document.getElementById('card-expiry-display');if(el)el.textContent=v||'MM/YY';}
+function processPayment(){
+  if(!document.getElementById('chk-cancel').checked){alert('Please agree to the Cancellation Policy.');return;}
+  if(!document.getElementById('chk-tos').checked){alert('Please agree to the Terms of Service.');return;}
+  clearInterval(state.holdTimer);
+  document.getElementById('success-title').textContent='Payment Confirmed';
+  document.getElementById('success-native').textContent='Çimughn awaits you.';
+  document.getElementById('success-sub').textContent='Preparing your reservation details…';
+  showScreen('screen-success');
+  setTimeout(()=>{
+    const bookingId='CKM-'+Date.now().toString(36).toUpperCase();
+    const r=state.selectedRoom,baseRate=PRICES[r.tier][state.season];
+    const {discounted,discount}=applyRoomDiscount(baseRate);
+    const total=discounted*state.nights,fee=total*0.03,grand=total+fee;
+    const booking={id:bookingId,roomId:r.id,roomName:r.name,roomImg:r.img,checkIn:state.checkIn.toISOString(),checkOut:state.checkOut.toISOString(),nights:state.nights,season:state.season,baseRate,discountedRate:discounted,discount,total,fee,grand,guest:state.guestDetails,payMode:state.payMode,memberTier:getUserTier(),bookedAt:new Date().toISOString()};
+    state.bookings.push(booking);renderProfileBookings();
+    if(state.payMode==='prepay'){populateReceipt(booking);startReceiptCountdown(state.checkIn);showScreen('screen-receipt');}
+    else{populateBookedScreen(booking);startBookedCountdown(state.checkIn);showScreen('screen-booked');}
+  },3200);
+}
+
+/* ═══ RECEIPT ═══ */
+function populateReceipt(b){
+  document.getElementById('receipt-booking-id').textContent='Booking ID: '+b.id;
+  document.getElementById('receipt-date-issued').textContent='Issued: '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('r-name').textContent=`${b.guest.first} ${b.guest.last}`;
+  document.getElementById('r-id').textContent=`${b.guest.idType} · ${b.guest.idNum}`;
+  document.getElementById('r-email').textContent=b.guest.email;document.getElementById('r-phone').textContent=b.guest.phone;
+  document.getElementById('r-room').textContent=b.roomName;document.getElementById('r-season').textContent=getSeasonLabel(b.season);
+  document.getElementById('r-checkin').textContent=fmtDate(b.checkIn)+' · 15:00';document.getElementById('r-checkout').textContent=fmtDate(b.checkOut)+' · 11:00';
+  document.getElementById('r-nights').textContent=b.nights+' nights';document.getElementById('r-arrival').textContent=b.guest.arrival;
+  document.getElementById('r-rate').textContent=fmt(b.discountedRate)+'/night';
+  const discRow=document.getElementById('r-discount-row');
+  if(b.discount>0){discRow.style.display='flex';document.getElementById('r-discount-key').textContent=`${TIERS[b.memberTier]?.name||''} Discount`;document.getElementById('r-discount-val').textContent=`-${Math.round(b.discount*100)}% (saving ${fmt(b.baseRate-b.discountedRate)} /night)`;}
+  else discRow.style.display='none';
+  document.getElementById('r-nights2').textContent=b.nights;document.getElementById('r-fee').textContent=fmt(b.fee);
+  document.getElementById('r-paymethod').textContent=b.payMode==='prepay'?'Paid in Full — Card':'Pay at Check-In (Card Guaranteed)';
+  document.getElementById('r-total').textContent=fmt(b.grand);
+  document.getElementById('r-policy-note').textContent=getCancellationNote(b);
+  startReceiptCountdown(new Date(b.checkIn));
+}
+function getCancellationNote(b){
+  if(b.season==='festive')return'FESTIVE: 100% Non-refundable. Full pre-payment required by Sept 1st.';
+  const flex=b.roomId.startsWith('STD')||b.roomId.startsWith('STE');
+  if(flex){const days=b.season==='high'?30:14;return`FLEXIBLE: Full refund if cancelled ${days}+ days before arrival. Within ${days} days: 2-night deposit forfeited.`;}
+  return'STRICT: 60-day cancellation required. Within 60 days: 50% of stay or 3-night deposit (whichever is higher) forfeited.';
+}
+function populateBookedScreen(b){
+  document.getElementById('booked-details-content').innerHTML=`<div class="summary-row"><span class="summary-key">Booking ID</span><span class="summary-val">${b.id}</span></div><div class="summary-row"><span class="summary-key">Room</span><span class="summary-val">${b.roomName}</span></div><div class="summary-row"><span class="summary-key">Check-In</span><span class="summary-val">${fmtDate(b.checkIn)} · 15:00</span></div><div class="summary-row"><span class="summary-key">Check-Out</span><span class="summary-val">${fmtDate(b.checkOut)} · 11:00</span></div><div class="summary-row"><span class="summary-key">Guest</span><span class="summary-val">${b.guest.first} ${b.guest.last}</span></div><div class="summary-row"><span class="summary-key">Due at Check-In</span><span class="summary-total">${fmt(b.grand)}</span></div>`;
+}
+
+/* ═══ COUNTDOWNS ═══ */
+function countdown(ciDate,ids){
+  const target=new Date(ciDate);target.setHours(15,0,0,0);
+  function tick(){const now=new Date(),diff=target-now;if(diff<=0)return;const days=Math.floor(diff/86400000),hours=Math.floor((diff%86400000)/3600000),mins=Math.floor((diff%3600000)/60000),secs=Math.floor((diff%60000)/1000);[days,hours,mins,secs].forEach((v,i)=>{const el=document.getElementById(ids[i]);if(el)el.textContent=String(v).padStart(2,'0');});}
+  tick();setInterval(tick,1000);
+}
+function startProfileCountdown(ci){countdown(new Date(ci),['cd-days','cd-hours','cd-mins','cd-secs']);document.getElementById('cd-checkin-info').textContent='Check-in: '+fmtDate(ci)+' at 15:00 · Gamehlo, Mahsu';}
+function startReceiptCountdown(ci){countdown(new Date(ci),['rcd-days','rcd-hours','rcd-mins','rcd-secs']);}
+function startBookedCountdown(ci){countdown(new Date(ci),['bcd-days','bcd-hours','bcd-mins','bcd-secs']);}
+
+/* ═══ ACTIVITIES CATALOGUE ═══ */
+let actFilter='all';
+function filterActivities(cat,btn){actFilter=cat;document.querySelectorAll('.act-cat-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderActivities();}
+function renderActivities(){
+  const tier=getUserTier();
+  const notice=document.getElementById('act-tier-notice'),noticeText=document.getElementById('atn-text-content');
+  if(tier==='cove'){notice.style.display='flex';noticeText.innerHTML='<strong>Cove Member Rate:</strong> 10% discount applied to all standard island activities.';}
+  else if(tier==='pure'){notice.style.display='flex';noticeText.innerHTML='<strong>Pure Çimughn Rate:</strong> Weighted discount or free activities based on your stay value.';}
+  else notice.style.display='none';
+  const filtered=actFilter==='all'?ACTIVITIES:ACTIVITIES.filter(a=>a.cat===actFilter);
+  document.getElementById('act-grid').innerHTML=filtered.map(act=>{
+    const isFree=act.basePrice===0||act.costTier==='free';
+    let priceHTML='';
+    if(isFree){
+      priceHTML=`<span class="act-price-final" style="color:var(--success);">${act.freeNote||'Free'}</span>`;
+    } else {
+      const {final,discount,label}=applyActDiscount(act.basePrice);
+      const withTax=final*1.1;
+      if(discount>0){priceHTML=`<div><div class="act-price-original">${fmt(act.basePrice)}</div><div class="act-price-final">${fmt(withTax)}</div><div class="act-price-tax" style="color:var(--success);font-size:7px;">${label} + 10% tax</div></div>`;}
+      else{priceHTML=`<div><div class="act-price-final">${fmt(withTax)}</div><div class="act-price-tax">inc. 10% tourism tax</div></div>`;}
+    }
+    const badgeClass={standard:'cb-standard',premium:'cb-premium',expedition:'cb-expedition',free:'cb-free'}[act.costTier]||'cb-standard';
+    const badgeLabel={standard:'Standard',premium:'Premium',expedition:'Expedition',free:'Free'}[act.costTier]||'Standard';
+    return`<div class="act-item" onclick="openActivity('${act.id}')">
+      <div class="act-item-img">
+        <div class="act-item-img-bg" style="background-image:url('${act.img}');"></div>
+        <div class="act-item-img-overlay"></div>
+        <div class="cost-badge ${badgeClass}">${badgeLabel}</div>
+      </div>
+      <div class="act-item-body">
+        <div class="act-item-icon">${act.icon}</div>
+        <div class="act-item-name">${act.name}</div>
+        <div class="act-item-partner">${act.partners.slice(0,2).join(', ')||'Free / Personal Arrangement'}</div>
+        <div class="act-item-price-row">${priceHTML}<button class="act-item-btn">${isFree?'Info →':'Book →'}</button></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══ ACTIVITY DETAIL ═══ */
+function openActivity(id){
+  const act=ACTIVITIES.find(a=>a.id===id);if(!act)return;
+  state.selectedActivity=act;state.activityQty=1;
+  document.getElementById('adh-bg').style.backgroundImage=`url('${act.img}')`;
+  document.getElementById('ad-category').textContent={water:'Water & Beach',expedition:'Air & Land Expeditions',cultural:'Island & Cultural Tours',wellness:'Wellness & Unique'}[act.cat]||act.cat;
+  document.getElementById('ad-title').textContent=act.name;
+  document.getElementById('ad-tagline').textContent=act.tagline;
+  document.getElementById('ad-desc').textContent=act.desc;
+  document.getElementById('ad-notes').innerHTML=act.notes.map(n=>`<div class="act-note">${n}</div>`).join('');
+  document.getElementById('ad-partners').innerHTML=act.partners.length?act.partners.map(p=>`<span class="partner-chip">${p}</span>`).join(''):`<span style="font-family:var(--font-serif);font-size:13px;font-style:italic;color:rgba(245,240,232,.35);">Free or personal arrangement — no booking required.</span>`;
+  document.getElementById('qty-display').textContent='1';
+  // Set min date for activity
+  const today=new Date();today.setDate(today.getDate()+1);
+  document.getElementById('act-date-input').min=today.toISOString().split('T')[0];
+  document.getElementById('act-date-input').value=today.toISOString().split('T')[0];
+  updateActivityPriceCard(act);
+  showScreen('screen-act-detail');
+}
+function updateActivityPriceCard(act){
+  const isFree=act.basePrice===0||act.costTier==='free';
+  document.getElementById('apc-currency').textContent=state.currency==='MWI'?'M₩':state.currency;
+  if(isFree){
+    document.getElementById('apc-base').textContent=act.freeNote||'Free';
+    document.getElementById('apc-discount-row').style.display='none';
+    document.getElementById('apc-tax').textContent='N/A';
+    document.getElementById('apc-total').textContent=act.freeNote||'Free';
+    document.getElementById('apc-grand-total').textContent='Free';
+  } else {
+    const {final,discount,label}=applyActDiscount(act.basePrice);
+    const tax=final*0.10,total=(final+tax)*state.activityQty;
+    document.getElementById('apc-base').textContent=fmt(act.basePrice);
+    const discRow=document.getElementById('apc-discount-row');
+    if(discount>0){discRow.style.display='flex';document.getElementById('apc-discount-key').textContent=label;document.getElementById('apc-discount-val').textContent=`-${fmt(act.basePrice-final)} (${Math.round(discount*100)}% off)`;}
+    else discRow.style.display='none';
+    document.getElementById('apc-tax').textContent=fmt(tax);
+    document.getElementById('apc-total').textContent=fmt(final+tax)+' / person';
+    document.getElementById('apc-grand-total').textContent=fmt(total)+` (×${state.activityQty})`;
+  }
+}
+function changeQty(dir){
+  state.activityQty=Math.max(1,Math.min(20,state.activityQty+dir));
+  document.getElementById('qty-display').textContent=state.activityQty;
+  if(state.selectedActivity)updateActivityPriceCard(state.selectedActivity);
+}
+function bookActivity(){
+  const act=state.selectedActivity;if(!act)return;
+  if(!state.user){alert('Please sign in to book activities.');showScreen('screen-login');return;}
+  const dateVal=document.getElementById('act-date-input').value;if(!dateVal){alert('Please select a date.');return;}
+  if(act.basePrice===0){
+    alert(`${act.name} is a free/personal arrangement activity. The concierge can assist you with introductions and directions. No booking required.`);return;
+  }
+  const {final,discount}=applyActDiscount(act.basePrice);
+  const total=(final*1.1)*state.activityQty;
+  const booking={id:'ACT-'+Date.now().toString(36).toUpperCase(),actId:act.id,name:act.name,icon:act.icon,date:dateVal,qty:state.activityQty,partners:act.partners,totalPaid:total,discount,memberTier:getUserTier()};
+  state.activityBookings.push(booking);
+  document.getElementById('act-success-detail').textContent=`${act.name} · ${dateVal} · ${state.activityQty} guest${state.activityQty>1?'s':''} · Concierge confirmation within 24hrs.`;
+  document.getElementById('screen-act-success').classList.remove('active');
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-act-success').classList.add('active');
+  document.getElementById('screen-act-success').style.display='block';
+  window.scrollTo(0,0);
+}
+
+/* ═══ POLICIES ═══ */
+const POLICY_CONTENT={
+  cancellation:{eyebrow:'Legal · Cancellation Policy',title:'Cancellation Policy',html:`<div class="policy-section-block"><div class="policy-section-title">Standard Rooms & Suites — Flexible</div><p class="policy-text"><strong>Low & Mid Season:</strong> Full refund if cancelled 14+ days before arrival.<br><strong>High Season:</strong> Full refund if cancelled 30+ days before arrival.<br><strong>Penalty within window:</strong> 2-night deposit forfeited.</p></div><div class="policy-section-block"><div class="policy-section-title">Cliffside Villas & Residences — Strict</div><p class="policy-text"><strong>Year-Round:</strong> 60-day cancellation required.<br><strong>Penalty:</strong> 50% of total stay or 3-night deposit — whichever is higher.</p></div><div class="policy-section-block"><div class="policy-section-title">Festive Season (Dec 20–Jan 5) — Non-Refundable</div><p class="policy-text"><strong>Minimum Stay:</strong> 7–10 nights.<br><strong>Full pre-payment by September 1st.</strong><br><strong>100% Non-refundable after 90-day mark.</strong></p></div>`},
+  tos:{eyebrow:'Legal · Terms of Service',title:'Terms of Service',html:`<div class="policy-section-block"><div class="policy-section-title">1. Reservation & Confirmation</div><p class="policy-text">A reservation is confirmed upon receipt of a valid booking ID. All guest information must be accurate and match travel documents.</p></div><div class="policy-section-block"><div class="policy-section-title">2. Check-In & Check-Out</div><p class="policy-text">Check-in: <strong>15:00</strong>. Check-out: <strong>11:00</strong>. Early/late subject to availability.</p></div><div class="policy-section-block"><div class="policy-section-title">3. Card Guarantee</div><p class="policy-text">Pay at Check-In guests consent to a <strong>$0.00 authorisation</strong> to verify card validity.</p></div><div class="policy-section-block"><div class="policy-section-title">4. Governing Law</div><p class="policy-text">These terms are governed by the laws of the Republic of Mahsu. Jurisdiction: courts of AmaQhawe.</p></div>`}
+};
+function showPolicies(type){
+  const p=POLICY_CONTENT[type];
+  document.getElementById('policy-eyebrow').textContent=p.eyebrow;
+  document.getElementById('policy-title').textContent=p.title;
+  document.getElementById('policy-content').innerHTML=p.html;
+  state.prevScreen=document.querySelector('.screen.active')?.id||'screen-payment';
+  document.getElementById('policy-back-btn').onclick=()=>showScreen(state.prevScreen);
+  showScreen('screen-policies');
+}
+
+/* ═══ INIT ═══ */
+renderCalendars();
+selectPayment('prepay');
+// Show activities screen with rendered grid when navigated to
+const origShow=showScreen;
+window.showScreen=function(id){
+  origShow(id);
+  if(id==='screen-activities')renderActivities();
+  if(id==='screen-profile')renderProfileBookings();
+};
+</script>
+</body>
+</html>

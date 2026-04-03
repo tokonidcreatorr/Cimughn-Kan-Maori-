@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Gamehlo · Çimughn kān Maori × Four Seasons</title>
+<link rel="icon" type="image/png" href="Branddesign.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A96E;--gold-light:#E8D5A8;--gold-dim:#8A6C3E;
+  --obsidian:#0A0A08;--deep:#0F0E0C;--stone:#1C1A16;--panel:#161410;
+  --warm-white:#F5F0E8;--teal:#1A6B6B;--teal-bright:#2CA8A8;
+  --font-display:'Cinzel',serif;--font-serif:'Cormorant Garamond',serif;--font-sans:'Jost',sans-serif;
+  --ease-silk:cubic-bezier(0.25,0.46,0.45,0.94);--ease-expo:cubic-bezier(0.19,1,0.22,1);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--obsidian);color:var(--warm-white);font-family:var(--font-sans);font-weight:300;overflow-x:hidden;cursor:none;}
+::selection{background:var(--gold);color:var(--obsidian);}
+
+/* CURSOR */
+#cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,169,110,.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .4s,height .4s,border-color .3s;}
+
+/* GRAIN */
+.grain{position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:76px;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:0 48px;transition:background .6s,backdrop-filter .6s;}
+nav.scrolled{background:rgba(10,10,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,169,110,.12);}
+.nav-logo{text-decoration:none;display:flex;flex-direction:column;}
+.nav-logo-main{font-family:var(--font-display);font-size:14px;letter-spacing:.25em;color:var(--gold);}
+.nav-logo-sub{font-family:var(--font-sans);font-size:9px;letter-spacing:.35em;color:rgba(201,169,110,.45);text-transform:uppercase;margin-top:3px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-family:var(--font-sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,240,232,.7);text-decoration:none;position:relative;transition:color .3s;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .4s var(--ease-expo);}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{font-family:var(--font-sans);font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.4);padding:11px 22px;text-decoration:none;transition:all .3s;}
+.nav-cta:hover{background:var(--gold);color:var(--obsidian);}
+
+/* HERO */
+#hero{position:relative;width:100vw;height:100vh;overflow:hidden;}
+.hero-bg{position:absolute;inset:-5%;width:110%;height:110%;background:url('Qhalumeresort.jpg') center/cover;filter:brightness(.5) saturate(1.15);}
+.hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,8,.2) 0%,rgba(10,10,8,.05) 40%,rgba(10,10,8,.7) 85%,rgba(10,10,8,1) 100%);}
+.hero-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:100px;text-align:center;z-index:10;}
+.hero-eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.6em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp 1s var(--ease-expo) .3s forwards;}
+.hero-title{font-family:var(--font-display);font-size:clamp(44px,7vw,96px);font-weight:400;letter-spacing:.1em;color:var(--warm-white);line-height:1;margin-bottom:12px;opacity:0;animation:fadeUp 1s var(--ease-expo) .6s forwards;text-shadow:0 4px 40px rgba(0,0,0,.4);}
+.hero-sub{font-family:var(--font-serif);font-size:clamp(16px,2vw,22px);font-style:italic;color:var(--gold-light);opacity:0;animation:fadeUp 1s var(--ease-expo) .9s forwards;letter-spacing:.06em;}
+.hero-meta{display:flex;gap:32px;align-items:center;margin-top:28px;opacity:0;animation:fadeUp 1s var(--ease-expo) 1.2s forwards;}
+.hero-meta-item{font-family:var(--font-sans);font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.45);}
+.hero-meta-sep{width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.5;}
+.scroll-line-wrap{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s var(--ease-expo) 2s forwards;}
+.scroll-line-wrap span{font-family:var(--font-sans);font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:rgba(245,240,232,.35);}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+
+/* SECTIONS */
+section{position:relative;}
+.section-wrap{max-width:1240px;margin:0 auto;padding:120px 60px;}
+.eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+.section-title{font-family:var(--font-display);font-size:clamp(28px,4vw,52px);font-weight:400;letter-spacing:.08em;line-height:1.15;color:var(--warm-white);margin-bottom:16px;}
+.section-sub{font-family:var(--font-serif);font-size:18px;font-style:italic;color:rgba(245,240,232,.5);margin-bottom:48px;line-height:1.7;}
+
+/* ABOUT SECTION */
+#about{background:var(--deep);}
+#about::before{content:'GAMEHLO';position:absolute;font-family:var(--font-display);font-size:clamp(80px,15vw,200px);letter-spacing:.1em;color:rgba(201,169,110,.03);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-text{}
+.about-body{font-family:var(--font-serif);font-size:17px;line-height:1.95;color:rgba(245,240,232,.68);margin-bottom:32px;}
+.about-body strong{color:var(--warm-white);font-weight:400;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,169,110,.1);margin-top:40px;}
+.stat{background:var(--deep);padding:22px 18px;transition:background .3s;}
+.stat:hover{background:rgba(201,169,110,.04);}
+.stat-num{font-family:var(--font-display);font-size:26px;letter-spacing:.05em;color:var(--gold);display:block;}
+.stat-lbl{font-family:var(--font-sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.35);margin-top:4px;display:block;}
+.about-img-stack{position:relative;height:560px;}
+.about-img-main{position:absolute;inset:0;background:url('Qhalumeresort.jpg') center/cover;border:1px solid rgba(201,169,110,.12);}
+.about-img-main img{width:100%;height:100%;object-fit:cover;filter:brightness(.9) saturate(1.1);}
+.about-img-float{position:absolute;bottom:-32px;left:-32px;width:200px;height:160px;background:url('Sea_Çimughn.jpg') center/cover;border:3px solid var(--obsidian);filter:brightness(.85) saturate(1.1);}
+
+/* ROOMS SECTION */
+#rooms{background:var(--obsidian);}
+.rooms-intro{max-width:700px;margin-bottom:60px;}
+.rooms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;}
+.room-card{position:relative;overflow:hidden;cursor:none;}
+.room-card-img{height:400px;position:relative;overflow:hidden;}
+.room-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-silk);filter:brightness(.8) saturate(1.1);}
+.room-card:hover .room-card-img img{transform:scale(1.06);}
+.room-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,8,.92) 0%,rgba(10,10,8,.3) 55%,transparent 100%);z-index:1;}
+.room-card-body{position:absolute;bottom:0;left:0;right:0;padding:28px 24px;z-index:2;}
+.room-tier-badge{font-family:var(--font-sans);font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:block;}
+.room-card-name{font-family:var(--font-display);font-size:20px;letter-spacing:.08em;color:var(--warm-white);margin-bottom:6px;}
+.room-card-tagline{font-family:var(--font-serif);font-size:13px;font-style:italic;color:rgba(245,240,232,.55);}
+.room-card-features{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.feat-chip{font-family:var(--font-sans);font-size:8px;letter-spacing:.2em;color:rgba(245,240,232,.4);border:1px solid rgba(201,169,110,.15);padding:4px 10px;}
+.room-card-price{position:absolute;top:20px;right:20px;z-index:2;text-align:right;}
+.price-from{font-family:var(--font-sans);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.4);}
+.price-val{font-family:var(--font-display);font-size:18px;letter-spacing:.06em;color:var(--gold);}
+/* Large featured card */
+.room-card-featured{grid-column:span 2;}
+.room-card-featured .room-card-img{height:480px;}
+.room-card-featured .room-card-name{font-size:26px;}
+
+/* READ MORE TEASER */
+#teaser{background:var(--stone);border-top:1px solid rgba(201,169,110,.1);border-bottom:1px solid rgba(201,169,110,.1);}
+.teaser-inner{max-width:1000px;margin:0 auto;padding:80px 60px;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;}
+.teaser-text .eyebrow{margin-bottom:16px;}
+.teaser-heading{font-family:var(--font-display);font-size:clamp(24px,3.5vw,40px);letter-spacing:.08em;color:var(--warm-white);line-height:1.2;margin-bottom:16px;}
+.teaser-body{font-family:var(--font-serif);font-size:16px;color:rgba(245,240,232,.55);line-height:1.85;font-style:italic;max-width:560px;}
+.teaser-cta{flex-shrink:0;}
+
+/* AMENITIES */
+#amenities{background:var(--deep);}
+.amenities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:56px;}
+.amenity-block{background:var(--stone);padding:36px 28px;transition:background .4s,border-color .4s;border:1px solid transparent;}
+.amenity-block:hover{background:rgba(201,169,110,.04);border-color:rgba(201,169,110,.15);}
+.amenity-icon{font-size:28px;margin-bottom:16px;opacity:.8;}
+.amenity-name{font-family:var(--font-display);font-size:14px;letter-spacing:.12em;color:var(--warm-white);margin-bottom:8px;}
+.amenity-desc{font-family:var(--font-serif);font-size:14px;font-style:italic;color:rgba(245,240,232,.45);line-height:1.7;}
+
+/* GALLERY STRIP */
+#gallery{overflow:hidden;background:var(--obsidian);}
+.gallery-strip{display:flex;height:55vh;gap:3px;}
+.gallery-strip-item{flex:1;overflow:hidden;position:relative;cursor:none;}
+.gallery-strip-item img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-silk),filter .5s;filter:brightness(.75) saturate(1.1);}
+.gallery-strip-item:hover img{transform:scale(1.08);filter:brightness(.95) saturate(1.2);}
+.gallery-strip-item .strip-label{position:absolute;bottom:20px;left:20px;font-family:var(--font-serif);font-size:13px;font-style:italic;color:rgba(245,240,232,.7);z-index:2;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;}
+.gallery-strip-item:hover .strip-label{opacity:1;transform:translateY(0);}
+
+/* RESERVE BAND */
+#reserve-band{position:relative;height:60vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
+.reserve-band-bg{position:absolute;inset:-5%;width:110%;height:110%;background:url('Gamehlo_y_mahwani.png') center/cover;filter:brightness(.3) saturate(1.2);}
+.reserve-band-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,8,.2),rgba(10,10,8,.7));}
+.reserve-band-content{position:relative;z-index:2;padding:0 40px;}
+.reserve-band-eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.6em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px;}
+.reserve-band-eyebrow::before,.reserve-band-eyebrow::after{content:'';width:28px;height:1px;background:rgba(201,169,110,.4);}
+.reserve-band-title{font-family:var(--font-display);font-size:clamp(28px,5vw,60px);letter-spacing:.08em;color:var(--warm-white);margin-bottom:12px;}
+.reserve-band-sub{font-family:var(--font-serif);font-size:18px;font-style:italic;color:var(--gold-light);margin-bottom:36px;}
+.btn-group{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;padding:16px 32px;text-decoration:none;transition:all .3s;cursor:none;}
+.btn-gold{background:var(--gold);color:var(--obsidian);}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-ghost{color:var(--gold);border:1px solid rgba(201,169,110,.4);}
+.btn-ghost:hover{background:rgba(201,169,110,.08);border-color:var(--gold);}
+
+/* FOOTER */
+footer{background:var(--obsidian);border-top:1px solid rgba(201,169,110,.1);padding:40px 60px;}
+.footer-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-copy{font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:rgba(245,240,232,.2);}
+.footer-links{display:flex;gap:28px;}
+.footer-links a{font-family:var(--font-sans);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,240,232,.3);text-decoration:none;transition:color .3s;}
+.footer-links a:hover{color:var(--gold);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease-expo),transform .9s var(--ease-expo);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.2s;}.rd3{transition-delay:.35s;}.rd4{transition-delay:.5s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes scrollPulse{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}100%{transform:scaleY(1);transform-origin:bottom;opacity:0;}}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}.nav-links{display:none;}
+  .section-wrap{padding:80px 24px;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-img-stack{height:320px;}.about-img-float{display:none;}
+  .rooms-grid{grid-template-columns:1fr;}
+  .room-card-featured{grid-column:span 1;}
+  .amenities-grid{grid-template-columns:1fr 1fr;}
+  .gallery-strip{flex-direction:column;height:auto;}
+  .gallery-strip-item{height:240px;}
+  .teaser-inner{grid-template-columns:1fr;gap:32px;}
+  footer{padding:32px 24px;}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-main">ÇIMUGHN KĀN MAORI</span>
+    <span class="nav-logo-sub">Gamehlo · A Four Seasons Resort</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="gamehlo.html" class="active">The Resort</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="membership.html">Membership</a></li>
+    <li><a href="activities.html">Activities</a></li>
+  </ul>
+  <a href="booking.html" class="nav-cta">Reserve →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">I · Flagship Residence · South Offshore · Mahsu</p>
+    <h1 class="hero-title">Gamehlo</h1>
+    <p class="hero-sub">Çimughn kān Maori × Four Seasons · The Azure Sanctuary</p>
+    <div class="hero-meta">
+      <span class="hero-meta-item">35,201 km²</span>
+      <span class="hero-meta-sep"></span>
+      <span class="hero-meta-item">145 Rooms & Residences</span>
+      <span class="hero-meta-sep"></span>
+      <span class="hero-meta-item">30–35 Acres</span>
+      <span class="hero-meta-sep"></span>
+      <span class="hero-meta-item">Gulf of Guinea</span>
+    </div>
+  </div>
+  <div class="scroll-line-wrap"><span>Discover</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="eyebrow reveal">The Sanctum · Gamehlo, Mahsu</p>
+        <h2 class="section-title reveal rd1">Where the cliff<br>meets the current.</h2>
+        <p class="about-body reveal rd2">
+          Perched on the southern coast of <strong>Gamehlo island</strong>, Çimughn kān Maori claims 30 to 35 acres of volcanic terrain cascading toward the crystal waters of <strong>Hanguwi Kéña</strong>. At elevation, the world opens: twin islands on the horizon, the reef below, and the kind of silence that only arrives when the ocean decides to hold its breath.
+        </p>
+        <p class="about-body reveal rd2">
+          Designed as a living extension of the island itself, every structure at the resort echoes the distinct <strong>coastal rooftops of Gamehlo</strong> — steep, weather-worn, tilted toward the sea. Stone quarried from the island's interior. Wood reclaimed from old fishing settlements. The architecture doesn't announce itself. It simply belongs.
+        </p>
+        <p class="about-body reveal rd3">
+          Thinking about language barrier? Don't worry we got you. Here we speak and array of languages. From <em>English to Bashuwi</em> to <em>Korean, Hanguwi Creole, spanish, portuguese</em>, amongst others.
+        </p>
+        <div class="about-stats reveal rd3">
+          <div class="stat"><span class="stat-num">145</span><span class="stat-lbl">Rooms, Suites & Residences</span></div>
+          <div class="stat"><span class="stat-num">35</span><span class="stat-lbl">Acres of Coastal Estate</span></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-lbl">Languages Spoken</span></div>
+          <div class="stat"><span class="stat-num">∞</span><span class="stat-lbl">Horizon from Every Villa</span></div>
+        </div>
+      </div>
+      <div class="about-img-stack reveal rd1">
+        <div class="about-img-main"><img src="Qhalumeresort.jpg" alt="Çimughn kān Maori resort, Gamehlo"/></div>
+        <div class="about-img-float" style="background-image:url('Sea_Çimughn.jpg');background-size:cover;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="section-wrap">
+    <div class="rooms-intro">
+      <p class="eyebrow reveal">Our Residences · Four Tiers</p>
+      <h2 class="section-title reveal rd1">A room for every kind of rest.</h2>
+      <p class="section-sub reveal rd2">From the mountain-tier guest rooms to the ultra-private cliff estates, every residence at Gamehlo is designed around one principle: the view should stop you.</p>
+    </div>
+
+    <div class="rooms-grid">
+      <!-- Standard -->
+      <div class="room-card reveal">
+        <div class="room-card-price"><div class="price-from">From</div><div class="price-val">M₩750<span style="font-size:11px;opacity:.6;">/night</span></div></div>
+        <div class="room-card-img"><img src="Standard.jpg" alt="Standard Guest Room" loading="lazy"/></div>
+        <div class="room-card-overlay"></div>
+        <div class="room-card-body">
+          <span class="room-tier-badge">Standard Guest Room · 80 Units</span>
+          <div class="room-card-name">The Gamehlo Room</div>
+          <div class="room-card-tagline">600 sq ft · Large terrace · Beach-tier mountain placement</div>
+          <div class="room-card-features">
+            <span class="feat-chip">600 sq ft</span>
+            <span class="feat-chip">Private Terrace</span>
+            <span class="feat-chip">Mountain View</span>
+            <span class="feat-chip">Beach Access</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suite -->
+      <div class="room-card reveal rd1">
+        <div class="room-card-price"><div class="price-from">From</div><div class="price-val">M₩1,400<span style="font-size:11px;opacity:.6;">/night</span></div></div>
+        <div class="room-card-img"><img src="Salize Çimughn.jpg" alt="Junior Suite" loading="lazy"/></div>
+        <div class="room-card-overlay"></div>
+        <div class="room-card-body">
+          <span class="room-tier-badge">Junior & Executive Suite · 30 Units</span>
+          <div class="room-card-name">The Kéña Suite</div>
+          <div class="room-card-tagline">Open-plan · Sitting area · "Another island" visibility from bed</div>
+          <div class="room-card-features">
+            <span class="feat-chip">Open Plan</span>
+            <span class="feat-chip">Sitting Area</span>
+            <span class="feat-chip">Island View</span>
+            <span class="feat-chip">Butler Service</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Villa FEATURED -->
+      <div class="room-card room-card-featured reveal rd2">
+        <div class="room-card-price"><div class="price-from">From</div><div class="price-val">M₩2,800<span style="font-size:11px;opacity:.6;">/night</span></div></div>
+        <div class="room-card-img"><img src="cliffside.jpg" alt="Cliffside Villa" loading="lazy" style="object-position:center 60%;"/></div>
+        <div class="room-card-overlay"></div>
+        <div class="room-card-body">
+          <span class="room-tier-badge">Standalone Cliffside Villa · 25 Units</span>
+          <div class="room-card-name">The Cliffside Villa</div>
+          <div class="room-card-tagline">Private infinity pool · Outdoor shower · 180° unobstructed ocean panorama</div>
+          <div class="room-card-features">
+            <span class="feat-chip">Private Infinity Pool</span>
+            <span class="feat-chip">Outdoor Shower</span>
+            <span class="feat-chip">180° Ocean View</span>
+            <span class="feat-chip">Cliffside Placement</span>
+            <span class="feat-chip">Direct Beach Path</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Residence -->
+      <div class="room-card reveal rd1" style="grid-column:span 2;">
+        <div class="room-card-price"><div class="price-from">From</div><div class="price-val">M₩7,500<span style="font-size:11px;opacity:.6;">/night</span></div></div>
+        <div class="room-card-img" style="height:360px;"><img src="Ultra Res.jpg" alt="Ultra-Luxury Residence" loading="lazy"/></div>
+        <div class="room-card-overlay"></div>
+        <div class="room-card-body">
+          <span class="room-tier-badge">Ultra-Luxury Residence · 10 Units · Most Exclusive</span>
+          <div class="room-card-name">The Private Residence</div>
+          <div class="room-card-tagline">3–5 bedrooms · Full kitchen · Dedicated butler pantry · Absolute privacy</div>
+          <div class="room-card-features">
+            <span class="feat-chip">3–5 Bedrooms</span>
+            <span class="feat-chip">Full Kitchen</span>
+            <span class="feat-chip">Private Butler</span>
+            <span class="feat-chip">Private Chauffeur</span>
+            <span class="feat-chip">Personal Concierge</span>
+            <span class="feat-chip">Tour Guide Included</span>
+            <span class="feat-chip">Total Privacy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities">
+  <div class="section-wrap">
+    <div style="max-width:640px;">
+      <p class="eyebrow reveal">What We Offer · The Gamehlo Experience</p>
+      <h2 class="section-title reveal rd1">More than a room.<br>A way of being.</h2>
+      <p class="section-sub reveal rd2">Everything within the resort is designed to dissolve the line between guest and island. You are not visiting Gamehlo. You are living it.</p>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity-block reveal"><div class="amenity-icon">🍽</div><div class="amenity-name">Te'a Auça</div><div class="amenity-desc">The Kitchen. World-class chefs preparing Mahsuwi cuisine with ingredients sourced daily from the island's fishermen and highland farms.</div></div>
+      <div class="amenity-block reveal rd1"><div class="amenity-icon">✦</div><div class="amenity-name">Te'a Çimughn · Spa</div><div class="amenity-desc">A sanctuary of ancestral healing. Deep tissue, traditional Bashuwi treatments, volcanic mud therapies drawn from the island's geothermal heart.</div></div>
+      <div class="amenity-block reveal rd2"><div class="amenity-icon">🌊</div><div class="amenity-name">Hanguwi Kéña Waters</div><div class="amenity-desc">Private beach access, kayaking, snorkelling and diving in the crystal bay. The Activities Beach is yours from dawn.</div></div>
+      <div class="amenity-block reveal"><div class="amenity-icon">🏊</div><div class="amenity-name">Infinity Pools</div><div class="amenity-desc">Multiple horizon pools cascading the mountain tiers, including private pools for Cliffside Villas and a shared ocean-edge infinity pool at resort level.</div></div>
+      <div class="amenity-block reveal rd1"><div class="amenity-icon">⛵</div><div class="amenity-name">Private Transfers</div><div class="amenity-desc">From AmaQhawe International to the Gamehlo ferry — our transfer team ensures the journey begins before you arrive.</div></div>
+      <div class="amenity-block reveal rd2"><div class="amenity-icon">🎯</div><div class="amenity-name">Concierge & Activities</div><div class="amenity-desc">Island tours, volcanic mud baths, boat charters, cultural visits — all arranged by our concierge at preferred partner rates.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<section id="gallery">
+  <div class="gallery-strip">
+    <div class="gallery-strip-item"><img src="Qhalumeresort.jpg" alt="Resort exterior" loading="lazy"/><div class="strip-label">The Resort · Gamehlo</div></div>
+    <div class="gallery-strip-item"><img src="Kan Maori.jpg" alt="Kéña Suite view" loading="lazy"/><div class="strip-label">Kéña Suite · Sunset View</div></div>
+    <div class="gallery-strip-item"><img src="Room Çimughn.jpg" alt="Villa interior" loading="lazy"/><div class="strip-label">Cliffside Villa Interior</div></div>
+    <div class="gallery-strip-item"><img src="Junior Exec.jpg" alt="Gamehlo bay" loading="lazy"/><div class="strip-label">Hanguwi Kéña Bay</div></div>
+  </div>
+</section>
+
+<!-- TEASER → OFFERS -->
+<section id="teaser">
+  <div class="teaser-inner">
+    <div class="teaser-text">
+      <p class="eyebrow reveal">There's More · Explore What's Possible</p>
+      <h2 class="teaser-heading reveal rd1">Special offers. Extended stays.<br>Something for every Mahsuwi spirit.</h2>
+      <p class="teaser-body reveal rd2">From complimentary 4th nights to 30-day private residence pricing, from family escapes to weekly rate reductions — what Çimughn kān Maori offers goes well beyond the room rate. There's a lot to discover.</p>
+    </div>
+    <div class="teaser-cta reveal rd2">
+      <a href="offers.html" class="btn btn-gold">Read More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE BAND -->
+<section id="reserve-band">
+  <div class="reserve-band-bg"></div>
+  <div class="reserve-band-overlay"></div>
+  <div class="reserve-band-content">
+    <p class="reserve-band-eyebrow">Begin Your Stay</p>
+    <h2 class="reserve-band-title">Gamehlo awaits.</h2>
+    <p class="reserve-band-sub">Çimughn kān Maori × Four Seasons · South Offshore, Mahsu</p>
+    <div class="btn-group">
+      <a href="booking.html" class="btn btn-gold">Reserve a Room →</a>
+      <a href="activities.html" class="btn btn-ghost">Explore Activities →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2025 Çimughn kān Maori. All rights reserved. Gamehlo, Mahsu.</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="offers.html">Offers</a>
+      <a href="membership.html">Membership</a>
+      <a href="activities.html">Activities</a>
+      <a href="booking.html">Reserve</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.room-card,.amenity-block,.gallery-strip-item')){cur.style.width='14px';cur.style.height='14px';ring.style.width='52px';ring.style.height='52px';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,.room-card,.amenity-block,.gallery-strip-item')){cur.style.width='8px';cur.style.height='8px';ring.style.width='36px';ring.style.height='36px';}});
+
+/* NAV SCROLL */
+window.addEventListener('scroll',()=>document.getElementById('main-nav').classList.toggle('scrolled',scrollY>60));
+
+/* PARALLAX HERO */
+window.addEventListener('scroll',()=>{
+  const bg=document.querySelector('.hero-bg');
+  if(bg&&scrollY<window.innerHeight)bg.style.transform=`translateY(${scrollY*.25}px)`;
+});
+
+/* REVEAL */
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

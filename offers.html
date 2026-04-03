@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Offers · Çimughn kān Maori × Four Seasons</title>
+<link rel="icon" type="image/png" href="Branddesign.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A96E;--gold-light:#E8D5A8;--gold-dim:#8A6C3E;
+  --obsidian:#0A0A08;--deep:#0F0E0C;--stone:#1C1A16;--panel:#161410;
+  --warm-white:#F5F0E8;--teal:#1A6B6B;
+  --font-display:'Cinzel',serif;--font-serif:'Cormorant Garamond',serif;--font-sans:'Jost',sans-serif;
+  --ease-silk:cubic-bezier(0.25,0.46,0.45,0.94);--ease-expo:cubic-bezier(0.19,1,0.22,1);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--obsidian);color:var(--warm-white);font-family:var(--font-sans);font-weight:300;overflow-x:hidden;cursor:none;}
+::selection{background:var(--gold);color:var(--obsidian);}
+#cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,169,110,.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .4s,height .4s;}
+.grain{position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:76px;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(10,10,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,169,110,.12);}
+.nav-logo{text-decoration:none;display:flex;flex-direction:column;}
+.nav-logo-main{font-family:var(--font-display);font-size:14px;letter-spacing:.25em;color:var(--gold);}
+.nav-logo-sub{font-family:var(--font-sans);font-size:9px;letter-spacing:.35em;color:rgba(201,169,110,.45);text-transform:uppercase;margin-top:3px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-family:var(--font-sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,240,232,.7);text-decoration:none;position:relative;transition:color .3s;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .4s var(--ease-expo);}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{font-family:var(--font-sans);font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.4);padding:11px 22px;text-decoration:none;transition:all .3s;}
+.nav-cta:hover{background:var(--gold);color:var(--obsidian);}
+
+/* PAGE HEADER */
+.page-header{padding:160px 60px 80px;background:var(--deep);position:relative;overflow:hidden;}
+.page-header::before{content:'OFFERS';position:absolute;font-family:var(--font-display);font-size:clamp(80px,18vw,240px);letter-spacing:.1em;color:rgba(201,169,110,.03);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+.page-header-inner{max-width:800px;}
+.eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+.page-title{font-family:var(--font-display);font-size:clamp(36px,5.5vw,72px);font-weight:400;letter-spacing:.08em;line-height:1.05;color:var(--warm-white);margin-bottom:20px;}
+.page-sub{font-family:var(--font-serif);font-size:19px;font-style:italic;color:rgba(245,240,232,.5);line-height:1.7;max-width:620px;}
+
+/* OFFER CARDS */
+.offers-section{padding:80px 60px;background:var(--obsidian);}
+.offers-wrap{max-width:1200px;margin:0 auto;}
+.offer-card{display:grid;grid-template-columns:1fr 1.6fr;gap:0;margin-bottom:3px;overflow:hidden;background:var(--stone);border:1px solid rgba(201,169,110,.08);transition:border-color .4s;}
+.offer-card:hover{border-color:rgba(201,169,110,.25);}
+.offer-card:nth-child(even){grid-template-columns:1.6fr 1fr;direction:rtl;}
+.offer-card:nth-child(even) .offer-body{direction:ltr;}
+.offer-card:nth-child(even) .offer-visual{direction:ltr;}
+.offer-visual{position:relative;overflow:hidden;min-height:400px;}
+.offer-visual-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s var(--ease-silk);filter:brightness(.7) saturate(1.1);}
+.offer-card:hover .offer-visual-bg{transform:scale(1.05);}
+.offer-visual-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,8,.5),transparent);}
+.offer-tag{position:absolute;top:24px;left:24px;z-index:2;font-family:var(--font-sans);font-size:8px;letter-spacing:.4em;text-transform:uppercase;padding:8px 16px;}
+.tag-gold{background:var(--gold);color:var(--obsidian);}
+.tag-outline{color:var(--gold);border:1px solid rgba(201,169,110,.5);}
+.offer-body{padding:52px 48px;display:flex;flex-direction:column;justify-content:center;}
+.offer-number{font-family:var(--font-display);font-size:11px;letter-spacing:.4em;color:rgba(201,169,110,.4);margin-bottom:16px;}
+.offer-title{font-family:var(--font-display);font-size:clamp(20px,2.8vw,34px);letter-spacing:.06em;color:var(--warm-white);line-height:1.2;margin-bottom:8px;}
+.offer-tagline{font-family:var(--font-serif);font-size:16px;font-style:italic;color:var(--gold-light);margin-bottom:24px;}
+.offer-desc{font-family:var(--font-serif);font-size:16px;color:rgba(245,240,232,.62);line-height:1.9;margin-bottom:28px;}
+.offer-perks{list-style:none;margin-bottom:32px;}
+.offer-perks li{font-family:var(--font-sans);font-size:10px;letter-spacing:.15em;color:rgba(245,240,232,.55);padding:8px 0;border-bottom:1px solid rgba(201,169,110,.07);display:flex;align-items:flex-start;gap:12px;line-height:1.6;}
+.offer-perks li::before{content:'✦';color:var(--gold);font-size:8px;margin-top:2px;flex-shrink:0;}
+.offer-saving{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:22px;letter-spacing:.06em;color:var(--gold);margin-bottom:20px;}
+.offer-saving-label{font-family:var(--font-sans);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.35);}
+.tc-note{font-family:var(--font-sans);font-size:9px;letter-spacing:.15em;color:rgba(245,240,232,.25);margin-top:12px;font-style:italic;}
+
+/* FAMILY SECTION */
+.family-section{padding:80px 60px;background:var(--deep);}
+.family-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3px;}
+.family-visual{position:relative;overflow:hidden;min-height:500px;}
+.family-visual img{width:100%;height:100%;object-fit:cover;filter:brightness(.75) saturate(1.15);transition:transform .9s var(--ease-silk);}
+.family-section:hover .family-visual img{transform:scale(1.04);}
+.family-overlay{position:absolute;inset:0;background:linear-gradient(to right,transparent,rgba(10,10,8,.6));}
+.family-body{background:var(--stone);padding:60px 52px;display:flex;flex-direction:column;justify-content:center;}
+.family-icon{font-size:36px;margin-bottom:20px;opacity:.8;}
+.family-title{font-family:var(--font-display);font-size:clamp(22px,3vw,36px);letter-spacing:.08em;color:var(--warm-white);margin-bottom:12px;line-height:1.2;}
+.family-tagline{font-family:var(--font-serif);font-size:16px;font-style:italic;color:var(--gold-light);margin-bottom:24px;}
+.family-desc{font-family:var(--font-serif);font-size:16px;color:rgba(245,240,232,.6);line-height:1.9;margin-bottom:32px;}
+.family-features{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;}
+.family-feat{font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:rgba(245,240,232,.5);border:1px solid rgba(201,169,110,.15);padding:6px 14px;}
+
+/* ACTIVITIES TEASER */
+.activities-teaser{background:var(--stone);border-top:1px solid rgba(201,169,110,.1);border-bottom:1px solid rgba(201,169,110,.1);padding:0;}
+.act-teaser-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:420px;}
+.act-teaser-visual{position:relative;overflow:hidden;}
+.act-teaser-visual img{width:100%;height:100%;object-fit:cover;filter:brightness(.6) saturate(1.2);}
+.act-teaser-overlay{position:absolute;inset:0;background:linear-gradient(to right,transparent 40%,var(--stone));}
+.act-teaser-body{padding:60px 52px;display:flex;flex-direction:column;justify-content:center;}
+.act-badge{display:inline-block;font-family:var(--font-sans);font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(26,107,107,.4);padding:6px 14px;margin-bottom:20px;}
+.act-title{font-family:var(--font-display);font-size:clamp(22px,3vw,38px);letter-spacing:.06em;color:var(--warm-white);margin-bottom:12px;line-height:1.2;}
+.act-desc{font-family:var(--font-serif);font-size:16px;color:rgba(245,240,232,.55);line-height:1.85;font-style:italic;margin-bottom:32px;}
+.act-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;}
+.act-pill{font-family:var(--font-sans);font-size:9px;letter-spacing:.15em;color:rgba(245,240,232,.45);border:1px solid rgba(201,169,110,.1);padding:5px 12px;}
+
+/* MEMBERSHIP CTA */
+.membership-cta{position:relative;overflow:hidden;background:var(--panel);border-top:1px solid rgba(201,169,110,.15);}
+.membership-cta-inner{max-width:1200px;margin:0 auto;padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.mc-left{}
+.mc-eyebrow{font-family:var(--font-sans);font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.mc-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+.mc-title{font-family:var(--font-display);font-size:clamp(24px,3.5vw,44px);letter-spacing:.07em;color:var(--warm-white);line-height:1.2;margin-bottom:16px;}
+.mc-sub{font-family:var(--font-serif);font-size:17px;font-style:italic;color:rgba(245,240,232,.5);line-height:1.8;margin-bottom:32px;}
+.mc-right{display:flex;flex-direction:column;gap:16px;}
+.mc-tier{background:var(--stone);border:1px solid rgba(201,169,110,.1);padding:24px 28px;display:flex;align-items:center;gap:20px;transition:border-color .3s,background .3s;}
+.mc-tier:hover{border-color:rgba(201,169,110,.35);background:rgba(201,169,110,.04);}
+.mc-tier-icon{font-size:20px;flex-shrink:0;}
+.mc-tier-name{font-family:var(--font-display);font-size:14px;letter-spacing:.1em;color:var(--warm-white);margin-bottom:4px;}
+.mc-tier-desc{font-family:var(--font-serif);font-size:13px;font-style:italic;color:rgba(245,240,232,.45);}
+.mc-tier-price{font-family:var(--font-display);font-size:14px;letter-spacing:.05em;color:var(--gold);margin-left:auto;flex-shrink:0;}
+
+/* BTN */
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;padding:16px 32px;text-decoration:none;transition:all .3s;cursor:none;border:none;}
+.btn-gold{background:var(--gold);color:var(--obsidian);}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-ghost{color:var(--gold);border:1px solid rgba(201,169,110,.4);}
+.btn-ghost:hover{background:rgba(201,169,110,.08);border-color:var(--gold);}
+
+/* FOOTER */
+footer{background:var(--obsidian);border-top:1px solid rgba(201,169,110,.1);padding:40px 60px;}
+.footer-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-copy{font-family:var(--font-sans);font-size:9px;letter-spacing:.2em;color:rgba(245,240,232,.2);}
+.footer-links{display:flex;gap:28px;}
+.footer-links a{font-family:var(--font-sans);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,240,232,.3);text-decoration:none;transition:color .3s;}
+.footer-links a:hover{color:var(--gold);}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease-expo),transform .9s var(--ease-expo);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.2s;}.rd3{transition-delay:.35s;}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}.nav-links{display:none;}
+  .page-header{padding:120px 24px 60px;}
+  .offers-section,.family-section{padding:60px 24px;}
+  .offer-card,.offer-card:nth-child(even){grid-template-columns:1fr;direction:ltr;}
+  .offer-visual{min-height:260px;}
+  .offer-body{padding:36px 28px;}
+  .family-inner,.act-teaser-inner,.membership-cta-inner{grid-template-columns:1fr;}
+  .family-visual{min-height:280px;}
+  .membership-cta-inner{padding:60px 24px;}
+  footer{padding:32px 24px;}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-main">ÇIMUGHN KĀN MAORI</span>
+    <span class="nav-logo-sub">Gamehlo · A Four Seasons Resort</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="gamehlo.html">The Resort</a></li>
+    <li><a href="offers.html" class="active">Offers</a></li>
+    <li><a href="membership.html">Membership</a></li>
+    <li><a href="activities.html">Activities</a></li>
+  </ul>
+  <a href="booking.html" class="nav-cta">Reserve →</a>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <p class="eyebrow reveal">What We're Offering · Gamehlo, Mahsu</p>
+    <h1 class="page-title reveal rd1">Exceptional stays.<br>Exceptional value.</h1>
+    <p class="page-sub reveal rd2">Çimughn kān Maori rewards those who linger. The longer you stay, the more the island gives back. These are not promotions. They are an invitation to stay the way the island deserves to be experienced.</p>
+  </div>
+</div>
+
+<!-- OFFERS -->
+<div class="offers-section">
+  <div class="offers-wrap">
+
+    <!-- OFFER 1: Stay 4 Pay 3 -->
+    <div class="offer-card reveal">
+      <div class="offer-visual">
+        <div class="offer-visual-bg" style="background-image:url('Standardized.jpeg');"></div>
+        <div class="offer-visual-overlay"></div>
+        <div class="offer-tag tag-gold">Most Popular</div>
+      </div>
+      <div class="offer-body">s
+        <div class="offer-number">Offer I</div>
+        <h2 class="offer-title">Stay 4, Pay 3</h2>
+        <p class="offer-tagline">Your fourth night is on us.</p>
+        <div class="offer-saving"><span>25%</span><div><div class="offer-saving-label">Effective Discount</div></div></div>
+        <p class="offer-desc">Book any four consecutive nights at Çimughn kān Maori and we will comp the fourth. The math is simple: one free night out of four is a 25% reduction on your total stay. This offer exists because a 4-night stay covers a full long weekend — precisely the inventory window that matters most to us, and the amount of time it takes for Gamehlo to properly enter the bloodstream.</p>
+        <ul class="offer-perks">
+          <li>Complimentary 4th night on all room tiers</li>
+          <li>Applies to Standard Rooms, Suites, Cliffside Villas and Residences</li>
+          <li>Combinable with Cove Member discount (exclusive tier)</li>
+          <li>Valid across all seasons except Festive (Dec 20 – Jan 5)</li>
+        </ul>
+        <a href="booking.html" class="btn btn-gold">Book This Offer →</a>
+        <p class="tc-note">* Subject to availability and standard T&Cs. Cannot be combined with other promotional rates.</p>
+      </div>
+    </div>
+
+    <!-- OFFER 2: 7-Night Weekly Rate -->
+    <div class="offer-card reveal">
+      <div class="offer-visual">
+        <div class="offer-visual-bg" style="background-image:url('oceanside.jpeg');"></div>
+        <div class="offer-visual-overlay"></div>
+        <div class="offer-tag tag-outline">Weekly Rate</div>
+      </div>
+      <div class="offer-body">
+        <div class="offer-number">Offer II</div>
+        <h2 class="offer-title">The 7-Night<br>Weekly Rate</h2>
+        <p class="offer-tagline">A full week. A proper immersion.</p>
+        <div class="offer-saving"><span>15–20%</span><div><div class="offer-saving-label">ADR Reduction</div></div></div>
+        <p class="offer-desc">Staying seven nights unlocks a 15–20% reduction on the Average Daily Rate. The logic: it costs the resort significantly less to service your room for a continuous week than to turn it over for three separate guests in the same period. We pass that saving directly to you — and then go further.</p>
+        <ul class="offer-perks">
+          <li>15–20% off the published nightly rate for 7+ nights</li>
+          <li>M₩250 resort credit included (dining, spa, activities)</li>
+          <li>Applies to all room tiers and most seasons</li>
+          <li>Resort credit valid for duration of stay only</li>
+        </ul>
+        <a href="booking.html" class="btn btn-gold">Book 7 Nights →</a>
+        <p class="tc-note">* ADR reduction applied at checkout. Resort credit non-transferable, non-refundable.</p>
+      </div>
+    </div>
+
+    <!-- OFFER 3: Extended Stay -->
+    <div class="offer-card reveal">
+      <div class="offer-visual">
+        <div class="offer-visual-bg" style="background-image:url('Juniors.jpg');background-position:center 60%;"></div>
+        <div class="offer-visual-overlay"></div>
+        <div class="offer-tag tag-outline">Extended Stay</div>
+      </div>
+      <div class="offer-body">
+        <div class="offer-number">Offer III</div>
+        <h2 class="offer-title">The 14–30 Day<br>Private Residence Rate</h2>
+        <p class="offer-tagline">When you stay long enough to belong.</p>
+        <div class="offer-saving"><span>30–40%</span><div><div class="offer-saving-label">Off Published Rate</div></div></div>
+        <p class="offer-desc">Guests staying 14 nights or more — most common for our Ultra-Luxury Residences — move into Private Residence pricing. At this length of stay, the resort re-categorises your arrangement entirely. You're not a guest any longer. You're a temporary resident of the island. The pricing reflects that shift.</p>
+        <ul class="offer-perks">
+          <li>30–40% off the published nightly rate for 14+ nights</li>
+          <li>Complimentary daily laundry service</li>
+          <li>Dedicated pantry stocking service (groceries to your preference)</li>
+          <li>Long-stay concierge: one dedicated staff member for your full visit</li>
+          <li>Negotiable rate for 30-day stays — contact reservations directly</li>
+        </ul>
+        <a href="booking.html" class="btn btn-gold">Enquire →</a>
+        <p class="tc-note">* Minimum 14 consecutive nights. 30-day rates subject to direct negotiation with reservations team.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FAMILY -->
+<div class="family-section">
+  <div class="family-inner">
+    <div class="family-visual reveal">
+      <img src="Kidsinclusive.jpeg" alt="Family holidays at Çimughn" loading="lazy"/>
+      <div class="family-overlay"></div>
+    </div>
+    <div class="family-body reveal rd1">
+      <div class="family-icon">🌴</div>
+      <h2 class="family-title">Family Holidays</h2>
+      <p class="family-tagline">Every room, tailored to your family.</p>
+      <p class="family-desc">Gamehlo is not just a couples' destination. Bring the family and we'll rebuild the room around them. Kid-friendly activities, spacious villa configurations, themed family setups, and bespoke programming designed to keep young guests engaged while you breathe. We tailor every detail — from bed configuration to activity schedules — to your family's needs. Just tell us who's coming and how old they are.</p>
+      <div class="family-features">
+        <span class="family-feat">Kid-Friendly Activities</span>
+        <span class="family-feat">Spacious Villa Config</span>
+        <span class="family-feat">Themed Family Rooms</span>
+        <span class="family-feat">Bespoke Programming</span>
+        <span class="family-feat">Babysitting Available</span>
+        <span class="family-feat">Children's Pool Area</span>
+      </div>
+      <a href="booking.html" class="btn btn-gold">Plan a Family Stay →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES TEASER -->
+<div class="activities-teaser">
+  <div class="act-teaser-inner">
+    <div class="act-teaser-visual reveal">
+      <img src="spaday.jpg" alt="Activities at Gamehlo" loading="lazy"/>
+      <div class="act-teaser-overlay"></div>
+    </div>
+    <div class="act-teaser-body reveal rd1">
+      <span class="act-badge">Beyond the Resort</span>
+      <h2 class="act-title">The island is<br>the amenity.</h2>
+      <p class="act-desc">Kayaking crystal bays. Hiking extinct volcanoes. Swimming inside a caldera lake. Flying over a crater rim in a bush plane. Getting a Nákúmeh — a textile tattoo — that tells your story in a language older than the island itself. Çimughn arranges it all at preferred partner rates.</p>
+      <div class="act-pills">
+        <span class="act-pill">Kayaking</span>
+        <span class="act-pill">Volcano Hikes</span>
+        <span class="act-pill">Caldera Swim</span>
+        <span class="act-pill">Scuba Diving</span>
+        <span class="act-pill">Boat Charters</span>
+        <span class="act-pill">Cultural Tours</span>
+        <span class="act-pill">Paragliding</span>
+        <span class="act-pill">Beach Horseback</span>
+      </div>
+      <a href="activities.html" class="btn btn-ghost">Explore All Activities →</a>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBERSHIP CTA -->
+<div class="membership-cta">
+  <div class="membership-cta-inner">
+    <div class="mc-left reveal">
+      <p class="mc-eyebrow">Join the Clan · Ma'hhu</p>
+      <h2 class="mc-title">Become a member.<br>Belong to something.</h2>
+      <p class="mc-sub">The Ma'hhu — the Clan — is Çimughn kān Maori's loyalty family. Members access exclusive rates, priority booking, island experiences, and a physical Island Key that unlocks a mountainside lounge with views that have no rival. Three tiers. One island. Discover yours.</p>
+      <a href="membership.html" class="btn btn-gold" style="margin-top:8px;">Discover Membership →</a>
+    </div>
+    <div class="mc-right reveal rd1">
+      <div class="mc-tier">
+        <div class="mc-tier-icon">◇</div>
+        <div><div class="mc-tier-name">Explorer</div><div class="mc-tier-desc">First-time guest · Free to join</div></div>
+        <div class="mc-tier-price">Free</div>
+      </div>
+      <div class="mc-tier">
+        <div class="mc-tier-icon">◈</div>
+        <div><div class="mc-tier-name">Cove Member</div><div class="mc-tier-desc">20% off rates · Priority booking</div></div>
+        <div class="mc-tier-price">M₩3,750</div>
+      </div>
+      <div class="mc-tier" style="border-color:rgba(201,169,110,.3);background:rgba(201,169,110,.04);">
+        <div class="mc-tier-icon">✦</div>
+        <div><div class="mc-tier-name">Pure Çimughn</div><div class="mc-tier-desc">Island Key · Full perks · VIP access</div></div>
+        <div class="mc-tier-price">M₩37,500</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2025 Çimughn kān Maori. All rights reserved. Gamehlo, Mahsu.</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="gamehlo.html">The Resort</a><a href="membership.html">Membership</a><a href="activities.html">Activities</a><a href="booking.html">Reserve</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.offer-card,.mc-tier')){cur.style.width='14px';cur.style.height='14px';ring.style.width='52px';ring.style.height='52px';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,.offer-card,.mc-tier')){cur.style.width='8px';cur.style.height='8px';ring.style.width='36px';ring.style.height='36px';}});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
